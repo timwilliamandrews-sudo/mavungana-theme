@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -61,8 +70,8 @@
         "lede": "<p>Buying for someone who talks about line weights and drag systems? You don't need to understand any of it. Pick a ready-matched combo, grab a few stocking fillers, or let them choose with a voucher.</p>",
         "paths_label": "Gift ideas on this page",
         "show_art": true,
-        "hero_colour": "#1F3D2E",
-        "strip_colour": "#B8862A"
+        "hero_colour": "#1f3d2e",
+        "strip_colour": "#b8862a"
       }
     },
     "series": {
@@ -77,7 +86,16 @@
             "pitch": "Forgiving, guaranteed kit that won't hold them back for years.",
             "badge": "Best value",
             "badge_style": "accent",
-            "colour": "#6F8F86"
+            "colour": "#6f8f86",
+            "rod_1": "",
+            "reel_1": "",
+            "line_1": "",
+            "rod_2": "",
+            "reel_2": "",
+            "line_2": "",
+            "rod_3": "",
+            "reel_3": "",
+            "line_3": ""
           }
         },
         "tier_5": {
@@ -89,7 +107,16 @@
             "pitch": "Lighter, faster, sealed drags. The kit they keep looking at online.",
             "badge": "Guide pick",
             "badge_style": "accent",
-            "colour": "#24505A"
+            "colour": "#24505a",
+            "rod_1": "",
+            "reel_1": "",
+            "line_1": "",
+            "rod_2": "",
+            "reel_2": "",
+            "line_2": "",
+            "rod_3": "",
+            "reel_3": "",
+            "line_3": ""
           }
         },
         "tier_7": {
@@ -101,7 +128,16 @@
             "pitch": "Heirloom rods and reels. The gift they'd never buy for themselves.",
             "badge": "Flagship",
             "badge_style": "gold",
-            "colour": "#2E3A36"
+            "colour": "#2e3a36",
+            "rod_1": "",
+            "reel_1": "",
+            "line_1": "",
+            "rod_2": "",
+            "reel_2": "",
+            "line_2": "",
+            "rod_3": "",
+            "reel_3": "",
+            "line_3": ""
           }
         }
       },
@@ -113,6 +149,8 @@
       "settings": {
         "eyebrow": "The 3 · 5 · 7 series · rod and reel combos",
         "heading": "Pick their series",
+        "text": "<p>Like choosing a car range: the 3 gets them fishing properly, the 5 is for the weekend-every-weekend angler, the 7 is the one they'd never buy for themselves. Every combo is matched by our guides and ready to fish.</p>",
+        "setup_heading": "Their fishing",
         "setup_1_label": "Trout & yellows 5-weight",
         "setup_1_weight": 5,
         "setup_2_label": "Dams & bass 7-weight",
@@ -120,7 +158,26 @@
         "setup_3_label": "Tigers & salt 9-weight",
         "setup_3_weight": 9,
         "default_setup": "1",
-        "default_package": "combo"
+        "package_heading": "What's in the box",
+        "package_rod": "Rod only",
+        "package_rod_sub": "",
+        "package_combo": "Rod & reel",
+        "package_combo_sub": "",
+        "package_outfit": "Full outfit",
+        "package_outfit_sub": "Rod, reel and line",
+        "default_package": "combo",
+        "series_word": "Series",
+        "item_rod": "Rod",
+        "item_reel": "Reel",
+        "item_line": "Line",
+        "price_note": "incl. VAT",
+        "add_rod": "Add rod",
+        "add_combo": "Add combo",
+        "add_outfit": "Add outfit",
+        "added_label": "Added to your cart",
+        "error_label": "Sorry, we couldn't add that. Please try again.",
+        "sold_out_label": "Sold out · view",
+        "note": "<p>Not sure which they fish? Check the number above the cork handle on their rod: #5 is trout, #7 dams, #9 tigers and salt.</p>"
       }
     },
     "shop": {
@@ -175,58 +232,9 @@
       ],
       "settings": {
         "eyebrow": "Shop the range",
-        "heading": "Know what they want?"
+        "heading": "Know what they want?",
+        "tip": "<p>Tip: the line weight is printed just above the cork handle on their rod, like <strong>9' #5</strong>. Match the reel and line to that number.</p>"
       }
-    },
-    "fillers": {
-      "type": "gift-fillers",
-      "settings": {
-        "eyebrow": "Stocking fillers · all under R600",
-        "heading": "Small things they'll use every trip",
-        "collection": "stocking-fillers",
-        "limit": 12
-      }
-    },
-    "vouchers": {
-      "type": "gift-vouchers",
-      "settings": {
-        "eyebrow": "Gift vouchers",
-        "heading": "Let them choose",
-        "preselect": 4,
-        "send_on": "2026-12-25"
-      }
-    },
-    "promises": {
-      "type": "gift-promises",
-      "blocks": {
-        "promise_exchanges": {
-          "type": "promise",
-          "settings": {
-            "title": "Easy exchanges",
-            "text": "<p>Wrong line weight? Exchange unused gifts until 31 January with the gift receipt.</p>"
-          }
-        },
-        "promise_receipt": {
-          "type": "promise",
-          "settings": {
-            "title": "Gift receipt",
-            "text": "<p>Tick \"This is a gift\" at checkout and we leave prices off the packing slip.</p>"
-          }
-        },
-        "promise_ask": {
-          "type": "promise",
-          "settings": {
-            "title": "Ask the shop",
-            "text": "<p>WhatsApp us a photo of their rod or fly box and we'll tell you what fits.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "promise_exchanges",
-        "promise_receipt",
-        "promise_ask"
-      ],
-      "settings": {}
     },
     "beginner": {
       "type": "gift-beginner",
@@ -277,10 +285,103 @@
       "settings": {
         "eyebrow": "Brand new to fly fishing?",
         "heading": "Give the gift of fly fishing",
+        "text": "<p>Everything they need for day one: a complete rod kit and a box of proven flies.</p>",
         "kits_title": "Complete fly rod kits",
+        "kits_text": "Rod, reel and line, matched and ready to fish",
         "kits_url": "/collections/beginner-kits",
+        "packs_label": "Add a fly pack",
         "all_label": "View all fly packs",
-        "all_url": "/collections/fly-packs"
+        "all_url": "/collections/fly-packs",
+        "add_label": "Add",
+        "added_label": "Added",
+        "choose_label": "Choose",
+        "sold_out_label": "Sold out",
+        "error_label": "Sorry, we couldn't add that. Please try again."
+      }
+    },
+    "fillers": {
+      "type": "gift-fillers",
+      "settings": {
+        "eyebrow": "Stocking fillers · all under R600",
+        "heading": "Small things they'll use every trip",
+        "text": "<p>Consumables are the stocking filler every angler secretly wants: they run out of tippet and lose flies all season.</p>",
+        "collection": "stocking-fillers",
+        "limit": 12,
+        "all_label": "All",
+        "tabs_label": "Filter stocking fillers",
+        "add_label": "Add",
+        "added_label": "Added",
+        "choose_label": "Choose",
+        "sold_out_label": "Sold out",
+        "error_label": "Sorry, we couldn't add that. Please try again."
+      }
+    },
+    "vouchers": {
+      "type": "gift-vouchers",
+      "settings": {
+        "eyebrow": "Gift vouchers",
+        "heading": "Let them choose",
+        "text": "<p>Technical anglers often know exactly which model they want. A voucher lands in their inbox on the day you pick and works online and in store.</p>",
+        "product": "",
+        "preselect": 4,
+        "preview_label": "Voucher preview",
+        "card_brand": "Flyfishing",
+        "card_brand_accent": ".co.za",
+        "card_label": "Gift voucher",
+        "card_to_prefix": "For",
+        "card_to_fallback": "For someone who fishes",
+        "amount_label": "Amount",
+        "delivery_label": "Delivery",
+        "email_title": "Email it to them",
+        "email_sub": "On the date you choose",
+        "me_title": "Send it to me",
+        "me_sub": "Print it or put it in a card",
+        "name_label": "Their name",
+        "name_placeholder": "e.g. Sam",
+        "email_label": "Their email",
+        "email_placeholder": "name@example.com",
+        "send_on_label": "Send on",
+        "send_on": "2026-12-25",
+        "message_label": "Message",
+        "default_message": "Happy Christmas. Tight lines.",
+        "button_label": "Add voucher to cart",
+        "added_label": "Voucher added to your cart",
+        "error_label": "Sorry, we couldn't add the voucher. Please check the details and try again.",
+        "fine_print": "<p>Valid for 3 years. Use online or in store. No delivery fee.</p>"
+      }
+    },
+    "promises": {
+      "type": "gift-promises",
+      "blocks": {
+        "promise_exchanges": {
+          "type": "promise",
+          "settings": {
+            "title": "Easy exchanges",
+            "text": "<p>Wrong line weight? Exchange unused gifts until 31 January with the gift receipt.</p>"
+          }
+        },
+        "promise_receipt": {
+          "type": "promise",
+          "settings": {
+            "title": "Gift receipt",
+            "text": "<p>Tick \"This is a gift\" at checkout and we leave prices off the packing slip.</p>"
+          }
+        },
+        "promise_ask": {
+          "type": "promise",
+          "settings": {
+            "title": "Ask the shop",
+            "text": "<p>WhatsApp us a photo of their rod or fly box and we'll tell you what fits.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "promise_exchanges",
+        "promise_receipt",
+        "promise_ask"
+      ],
+      "settings": {
+        "label": "Gift promises"
       }
     }
   },
