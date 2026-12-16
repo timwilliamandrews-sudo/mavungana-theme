@@ -12,16 +12,6 @@
     "hero": {
       "type": "gift-hero",
       "blocks": {
-        "path_series": {
-          "type": "path",
-          "settings": {
-            "number": "3·5·7",
-            "title": "The series",
-            "text": "Ready-matched rod and reel combos for every kind of angler.",
-            "link_label": "Pick a series",
-            "link": "#series"
-          }
-        },
         "path_shop": {
           "type": "path",
           "settings": {
@@ -30,6 +20,16 @@
             "text": "Straight into the full range, or everything under R1,000.",
             "link_label": "Browse",
             "link": "#shop"
+          }
+        },
+        "path_series": {
+          "type": "path",
+          "settings": {
+            "number": "3·5·7",
+            "title": "The series",
+            "text": "Ready-matched rod and reel combos for every kind of angler.",
+            "link_label": "Pick a series",
+            "link": "#series"
           }
         },
         "path_fillers": {
@@ -54,8 +54,8 @@
         }
       },
       "block_order": [
-        "path_series",
         "path_shop",
+        "path_series",
         "path_fillers",
         "path_vouchers"
       ],
@@ -65,13 +65,76 @@
         "cutoff_2": "Regional: order by Wed 16 Dec",
         "cutoff_3": "Gift vouchers: instant, any time up to Christmas morning",
         "eyebrow": "Christmas 2026 · Gift guide",
-        "heading": "Gifts for the angler who knows their kit",
+        "heading": "Gifts for all types of fly enthusiasts",
         "highlight": "knows their kit",
         "lede": "<p>Buying for someone who talks about line weights and drag systems? You don't need to understand any of it. Pick a ready-matched combo, grab a few stocking fillers, or let them choose with a voucher.</p>",
         "paths_label": "Gift ideas on this page",
         "show_art": true,
         "hero_colour": "#1f3d2e",
         "strip_colour": "#b8862a"
+      }
+    },
+    "beginner": {
+      "type": "gift-beginner",
+      "blocks": {
+        "pack_1": {
+          "type": "pack",
+          "settings": {
+            "product": "standard-trout-pack",
+            "title": ""
+          }
+        },
+        "pack_2": {
+          "type": "pack",
+          "settings": {
+            "product": "river-selection-trout-fly-pack",
+            "title": ""
+          }
+        },
+        "pack_3": {
+          "type": "pack",
+          "settings": {
+            "product": "bass-fly-pack",
+            "title": ""
+          }
+        },
+        "pack_4": {
+          "type": "pack",
+          "settings": {
+            "product": "yellowfish-fly-pack",
+            "title": ""
+          }
+        },
+        "pack_5": {
+          "type": "pack",
+          "settings": {
+            "product": "west-coast-fly-pack",
+            "title": ""
+          }
+        }
+      },
+      "block_order": [
+        "pack_1",
+        "pack_2",
+        "pack_3",
+        "pack_4",
+        "pack_5"
+      ],
+      "settings": {
+        "eyebrow": "Brand new to fly fishing?",
+        "heading": "Give the gift of fly fishing",
+        "text": "<p>Everything they need for day one: a complete rod kit and a box of proven flies.</p>",
+        "kits_title": "Complete fly rod kits",
+        "kits_text": "Rod, reel and line, matched and ready to fish",
+        "kits_url": "/collections/beginner-kits",
+        "packs_label": "Add a fly pack",
+        "all_label": "View all fly packs",
+        "all_url": "/collections/fly-packs",
+        "add_label": "Add",
+        "added_label": "Added",
+        "choose_label": "Choose",
+        "sold_out_label": "Sold out",
+        "error_label": "Sorry, we couldn't add that. Please try again."
       }
     },
     "series": {
@@ -239,69 +302,6 @@
         "tip": "<p>Tip: the line weight is printed just above the cork handle on their rod, like <strong>9' #5</strong>. Match the reel and line to that number.</p>"
       }
     },
-    "beginner": {
-      "type": "gift-beginner",
-      "blocks": {
-        "pack_1": {
-          "type": "pack",
-          "settings": {
-            "product": "standard-trout-pack",
-            "title": ""
-          }
-        },
-        "pack_2": {
-          "type": "pack",
-          "settings": {
-            "product": "river-selection-trout-fly-pack",
-            "title": ""
-          }
-        },
-        "pack_3": {
-          "type": "pack",
-          "settings": {
-            "product": "bass-fly-pack",
-            "title": ""
-          }
-        },
-        "pack_4": {
-          "type": "pack",
-          "settings": {
-            "product": "yellowfish-fly-pack",
-            "title": ""
-          }
-        },
-        "pack_5": {
-          "type": "pack",
-          "settings": {
-            "product": "west-coast-fly-pack",
-            "title": ""
-          }
-        }
-      },
-      "block_order": [
-        "pack_1",
-        "pack_2",
-        "pack_3",
-        "pack_4",
-        "pack_5"
-      ],
-      "settings": {
-        "eyebrow": "Brand new to fly fishing?",
-        "heading": "Give the gift of fly fishing",
-        "text": "<p>Everything they need for day one: a complete rod kit and a box of proven flies.</p>",
-        "kits_title": "Complete fly rod kits",
-        "kits_text": "Rod, reel and line, matched and ready to fish",
-        "kits_url": "/collections/beginner-kits",
-        "packs_label": "Add a fly pack",
-        "all_label": "View all fly packs",
-        "all_url": "/collections/fly-packs",
-        "add_label": "Add",
-        "added_label": "Added",
-        "choose_label": "Choose",
-        "sold_out_label": "Sold out",
-        "error_label": "Sorry, we couldn't add that. Please try again."
-      }
-    },
     "fillers": {
       "type": "gift-fillers",
       "settings": {
@@ -390,9 +390,9 @@
   },
   "order": [
     "hero",
+    "beginner",
     "series",
     "shop",
-    "beginner",
     "fillers",
     "vouchers",
     "promises"
