@@ -81,9 +81,9 @@
         "lede": "<p>Buying for someone who talks about line weights and drag systems? You don't need to understand any of it. Pick a ready-matched combo, grab a few stocking fillers, or let them choose with a voucher.</p>",
         "paths_label": "Gift ideas on this page",
         "show_art": true,
+        "show_snow": true,
         "hero_colour": "#1f3d2e",
-        "strip_colour": "#b8862a",
-        "show_snow": true
+        "strip_colour": "#b8862a"
       }
     },
     "beginner": {
@@ -283,7 +283,7 @@
         "added_label": "Added to your cart",
         "error_label": "Sorry, we couldn't add that. Please try again.",
         "sold_out_label": "Sold out · view",
-        "note": "<p>Not sure which they fish? Check the number above the cork handle on their rod: #5 is trout, #7 dams, #9 tigers and salt.</p>"
+        "note": "<p>Not sure which they fish? Check the number above the cork handle on their rod: #5 is trout and yellows, #7 tigers and bass, #9 Salt water.</p>"
       }
     },
     "shop": {
