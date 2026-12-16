@@ -14,7 +14,7 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "settings": {
-        "background": "#105BFC",
+        "background": "#000000",
         "text_color": "#eef3ef",
         "text": "Fast delivery from R99 anywhere in South Africa",
         "text_position": "left",
