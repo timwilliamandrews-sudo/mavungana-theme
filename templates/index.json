@@ -58,6 +58,23 @@
             "link": "shopify://pages/the-worlds-greatest-sea-run-brown-trout-fishery"
           }
         },
+        "164727341843de7f38-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/christmas-green-tile-with-gold-fly-rod-silhouette.png",
+            "show_overlay": true,
+            "overlay_opacity": 46,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "CHRISTMAS GIFTS FOR EVERYONE",
+            "content": "Give the gift of fly fishing this Christmas with handpicked selections for all skillsets!",
+            "content_position": "middle_center",
+            "button_background": "#B21C1C",
+            "button_text_color": "#ffffff",
+            "button_text": "AVAILABILITY",
+            "link": "shopify://pages/dullstroom-day-waters"
+          }
+        },
         "164727341843de7f38-1": {
           "type": "item",
           "settings": {
@@ -91,31 +108,14 @@
             "button_text": "MORE INFO",
             "link": "shopify://pages/yellowfish-drifts-on-the-vaal-river"
           }
-        },
-        "164727341843de7f38-2": {
-          "type": "item",
-          "settings": {
-            "image": "shopify://shop_images/cartoon-santa-fly-fishing.png",
-            "show_overlay": true,
-            "overlay_opacity": 46,
-            "background": "#f3f4f4",
-            "text_color": "#ffffff",
-            "title": "BOOK DULLSTROOM FISHING",
-            "content": "Book one of our beginner or trophy waters before your next visit to Dullstroom.",
-            "content_position": "top_left",
-            "button_background": "#000000",
-            "button_text_color": "#ffffff",
-            "button_text": "AVAILABILITY",
-            "link": "shopify://pages/dullstroom-day-waters"
-          }
         }
       },
       "block_order": [
         "164727341843de7f38-0",
         "164727341843de7f38-3",
+        "164727341843de7f38-2",
         "164727341843de7f38-1",
-        "164727341843de7f38-4",
-        "164727341843de7f38-2"
+        "164727341843de7f38-4"
       ],
       "settings": {
         "section_size": "medium",
