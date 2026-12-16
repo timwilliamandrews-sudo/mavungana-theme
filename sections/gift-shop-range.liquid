@@ -1,0 +1,105 @@
+{%- comment -%}
+  Christmas gift page: "Shop the range" tiles linking to existing collections. A tile without an image
+  shows a simple line drawing (rod, reel, line or gift box).
+{%- endcomment -%}
+{{ 'christmas-gifts.css' | asset_url | stylesheet_tag }}
+
+<section class="mav xg xg-shop" id="shop" aria-labelledby="xg-shop-{{ section.id }}">
+  <div class="mav-wrap">
+    <div class="xg-head">
+      {%- if section.settings.eyebrow != blank -%}<p class="mav-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="xg-h2" id="xg-shop-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.tip != blank -%}<div class="xg-head__text">{{ section.settings.tip }}</div>{%- endif -%}
+    </div>
+
+    <div class="xg-cats">
+      {%- for block in section.blocks -%}
+        <a class="xg-cat{% if block.settings.highlight %} xg-cat--hot{% endif %}" href="{{ block.settings.url | default: '#' }}" {{ block.shopify_attributes }}>
+          <div class="xg-art">
+            {%- if block.settings.image -%}
+              {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(max-width: 820px) 50vw, 300px', widths: '300,400,600,800', alt: '' }}
+            {%- else -%}
+              <svg viewBox="0 0 320 180" aria-hidden="true" focusable="false">
+                {%- case block.settings.art -%}
+                  {%- when 'rod' -%}
+                    <path d="M20 130 L300 50" stroke="currentColor" stroke-width="3"/>
+                    <rect x="40" y="114" width="46" height="12" rx="5" transform="rotate(-16 63 120)" fill="#C9A46A"/>
+                  {%- when 'reel' -%}
+                    <circle cx="160" cy="90" r="46" fill="none" stroke="currentColor" stroke-width="6"/>
+                    <circle cx="160" cy="90" r="12" fill="currentColor" opacity=".4"/>
+                    <path d="M200 90h40" stroke="currentColor" stroke-width="6"/>
+                  {%- when 'line' -%}
+                    <circle cx="160" cy="90" r="40" fill="none" stroke="#C9A43A" stroke-width="14"/>
+                    <circle cx="160" cy="90" r="22" fill="none" stroke="currentColor" stroke-width="2"/>
+                  {%- else -%}
+                    <rect x="110" y="54" width="100" height="72" rx="8" fill="none" stroke="currentColor" stroke-width="4"/>
+                    <path d="M140 54v-12h40v12" fill="none" stroke="currentColor" stroke-width="4"/>
+                    <path d="M110 84h100" stroke="var(--mav-tiger)" stroke-width="4"/>
+                {%- endcase -%}
+              </svg>
+            {%- endif -%}
+          </div>
+          <div class="xg-cat__body">
+            {%- if block.settings.title != blank -%}<h3 class="xg-cat__title">{{ block.settings.title | escape }}</h3>{%- endif -%}
+            {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Gift shop the range",
+  "tag": "div",
+  "class": "shopify-section--gift-shop-range",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop the range" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Know what they want?" },
+    {
+      "type": "richtext",
+      "id": "tip",
+      "label": "Tip",
+      "default": "<p>Tip: the line weight is printed just above the cork handle on their rod, like <strong>9' #5</strong>. Match the reel and line to that number.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        {
+          "type": "select",
+          "id": "art",
+          "label": "Drawing when there is no image",
+          "options": [
+            { "value": "rod", "label": "Rod" },
+            { "value": "reel", "label": "Reel" },
+            { "value": "line", "label": "Line" },
+            { "value": "kit", "label": "Gift box" }
+          ],
+          "default": "kit"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Fly rods" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Every rod in stock" },
+        { "type": "url", "id": "url", "label": "Link" },
+        { "type": "checkbox", "id": "highlight", "label": "Highlight in the accent colour", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gift shop the range",
+      "blocks": [
+        { "type": "tile", "settings": { "art": "rod", "title": "Fly rods", "text": "Every rod in stock" } },
+        { "type": "tile", "settings": { "art": "reel", "title": "Fly reels", "text": "Match it to their rod's #" } },
+        { "type": "tile", "settings": { "art": "line", "title": "Fly lines", "text": "A fresh line every season" } },
+        { "type": "tile", "settings": { "art": "kit", "title": "Under R1,000", "text": "Gifts across the shop", "highlight": true } }
+      ]
+    }
+  ]
+}
+{% endschema %}

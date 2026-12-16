@@ -1,0 +1,361 @@
+{%- comment -%}
+  Christmas gift page: 3 · 5 · 7 series combos. Each tier block has a rod, reel and line product per
+  setup (9 pickers). Variants are chosen by line weight (snippets/gift-variant-pick.liquid). All three
+  setups are rendered server-side; christmas-gifts.js only shows/hides them, strikes out items not in
+  the chosen package and swaps in the pre-computed total. No discounts: items add at their own prices.
+{%- endcomment -%}
+{%- liquid
+  assign default_setup = section.settings.default_setup | plus: 0
+  case section.settings.default_package
+    when 'rod'
+      assign default_n = 1
+    when 'outfit'
+      assign default_n = 3
+    else
+      assign default_n = 2
+  endcase
+  assign item_keys = 'rod,reel,line' | split: ','
+  assign pkg_keys = 'rod,combo,outfit' | split: ','
+-%}
+
+{{ 'mav-destination.css' | asset_url | stylesheet_tag }}
+{{ 'christmas-gifts.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'christmas-gifts.js' | asset_url }}" defer></script>
+
+<section class="mav xg xg-series" id="series" aria-labelledby="xg-series-{{ section.id }}" data-xg-series data-setup="{{ default_setup }}" data-package="{{ section.settings.default_package }}">
+  <div class="mav-wrap">
+    <div class="xg-head">
+      {%- if section.settings.eyebrow != blank -%}<p class="mav-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="xg-h2" id="xg-series-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}<div class="xg-head__text">{{ section.settings.text }}</div>{%- endif -%}
+    </div>
+
+    <div class="xg-sbar">
+      <div>
+        <p class="xg-label" id="xg-setup-label-{{ section.id }}">{{ section.settings.setup_heading | escape }}</p>
+        <div class="xg-choices" role="group" aria-labelledby="xg-setup-label-{{ section.id }}">
+          {%- for s in (1..3) -%}
+            {%- liquid
+              assign label_key = 'setup_' | append: s | append: '_label'
+              assign label = section.settings[label_key] | strip
+              assign words = label | split: ' '
+              assign last_word = words | last
+              assign main = label
+              assign sub = ''
+              if words.size > 1 and last_word contains 'weight'
+                assign main = label | remove_last: last_word | strip
+                assign sub = last_word
+              endif
+            -%}
+            <button type="button" class="xg-choice" data-xg-setup="{{ s }}" aria-pressed="{% if s == default_setup %}true{% else %}false{% endif %}">
+              <b>{{ main | escape }}</b>{% if sub != blank %}<small>{{ sub | escape }}</small>{% endif %}
+            </button>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div>
+        <p class="xg-label" id="xg-pkg-label-{{ section.id }}">{{ section.settings.package_heading | escape }}</p>
+        <div class="xg-choices" role="group" aria-labelledby="xg-pkg-label-{{ section.id }}">
+          {%- for pkg in pkg_keys -%}
+            {%- liquid
+              assign title_key = 'package_' | append: pkg
+              assign sub_key = 'package_' | append: pkg | append: '_sub'
+            -%}
+            <button type="button" class="xg-choice" data-xg-package="{{ pkg }}" aria-pressed="{% if pkg == section.settings.default_package %}true{% else %}false{% endif %}">
+              <b>{{ section.settings[title_key] | escape }}</b>
+              {%- if section.settings[sub_key] != blank -%}<small>{{ section.settings[sub_key] | escape }}</small>{%- endif -%}
+            </button>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+
+    <div class="xg-tiers">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign totals_json = ''
+          assign default_total = 0
+          assign default_addable = 0
+        -%}
+        <article class="xg-tier" data-xg-tier {{ block.shopify_attributes }}>
+          <div class="xg-tier__head" style="background: {{ block.settings.colour }};">
+            <div class="xg-tier__big">{{ block.settings.number | escape }}<small>{{ section.settings.series_word | escape }}</small></div>
+            <div>
+              <h3 class="xg-tier__name">{{ block.settings.name | escape }}</h3>
+              {%- if block.settings.who != blank -%}<div class="xg-tier__who">{{ block.settings.who | escape }}</div>{%- endif -%}
+            </div>
+            {%- if block.settings.badge != blank -%}
+              <span class="xg-badge{% if block.settings.badge_style == 'gold' %} xg-badge--gold{% endif %}">{{ block.settings.badge | escape }}</span>
+            {%- endif -%}
+          </div>
+
+          <div class="xg-tier__body">
+            {%- if block.settings.pitch != blank -%}<p class="xg-tier__pitch">{{ block.settings.pitch | escape }}</p>{%- endif -%}
+
+            {%- for s in (1..3) -%}
+              {%- liquid
+                assign weight_key = 'setup_' | append: s | append: '_weight'
+                assign weight = section.settings[weight_key]
+                assign sum_1 = 0
+                assign sum_2 = 0
+                assign sum_3 = 0
+                assign addable_1 = 0
+                assign addable_2 = 0
+                assign addable_3 = 0
+              -%}
+              <ul class="xg-kit" role="list" data-setup="{{ s }}"{% unless s == default_setup %} hidden{% endunless %}>
+                {%- for key in item_keys -%}
+                  {%- liquid
+                    assign index = forloop.index
+                    assign product_key = key | append: '_' | append: s
+                    assign product = block.settings[product_key]
+                    assign label_key = 'item_' | append: key
+                    assign item_label = section.settings[label_key]
+                  -%}
+                  {%- if product == blank -%}
+                    {%- if request.design_mode -%}
+                      <li data-index="{{ index }}"{% if index > default_n %} class="is-off"{% endif %}><span><em>{{ item_label | escape }}</em>Pick a product for setup {{ s }}</span><span class="xg-mono">–</span></li>
+                    {%- endif -%}
+                    {%- continue -%}
+                  {%- endif -%}
+
+                  {%- capture variant_id -%}{% render 'gift-variant-pick', product: product, weight: weight %}{%- endcapture -%}
+                  {%- liquid
+                    assign variant_id = variant_id | strip
+                    assign variant = nil
+                    if variant_id != blank
+                      assign id_number = variant_id | plus: 0
+                      for v in product.variants
+                        if v.id == id_number
+                          assign variant = v
+                          break
+                        endif
+                      endfor
+                    endif
+                  -%}
+
+                  <li data-index="{{ index }}"{% if variant %} data-variant="{{ variant.id }}"{% endif %}{% if index > default_n %} class="is-off"{% endif %}>
+                    <span>
+                      <em>{{ item_label | escape }}</em>
+                      {%- if variant -%}
+                        <a href="{{ variant.url }}">{{ product.title | escape }}</a>
+                        {%- unless product.has_only_default_variant -%}<span class="xg-kit__variant">{{ variant.title | escape }}</span>{%- endunless -%}
+                      {%- else -%}
+                        <a href="{{ product.url }}">{{ product.title | escape }}</a>
+                      {%- endif -%}
+                    </span>
+                    {%- if variant -%}
+                      <span class="xg-mono">{{ variant.price | money }}</span>
+                    {%- else -%}
+                      <a class="xg-kit__soldout" href="{{ product.url }}">{{ section.settings.sold_out_label | escape }}</a>
+                    {%- endif -%}
+                  </li>
+
+                  {%- liquid
+                    if variant
+                      assign sum_3 = sum_3 | plus: variant.price
+                      assign addable_3 = addable_3 | plus: 1
+                      if index <= 2
+                        assign sum_2 = sum_2 | plus: variant.price
+                        assign addable_2 = addable_2 | plus: 1
+                      endif
+                      if index == 1
+                        assign sum_1 = sum_1 | plus: variant.price
+                        assign addable_1 = addable_1 | plus: 1
+                      endif
+                    endif
+                  -%}
+                {%- endfor -%}
+              </ul>
+
+              {%- liquid
+                capture setup_json
+                  echo '"' | append: s | append: '":{'
+                  echo '"rod":' | append: addable_1 | append: ',"rodTotal":'
+                  echo sum_1 | money | json
+                  echo ',"combo":' | append: addable_2 | append: ',"comboTotal":'
+                  echo sum_2 | money | json
+                  echo ',"outfit":' | append: addable_3 | append: ',"outfitTotal":'
+                  echo sum_3 | money | json
+                  echo '}'
+                endcapture
+                unless totals_json == blank
+                  assign totals_json = totals_json | append: ','
+                endunless
+                assign totals_json = totals_json | append: setup_json
+
+                if s == default_setup
+                  case default_n
+                    when 1
+                      assign default_total = sum_1
+                      assign default_addable = addable_1
+                    when 2
+                      assign default_total = sum_2
+                      assign default_addable = addable_2
+                    else
+                      assign default_total = sum_3
+                      assign default_addable = addable_3
+                  endcase
+                endif
+              -%}
+            {%- endfor -%}
+
+            {%- liquid
+              assign totals_json = '{' | append: totals_json | append: '}'
+            -%}
+            <script type="application/json" data-xg-totals>{{ totals_json }}</script>
+
+            {%- assign add_key = 'add_' | append: section.settings.default_package -%}
+            <div class="xg-tier__buy">
+              <div class="xg-price"><span data-xg-total>{{ default_total | money }}</span>{%- if section.settings.price_note != blank -%}<small>{{ section.settings.price_note | escape }}</small>{%- endif -%}</div>
+              <button type="button" class="mav-btn" data-xg-add-combo{% if default_addable == 0 %} disabled{% endif %}>{{ section.settings[add_key] | escape }}</button>
+            </div>
+            <p class="xg-status" data-xg-status role="status" hidden></p>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.note != blank -%}<div class="xg-snote">{{ section.settings.note }}</div>{%- endif -%}
+  </div>
+
+  <script type="application/json" data-xg-series-config>
+    {
+      "add": {
+        "rod": {{ section.settings.add_rod | json }},
+        "combo": {{ section.settings.add_combo | json }},
+        "outfit": {{ section.settings.add_outfit | json }}
+      },
+      "added": {{ section.settings.added_label | json }},
+      "error": {{ section.settings.error_label | json }}
+    }
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Gift series",
+  "tag": "div",
+  "class": "shopify-section--gift-series",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The 3 · 5 · 7 series · rod and reel combos" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Pick their series" },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Like choosing a car range: the 3 gets them fishing properly, the 5 is for the weekend-every-weekend angler, the 7 is the one they'd never buy for themselves. Every combo is matched by our guides and ready to fish.</p>"
+    },
+    { "type": "header", "content": "Their fishing" },
+    { "type": "text", "id": "setup_heading", "label": "Label", "default": "Their fishing" },
+    {
+      "type": "text",
+      "id": "setup_1_label",
+      "label": "Setup 1",
+      "info": "A last word ending in \"weight\" (e.g. 5-weight) is shown on a second line.",
+      "default": "Trout & yellows 5-weight"
+    },
+    { "type": "range", "id": "setup_1_weight", "label": "Setup 1 line weight", "info": "Used to pick each product's variant: 5 matches 5WT, #5, 5/6 or 4/5.", "min": 1, "max": 14, "step": 1, "default": 5 },
+    { "type": "text", "id": "setup_2_label", "label": "Setup 2", "default": "Dams & bass 7-weight" },
+    { "type": "range", "id": "setup_2_weight", "label": "Setup 2 line weight", "min": 1, "max": 14, "step": 1, "default": 7 },
+    { "type": "text", "id": "setup_3_label", "label": "Setup 3", "default": "Tigers & salt 9-weight" },
+    { "type": "range", "id": "setup_3_weight", "label": "Setup 3 line weight", "min": 1, "max": 14, "step": 1, "default": 9 },
+    {
+      "type": "select",
+      "id": "default_setup",
+      "label": "Selected setup on page load",
+      "options": [
+        { "value": "1", "label": "Setup 1" },
+        { "value": "2", "label": "Setup 2" },
+        { "value": "3", "label": "Setup 3" }
+      ],
+      "default": "1"
+    },
+    { "type": "header", "content": "What's in the box" },
+    { "type": "text", "id": "package_heading", "label": "Label", "default": "What's in the box" },
+    { "type": "text", "id": "package_rod", "label": "Rod only", "default": "Rod only" },
+    { "type": "text", "id": "package_rod_sub", "label": "Rod only: second line" },
+    { "type": "text", "id": "package_combo", "label": "Rod & reel", "default": "Rod & reel" },
+    { "type": "text", "id": "package_combo_sub", "label": "Rod & reel: second line" },
+    { "type": "text", "id": "package_outfit", "label": "Full outfit", "default": "Full outfit" },
+    { "type": "text", "id": "package_outfit_sub", "label": "Full outfit: second line", "default": "Rod, reel and line" },
+    {
+      "type": "select",
+      "id": "default_package",
+      "label": "Selected package on page load",
+      "options": [
+        { "value": "rod", "label": "Rod only" },
+        { "value": "combo", "label": "Rod & reel" },
+        { "value": "outfit", "label": "Full outfit" }
+      ],
+      "default": "combo"
+    },
+    { "type": "header", "content": "Cards" },
+    { "type": "text", "id": "series_word", "label": "Word after the number", "default": "Series" },
+    { "type": "text", "id": "item_rod", "label": "Rod label", "default": "Rod" },
+    { "type": "text", "id": "item_reel", "label": "Reel label", "default": "Reel" },
+    { "type": "text", "id": "item_line", "label": "Line label", "default": "Line" },
+    { "type": "text", "id": "price_note", "label": "Note under the total", "default": "incl. VAT" },
+    { "type": "text", "id": "add_rod", "label": "Button: rod only", "default": "Add rod" },
+    { "type": "text", "id": "add_combo", "label": "Button: rod & reel", "default": "Add combo" },
+    { "type": "text", "id": "add_outfit", "label": "Button: full outfit", "default": "Add outfit" },
+    { "type": "text", "id": "added_label", "label": "Added message", "default": "Added to your cart" },
+    { "type": "text", "id": "error_label", "label": "Error message", "default": "Sorry, we couldn't add that. Please try again." },
+    { "type": "text", "id": "sold_out_label", "label": "Sold out link", "info": "Shown for a product with no available variant. It links to the product and is left out of the total.", "default": "Sold out · view" },
+    {
+      "type": "richtext",
+      "id": "note",
+      "label": "Note under the cards",
+      "default": "<p>Not sure which they fish? Check the number above the cork handle on their rod: #5 is trout, #7 dams, #9 tigers and salt.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tier",
+      "name": "Tier",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "3" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Beginner" },
+        { "type": "text", "id": "who", "label": "Who it's for", "default": "New to it, or about to be" },
+        { "type": "textarea", "id": "pitch", "label": "Pitch", "default": "Forgiving, guaranteed kit that won't hold them back for years." },
+        { "type": "text", "id": "badge", "label": "Badge", "default": "Best value" },
+        {
+          "type": "select",
+          "id": "badge_style",
+          "label": "Badge colour",
+          "options": [
+            { "value": "accent", "label": "Orange" },
+            { "value": "gold", "label": "Gold" }
+          ],
+          "default": "accent"
+        },
+        { "type": "color", "id": "colour", "label": "Header colour", "default": "#6F8F86" },
+        { "type": "header", "content": "Setup 1" },
+        { "type": "product", "id": "rod_1", "label": "Rod" },
+        { "type": "product", "id": "reel_1", "label": "Reel" },
+        { "type": "product", "id": "line_1", "label": "Line" },
+        { "type": "header", "content": "Setup 2" },
+        { "type": "product", "id": "rod_2", "label": "Rod" },
+        { "type": "product", "id": "reel_2", "label": "Reel" },
+        { "type": "product", "id": "line_2", "label": "Line" },
+        { "type": "header", "content": "Setup 3" },
+        { "type": "product", "id": "rod_3", "label": "Rod" },
+        { "type": "product", "id": "reel_3", "label": "Reel" },
+        { "type": "product", "id": "line_3", "label": "Line" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gift series",
+      "blocks": [
+        { "type": "tier", "settings": { "number": "3", "name": "Beginner", "who": "New to it, or about to be", "pitch": "Forgiving, guaranteed kit that won't hold them back for years.", "badge": "Best value", "badge_style": "accent", "colour": "#6F8F86" } },
+        { "type": "tier", "settings": { "number": "5", "name": "Fishing obsessed", "who": "Fishes every weekend, reads the forums", "pitch": "Lighter, faster, sealed drags. The kit they keep looking at online.", "badge": "Guide pick", "badge_style": "accent", "colour": "#24505A" } },
+        { "type": "tier", "settings": { "number": "7", "name": "Connoisseur", "who": "Has good kit and appreciates craft", "pitch": "Heirloom rods and reels. The gift they'd never buy for themselves.", "badge": "Flagship", "badge_style": "gold", "colour": "#2E3A36" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

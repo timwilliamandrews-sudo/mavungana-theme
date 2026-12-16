@@ -1,0 +1,240 @@
+{
+  "sections": {
+    "hero": {
+      "type": "gift-hero",
+      "blocks": {
+        "path_series": {
+          "type": "path",
+          "settings": {
+            "number": "3·5·7",
+            "title": "The series",
+            "text": "Ready-matched rod and reel combos for every kind of angler.",
+            "link_label": "Pick a series",
+            "link": "#series"
+          }
+        },
+        "path_shop": {
+          "type": "path",
+          "settings": {
+            "number": "01",
+            "title": "Rods, reels, lines",
+            "text": "Straight into the full range, or everything under R1,000.",
+            "link_label": "Browse",
+            "link": "#shop"
+          }
+        },
+        "path_fillers": {
+          "type": "path",
+          "settings": {
+            "number": "02",
+            "title": "Stocking fillers",
+            "text": "Flies, tippet, tools and fun bits under R600.",
+            "link_label": "Browse",
+            "link": "#fillers"
+          }
+        },
+        "path_vouchers": {
+          "type": "path",
+          "settings": {
+            "number": "03",
+            "title": "Gift vouchers",
+            "text": "Emailed on Christmas morning. Never the wrong size.",
+            "link_label": "Choose an amount",
+            "link": "#vouchers"
+          }
+        }
+      },
+      "block_order": [
+        "path_series",
+        "path_shop",
+        "path_fillers",
+        "path_vouchers"
+      ],
+      "settings": {
+        "cutoff_title": "Christmas delivery cut-offs",
+        "cutoff_1": "Main centres: order by Fri 18 Dec",
+        "cutoff_2": "Regional: order by Wed 16 Dec",
+        "cutoff_3": "Gift vouchers: instant, any time up to Christmas morning",
+        "eyebrow": "Christmas 2026 · Gift guide",
+        "heading": "Gifts for the angler who knows their kit",
+        "highlight": "knows their kit",
+        "lede": "<p>Buying for someone who talks about line weights and drag systems? You don't need to understand any of it. Pick a ready-matched combo, grab a few stocking fillers, or let them choose with a voucher.</p>",
+        "paths_label": "Gift ideas on this page",
+        "show_art": true,
+        "hero_colour": "#1F3D2E",
+        "strip_colour": "#B8862A"
+      }
+    },
+    "series": {
+      "type": "gift-series",
+      "blocks": {
+        "tier_3": {
+          "type": "tier",
+          "settings": {
+            "number": "3",
+            "name": "Beginner",
+            "who": "New to it, or about to be",
+            "pitch": "Forgiving, guaranteed kit that won't hold them back for years.",
+            "badge": "Best value",
+            "badge_style": "accent",
+            "colour": "#6F8F86"
+          }
+        },
+        "tier_5": {
+          "type": "tier",
+          "settings": {
+            "number": "5",
+            "name": "Fishing obsessed",
+            "who": "Fishes every weekend, reads the forums",
+            "pitch": "Lighter, faster, sealed drags. The kit they keep looking at online.",
+            "badge": "Guide pick",
+            "badge_style": "accent",
+            "colour": "#24505A"
+          }
+        },
+        "tier_7": {
+          "type": "tier",
+          "settings": {
+            "number": "7",
+            "name": "Connoisseur",
+            "who": "Has good kit and appreciates craft",
+            "pitch": "Heirloom rods and reels. The gift they'd never buy for themselves.",
+            "badge": "Flagship",
+            "badge_style": "gold",
+            "colour": "#2E3A36"
+          }
+        }
+      },
+      "block_order": [
+        "tier_3",
+        "tier_5",
+        "tier_7"
+      ],
+      "settings": {
+        "eyebrow": "The 3 · 5 · 7 series · rod and reel combos",
+        "heading": "Pick their series",
+        "setup_1_label": "Trout & yellows 5-weight",
+        "setup_1_weight": 5,
+        "setup_2_label": "Dams & bass 7-weight",
+        "setup_2_weight": 7,
+        "setup_3_label": "Tigers & salt 9-weight",
+        "setup_3_weight": 9,
+        "default_setup": "1",
+        "default_package": "combo"
+      }
+    },
+    "shop": {
+      "type": "gift-shop-range",
+      "blocks": {
+        "tile_rods": {
+          "type": "tile",
+          "settings": {
+            "art": "rod",
+            "title": "Fly rods",
+            "text": "Every rod in stock",
+            "url": "/collections/fly-rods",
+            "highlight": false
+          }
+        },
+        "tile_reels": {
+          "type": "tile",
+          "settings": {
+            "art": "reel",
+            "title": "Fly reels",
+            "text": "Match it to their rod's #",
+            "url": "/collections/fly-reels",
+            "highlight": false
+          }
+        },
+        "tile_lines": {
+          "type": "tile",
+          "settings": {
+            "art": "line",
+            "title": "Fly lines",
+            "text": "A fresh line every season",
+            "url": "/collections/fly-lines",
+            "highlight": false
+          }
+        },
+        "tile_under": {
+          "type": "tile",
+          "settings": {
+            "art": "kit",
+            "title": "Under R1,000",
+            "text": "Gifts across the shop",
+            "url": "/collections/all?filter.v.price.lte=1000",
+            "highlight": true
+          }
+        }
+      },
+      "block_order": [
+        "tile_rods",
+        "tile_reels",
+        "tile_lines",
+        "tile_under"
+      ],
+      "settings": {
+        "eyebrow": "Shop the range",
+        "heading": "Know what they want?"
+      }
+    },
+    "fillers": {
+      "type": "gift-fillers",
+      "settings": {
+        "eyebrow": "Stocking fillers · all under R600",
+        "heading": "Small things they'll use every trip",
+        "collection": "stocking-fillers",
+        "limit": 12
+      }
+    },
+    "vouchers": {
+      "type": "gift-vouchers",
+      "settings": {
+        "eyebrow": "Gift vouchers",
+        "heading": "Let them choose",
+        "preselect": 4,
+        "send_on": "2026-12-25"
+      }
+    },
+    "promises": {
+      "type": "gift-promises",
+      "blocks": {
+        "promise_exchanges": {
+          "type": "promise",
+          "settings": {
+            "title": "Easy exchanges",
+            "text": "<p>Wrong line weight? Exchange unused gifts until 31 January with the gift receipt.</p>"
+          }
+        },
+        "promise_receipt": {
+          "type": "promise",
+          "settings": {
+            "title": "Gift receipt",
+            "text": "<p>Tick \"This is a gift\" at checkout and we leave prices off the packing slip.</p>"
+          }
+        },
+        "promise_ask": {
+          "type": "promise",
+          "settings": {
+            "title": "Ask the shop",
+            "text": "<p>WhatsApp us a photo of their rod or fly box and we'll tell you what fits.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "promise_exchanges",
+        "promise_receipt",
+        "promise_ask"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "series",
+    "shop",
+    "fillers",
+    "vouchers",
+    "promises"
+  ]
+}

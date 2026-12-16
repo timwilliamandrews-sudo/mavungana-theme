@@ -1,0 +1,128 @@
+{%- comment -%}
+  Christmas gift page: stocking fillers from one collection. Tabs are "All" plus each product type
+  found in the products shown; filtering is client-side (christmas-gifts.js). Single-variant products
+  get a quick "Add" (/cart/add.js); products with options link to the product page.
+{%- endcomment -%}
+{%- liquid
+  assign collection = section.settings.collection
+  assign limit = section.settings.limit
+  assign types = ''
+  for product in collection.products limit: limit
+    assign type = product.type | strip
+    if type == blank
+      continue
+    endif
+    assign needle = '|' | append: type | append: '|'
+    assign haystack = '|' | append: types | append: '|'
+    unless haystack contains needle
+      if types == blank
+        assign types = type
+      else
+        assign types = types | append: '|' | append: type
+      endif
+    endunless
+  endfor
+  assign type_list = types | split: '|'
+-%}
+
+{{ 'christmas-gifts.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'christmas-gifts.js' | asset_url }}" defer></script>
+
+<section class="mav xg xg-fillers" id="fillers" aria-labelledby="xg-fillers-{{ section.id }}" data-xg-fillers>
+  <div class="mav-wrap">
+    <div class="xg-head">
+      {%- if section.settings.eyebrow != blank -%}<p class="mav-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="xg-h2" id="xg-fillers-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}<div class="xg-head__text">{{ section.settings.text }}</div>{%- endif -%}
+    </div>
+
+    {%- if collection == blank or collection.products_count == 0 -%}
+      {%- if request.design_mode -%}
+        <p class="xg-head__text">Choose a collection with products in the section settings.</p>
+      {%- endif -%}
+    {%- else -%}
+      {%- if type_list.size > 1 -%}
+        <div class="xg-tabs" role="group" aria-label="{{ section.settings.tabs_label | escape }}">
+          <button type="button" class="xg-tab" data-xg-type="" aria-pressed="true">{{ section.settings.all_label | escape }}</button>
+          {%- for type in type_list -%}
+            <button type="button" class="xg-tab" data-xg-type="{{ type | escape }}" aria-pressed="false">{{ type | escape }}</button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      <div class="xg-fgrid">
+        {%- for product in collection.products limit: limit -%}
+          {%- assign variant = product.first_available_variant -%}
+          <article class="xg-fcard" data-type="{{ product.type | strip | escape }}">
+            <a class="xg-art" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+              {%- if product.featured_media -%}
+                {{ product.featured_media | image_url: width: 500 | image_tag: loading: 'lazy', sizes: '(max-width: 600px) 50vw, (max-width: 1040px) 25vw, 200px', widths: '200,300,400,500', alt: '' }}
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag }}
+              {%- endif -%}
+            </a>
+            <div class="xg-fcard__body">
+              <h3 class="xg-fcard__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+              <div class="xg-fcard__row">
+                <div class="xg-price">
+                  {%- if product.price_varies -%}
+                    {%- assign price_min = product.price_min | money -%}
+                    {{ 'collection.product.from_price_html' | t: price_min: price_min }}
+                  {%- else -%}
+                    {{ product.price | money }}
+                  {%- endif -%}
+                </div>
+                {%- if product.variants.size > 1 -%}
+                  <a class="xg-add" href="{{ product.url }}">{{ section.settings.choose_label | escape }}<span class="mav-visually-hidden">: {{ product.title | escape }}</span></a>
+                {%- elsif variant and variant.available -%}
+                  <button type="button" class="xg-add" data-xg-quick-add="{{ variant.id }}" data-label="{{ section.settings.add_label | escape }}">{{ section.settings.add_label | escape }}<span class="mav-visually-hidden">: {{ product.title | escape }}</span></button>
+                {%- else -%}
+                  <button type="button" class="xg-add" disabled>{{ section.settings.sold_out_label | escape }}</button>
+                {%- endif -%}
+              </div>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+      <p class="xg-status" data-xg-status role="status" hidden></p>
+    {%- endif -%}
+  </div>
+
+  <script type="application/json" data-xg-fillers-config>
+    {
+      "added": {{ section.settings.added_label | json }},
+      "error": {{ section.settings.error_label | json }}
+    }
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Gift stocking fillers",
+  "tag": "div",
+  "class": "shopify-section--gift-fillers",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Stocking fillers · all under R600" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Small things they'll use every trip" },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Consumables are the stocking filler every angler secretly wants: they run out of tippet and lose flies all season.</p>"
+    },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 4, "max": 24, "step": 1, "default": 12 },
+    { "type": "header", "content": "Labels" },
+    { "type": "text", "id": "all_label", "label": "First tab", "info": "The other tabs are the product types in the collection.", "default": "All" },
+    { "type": "text", "id": "tabs_label", "label": "Tabs label (screen readers)", "default": "Filter stocking fillers" },
+    { "type": "text", "id": "add_label", "label": "Add button", "default": "Add" },
+    { "type": "text", "id": "added_label", "label": "Added button", "default": "Added" },
+    { "type": "text", "id": "choose_label", "label": "Link for products with options", "default": "Choose" },
+    { "type": "text", "id": "sold_out_label", "label": "Sold out", "default": "Sold out" },
+    { "type": "text", "id": "error_label", "label": "Error message", "default": "Sorry, we couldn't add that. Please try again." }
+  ],
+  "presets": [
+    { "name": "Gift stocking fillers" }
+  ]
+}
+{% endschema %}

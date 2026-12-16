@@ -1,0 +1,174 @@
+{%- comment -%}
+  Christmas gift page: gift voucher builder for the store's gift card product. Amount buttons are its
+  variants. Recipient fields use Shopify's gift card recipient properties and the theme's own
+  <gift-card-recipient> element (theme.js), which disables and hides the fields when
+  properties[__shopify_send_gift_card_to_recipient] is unchecked, sets the timezone offset and limits
+  "Send on" to the next 90 days. The delivery pills check/uncheck that box.
+{%- endcomment -%}
+{%- liquid
+  assign product = section.settings.product
+  assign selected = nil
+  if product
+    assign preselect = section.settings.preselect | plus: 0
+    for variant in product.variants
+      if variant.available and forloop.index == preselect
+        assign selected = variant
+        break
+      endif
+    endfor
+    if selected == nil
+      assign selected = product.first_available_variant
+    endif
+  endif
+  assign form_id = 'xg-voucher-' | append: section.id
+-%}
+
+{{ 'mav-destination.css' | asset_url | stylesheet_tag }}
+{{ 'christmas-gifts.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'christmas-gifts.js' | asset_url }}" defer></script>
+
+<section class="mav xg xg-vouchers" id="vouchers" aria-labelledby="xg-vouchers-{{ section.id }}" data-xg-vouchers>
+  <div class="mav-wrap">
+    <div class="xg-head">
+      {%- if section.settings.eyebrow != blank -%}<p class="mav-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="xg-h2" id="xg-vouchers-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}<div class="xg-head__text">{{ section.settings.text }}</div>{%- endif -%}
+    </div>
+
+    {%- if product == blank or product.gift_card? == false -%}
+      {%- if request.design_mode -%}
+        <p class="xg-head__text">Choose the gift card product in the section settings.</p>
+      {%- endif -%}
+    {%- else -%}
+      <div class="xg-vgrid">
+        <div>
+          <div class="xg-giftcard" role="img" aria-label="{{ section.settings.preview_label | escape }}">
+            <svg viewBox="0 0 200 120" aria-hidden="true" focusable="false"><path d="M10 90c40-30 90-50 180-40M120 60l40-30" stroke="#EEF3EF" stroke-width="2" fill="none"/><path d="M150 30l30-8-10 26z" fill="var(--mav-tiger)"/></svg>
+            <div class="xg-giftcard__top">
+              <div class="xg-giftcard__logo">{{ section.settings.card_brand | escape }}<span>{{ section.settings.card_brand_accent | escape }}</span></div>
+              <div class="xg-giftcard__label">{{ section.settings.card_label | escape }}</div>
+            </div>
+            <div class="xg-giftcard__amt" data-xg-preview-amount>{% if selected %}{{ selected.price | money_without_trailing_zeros }}{% endif %}</div>
+            <div class="xg-giftcard__to">
+              <span data-xg-preview-to data-fallback="{{ section.settings.card_to_fallback | escape }}" data-prefix="{{ section.settings.card_to_prefix | escape }}">{{ section.settings.card_to_fallback | escape }}</span>
+              <div class="xg-giftcard__msg" data-xg-preview-message>{{ section.settings.default_message | escape }}</div>
+            </div>
+          </div>
+        </div>
+
+        <form class="xg-vform" id="{{ form_id }}" action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" novalidate data-xg-voucher-form>
+          <input type="hidden" name="id" value="{{ selected.id }}" data-xg-voucher-id>
+          <input type="hidden" name="quantity" value="1">
+
+          <p class="xg-label" id="{{ form_id }}-amount">{{ section.settings.amount_label | escape }}</p>
+          <div class="xg-amts" role="group" aria-labelledby="{{ form_id }}-amount">
+            {%- for variant in product.variants -%}
+              <button type="button" class="xg-amt" data-xg-amount="{{ variant.id }}" data-amount="{{ variant.price | money_without_trailing_zeros | escape }}" aria-pressed="{% if variant.id == selected.id %}true{% else %}false{% endif %}"{% unless variant.available %} disabled{% endunless %}>
+                {{- variant.price | money_without_trailing_zeros -}}
+              </button>
+            {%- endfor -%}
+          </div>
+
+          <p class="xg-label" id="{{ form_id }}-delivery">{{ section.settings.delivery_label | escape }}</p>
+          <div class="xg-choices" role="group" aria-labelledby="{{ form_id }}-delivery">
+            <button type="button" class="xg-choice" data-xg-delivery="email" aria-pressed="true">
+              <b>{{ section.settings.email_title | escape }}</b>
+              {%- if section.settings.email_sub != blank -%}<small>{{ section.settings.email_sub | escape }}</small>{%- endif -%}
+            </button>
+            <button type="button" class="xg-choice" data-xg-delivery="me" aria-pressed="false">
+              <b>{{ section.settings.me_title | escape }}</b>
+              {%- if section.settings.me_sub != blank -%}<small>{{ section.settings.me_sub | escape }}</small>{%- endif -%}
+            </button>
+          </div>
+
+          <gift-card-recipient class="gift-card-recipient">
+            <input type="checkbox" class="xg-recipient-toggle" name="properties[__shopify_send_gift_card_to_recipient]" id="{{ form_id }}-to-recipient" tabindex="-1" aria-hidden="true" checked data-xg-recipient-toggle>
+
+            <div class="gift-card-recipient__fields xg-fields">
+              <label class="xg-field" for="{{ form_id }}-name">
+                {{- section.settings.name_label | escape -}}
+                <input id="{{ form_id }}-name" type="text" name="properties[Recipient name]" autocomplete="off" placeholder="{{ section.settings.name_placeholder | escape }}" data-xg-recipient-name>
+              </label>
+              <label class="xg-field" for="{{ form_id }}-email">
+                {{- section.settings.email_label | escape -}}
+                <input id="{{ form_id }}-email" type="email" name="properties[Recipient email]" maxlength="138" required autocomplete="off" placeholder="{{ section.settings.email_placeholder | escape }}">
+              </label>
+              <label class="xg-field" for="{{ form_id }}-send-on">
+                {{- section.settings.send_on_label | escape -}}
+                <input type="hidden" name="properties[__shopify_offset]" value="">
+                <input id="{{ form_id }}-send-on" type="date" pattern="\d{4}-\d{2}-\d{2}" name="properties[Send on]" value="{{ section.settings.send_on | strip | escape }}">
+              </label>
+              <label class="xg-field xg-field--full" for="{{ form_id }}-message">
+                {{- section.settings.message_label | escape -}}
+                <textarea id="{{ form_id }}-message" rows="2" maxlength="200" name="properties[Message]" data-xg-recipient-message>{{ section.settings.default_message | escape }}</textarea>
+              </label>
+            </div>
+          </gift-card-recipient>
+
+          <div class="xg-vform__buy">
+            <div class="xg-price" data-xg-preview-amount>{% if selected %}{{ selected.price | money_without_trailing_zeros }}{% endif %}</div>
+            <button type="submit" class="mav-btn" data-xg-voucher-add{% unless selected %} disabled{% endunless %}>{{ section.settings.button_label | escape }}</button>
+          </div>
+          <p class="xg-status" data-xg-status role="status" hidden></p>
+          {%- if section.settings.fine_print != blank -%}<div class="xg-vform__fine">{{ section.settings.fine_print }}</div>{%- endif -%}
+        </form>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <script type="application/json" data-xg-vouchers-config>
+    {
+      "added": {{ section.settings.added_label | json }},
+      "error": {{ section.settings.error_label | json }}
+    }
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Gift vouchers",
+  "tag": "div",
+  "class": "shopify-section--gift-vouchers",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Gift vouchers" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Let them choose" },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Technical anglers often know exactly which model they want. A voucher lands in their inbox on the day you pick and works online and in store.</p>"
+    },
+    { "type": "product", "id": "product", "label": "Gift card product", "info": "Each variant becomes an amount button." },
+    { "type": "range", "id": "preselect", "label": "Amount selected on page load", "info": "Position of the variant, e.g. 3 = the third amount.", "min": 1, "max": 10, "step": 1, "default": 3 },
+    { "type": "header", "content": "Preview card" },
+    { "type": "text", "id": "preview_label", "label": "Preview label (screen readers)", "default": "Voucher preview" },
+    { "type": "text", "id": "card_brand", "label": "Brand", "default": "Flyfishing" },
+    { "type": "text", "id": "card_brand_accent", "label": "Brand ending (accent colour)", "default": ".co.za" },
+    { "type": "text", "id": "card_label", "label": "Card label", "default": "Gift voucher" },
+    { "type": "text", "id": "card_to_prefix", "label": "Before their name", "default": "For" },
+    { "type": "text", "id": "card_to_fallback", "label": "When no name is entered", "default": "For someone who fishes" },
+    { "type": "header", "content": "Form" },
+    { "type": "text", "id": "amount_label", "label": "Amount label", "default": "Amount" },
+    { "type": "text", "id": "delivery_label", "label": "Delivery label", "default": "Delivery" },
+    { "type": "text", "id": "email_title", "label": "Email option", "default": "Email it to them" },
+    { "type": "text", "id": "email_sub", "label": "Email option: second line", "default": "On the date you choose" },
+    { "type": "text", "id": "me_title", "label": "Send to me option", "default": "Send it to me" },
+    { "type": "text", "id": "me_sub", "label": "Send to me option: second line", "default": "Print it or put it in a card" },
+    { "type": "text", "id": "name_label", "label": "Name label", "default": "Their name" },
+    { "type": "text", "id": "name_placeholder", "label": "Name placeholder", "default": "e.g. Sam" },
+    { "type": "text", "id": "email_label", "label": "Email label", "default": "Their email" },
+    { "type": "text", "id": "email_placeholder", "label": "Email placeholder", "default": "name@example.com" },
+    { "type": "text", "id": "send_on_label", "label": "Send on label", "default": "Send on" },
+    { "type": "text", "id": "send_on", "label": "Default send-on date", "info": "YYYY-MM-DD. Shoppers can pick any date in the next 90 days; leave blank to send straight away.", "default": "2026-12-25" },
+    { "type": "text", "id": "message_label", "label": "Message label", "default": "Message" },
+    { "type": "text", "id": "default_message", "label": "Default message", "default": "Happy Christmas. Tight lines." },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Add voucher to cart" },
+    { "type": "text", "id": "added_label", "label": "Added message", "default": "Voucher added to your cart" },
+    { "type": "text", "id": "error_label", "label": "Error message", "default": "Sorry, we couldn't add the voucher. Please check the details and try again." },
+    { "type": "richtext", "id": "fine_print", "label": "Small print", "default": "<p>Valid for 3 years. Use online or in store. No delivery fee.</p>" }
+  ],
+  "presets": [
+    { "name": "Gift vouchers" }
+  ]
+}
+{% endschema %}

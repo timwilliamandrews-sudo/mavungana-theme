@@ -1,0 +1,47 @@
+{%- comment -%}
+  Christmas gift page: small-print band with up to 3 promises (title + text).
+{%- endcomment -%}
+{{ 'christmas-gifts.css' | asset_url | stylesheet_tag }}
+
+<section class="mav xg xg-promise" aria-label="{{ section.settings.label | escape }}">
+  <div class="mav-wrap">
+    {%- for block in section.blocks -%}
+      <div {{ block.shopify_attributes }}>
+        {%- if block.settings.title != blank -%}<h2 class="xg-promise__title">{{ block.settings.title | escape }}</h2>{%- endif -%}
+        {%- if block.settings.text != blank -%}<div class="xg-promise__text">{{ block.settings.text }}</div>{%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Gift promises",
+  "tag": "div",
+  "class": "shopify-section--gift-promises",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Section label (screen readers)", "default": "Gift promises" }
+  ],
+  "blocks": [
+    {
+      "type": "promise",
+      "name": "Promise",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Easy exchanges" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Wrong line weight? Exchange unused gifts until 31 January with the gift receipt.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gift promises",
+      "blocks": [
+        { "type": "promise", "settings": { "title": "Easy exchanges", "text": "<p>Wrong line weight? Exchange unused gifts until 31 January with the gift receipt.</p>" } },
+        { "type": "promise", "settings": { "title": "Gift receipt", "text": "<p>Tick \"This is a gift\" at checkout and we leave prices off the packing slip.</p>" } },
+        { "type": "promise", "settings": { "title": "Ask the shop", "text": "<p>WhatsApp us a photo of their rod or fly box and we'll tell you what fits.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

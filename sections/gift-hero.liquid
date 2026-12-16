@@ -1,0 +1,131 @@
+{%- comment -%}
+  Christmas gift page: delivery cut-off strip, hero heading and up to 4 "path" tiles that link to
+  anchors further down the page (#series, #shop, #fillers, #vouchers).
+{%- endcomment -%}
+{%- liquid
+  assign heading = section.settings.heading | escape
+  assign highlight = section.settings.highlight | strip | escape
+  if highlight != blank and heading contains highlight
+    assign emphasised = '<em>' | append: highlight | append: '</em>'
+    assign heading = heading | replace_first: highlight, emphasised
+  endif
+
+  assign cutoffs = ''
+  if section.settings.cutoff_1 != blank or section.settings.cutoff_2 != blank or section.settings.cutoff_3 != blank or section.settings.cutoff_title != blank
+    assign cutoffs = 'yes'
+  endif
+-%}
+
+{{ 'christmas-gifts.css' | asset_url | stylesheet_tag }}
+
+<div class="mav xg" style="--xg-gold: {{ section.settings.strip_colour }}; --xg-pine: {{ section.settings.hero_colour }};">
+  {%- if cutoffs != blank -%}
+    <div class="xg-cutoff" role="note">
+      <div class="mav-wrap">
+        {%- if section.settings.cutoff_title != blank -%}<b>{{ section.settings.cutoff_title | escape }}</b>{%- endif -%}
+        {%- if section.settings.cutoff_1 != blank -%}<span>{{ section.settings.cutoff_1 | escape }}</span>{%- endif -%}
+        {%- if section.settings.cutoff_2 != blank -%}<span>{{ section.settings.cutoff_2 | escape }}</span>{%- endif -%}
+        {%- if section.settings.cutoff_3 != blank -%}<span>{{ section.settings.cutoff_3 | escape }}</span>{%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  <section class="xg-hero" aria-labelledby="xg-hero-{{ section.id }}">
+    {%- if section.settings.show_art -%}
+      <svg class="xg-hero__art" viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="110" y="120" width="180" height="130" rx="6"/>
+          <path d="M110 165h180M200 120v130"/>
+          <path d="M200 120c-40-50-90-40-70-10 10 15 70 10 70 10zM200 120c40-50 90-40 70-10-10 15-70 10-70 10z"/>
+          <path d="M20 40c80 30 160 10 240 50s110 20 130-10" stroke-dasharray="2 6"/>
+          <path d="M330 52l40-12-14 34z" fill="var(--mav-tiger)" stroke="none"/>
+        </g>
+      </svg>
+    {%- endif -%}
+
+    <div class="mav-wrap">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="mav-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1 class="xg-hero__h1" id="xg-hero-{{ section.id }}">{{ heading }}</h1>
+      {%- if section.settings.lede != blank -%}
+        <div class="xg-hero__lede">{{ section.settings.lede }}</div>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <nav class="xg-paths" aria-label="{{ section.settings.paths_label | escape }}">
+          {%- for block in section.blocks -%}
+            <a class="xg-path" href="{{ block.settings.link | default: '#' | escape }}" {{ block.shopify_attributes }}>
+              {%- if block.settings.number != blank -%}<div class="xg-path__n">{{ block.settings.number | escape }}</div>{%- endif -%}
+              {%- if block.settings.title != blank -%}<h2 class="xg-path__title">{{ block.settings.title | escape }}</h2>{%- endif -%}
+              {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+              {%- if block.settings.link_label != blank -%}<span class="xg-path__go">{{ block.settings.link_label | escape }}</span>{%- endif -%}
+            </a>
+          {%- endfor -%}
+        </nav>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Gift hero",
+  "tag": "section",
+  "class": "shopify-section--gift-hero",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "header", "content": "Delivery cut-offs" },
+    { "type": "text", "id": "cutoff_title", "label": "Strip heading", "default": "Christmas delivery cut-offs" },
+    { "type": "text", "id": "cutoff_1", "label": "Cut-off 1", "default": "Main centres: order by Fri 18 Dec" },
+    { "type": "text", "id": "cutoff_2", "label": "Cut-off 2", "default": "Regional: order by Wed 16 Dec" },
+    { "type": "text", "id": "cutoff_3", "label": "Cut-off 3", "default": "Gift vouchers: instant, any time up to Christmas morning" },
+    { "type": "paragraph", "content": "Leave all four blank to hide the strip." },
+    { "type": "header", "content": "Hero" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Christmas 2026 · Gift guide" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Gifts for the angler who knows their kit" },
+    { "type": "text", "id": "highlight", "label": "Highlighted words", "info": "Words from the heading to show in the accent colour.", "default": "knows their kit" },
+    {
+      "type": "richtext",
+      "id": "lede",
+      "label": "Intro",
+      "default": "<p>Buying for someone who talks about line weights and drag systems? You don't need to understand any of it. Pick a ready-matched combo, grab a few stocking fillers, or let them choose with a voucher.</p>"
+    },
+    { "type": "text", "id": "paths_label", "label": "Path tiles label (screen readers)", "default": "Gift ideas on this page" },
+    { "type": "checkbox", "id": "show_art", "label": "Show gift-box line drawing", "default": true },
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "hero_colour", "label": "Hero background", "default": "#1F3D2E" },
+    { "type": "color", "id": "strip_colour", "label": "Cut-off strip", "default": "#B8862A" }
+  ],
+  "blocks": [
+    {
+      "type": "path",
+      "name": "Path",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "01" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Rods, reels, lines" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Straight into the full range, or everything under R1,000." },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Browse" },
+        {
+          "type": "text",
+          "id": "link",
+          "label": "Link",
+          "info": "An anchor on this page (#series, #shop, #fillers or #vouchers) or a URL.",
+          "default": "#shop"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gift hero",
+      "blocks": [
+        { "type": "path", "settings": { "number": "3·5·7", "title": "The series", "text": "Ready-matched rod and reel combos for every kind of angler.", "link_label": "Pick a series", "link": "#series" } },
+        { "type": "path", "settings": { "number": "01", "title": "Rods, reels, lines", "text": "Straight into the full range, or everything under R1,000.", "link_label": "Browse", "link": "#shop" } },
+        { "type": "path", "settings": { "number": "02", "title": "Stocking fillers", "text": "Flies, tippet, tools and fun bits under R600.", "link_label": "Browse", "link": "#fillers" } },
+        { "type": "path", "settings": { "number": "03", "title": "Gift vouchers", "text": "Emailed on Christmas morning. Never the wrong size.", "link_label": "Choose an amount", "link": "#vouchers" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

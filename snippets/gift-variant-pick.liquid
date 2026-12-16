@@ -1,0 +1,73 @@
+{%- comment -%}
+  Outputs the id of the variant to use for a product in a gift series setup, or nothing.
+  1. The first available variant whose title names the line weight: "5WT", "5 wt", "5-weight", "#5",
+     "5/6", "4/5" and fly line codes "WF5", "WF5F", "DT5F" all match weight 5.
+     "15WT", "#50", "WF15" and "9'" do not match 5 or 9.
+  2. Otherwise the first available variant.
+  3. Otherwise nothing: the caller links to the product instead.
+  Usage: {%- capture id -%}{% render 'gift-variant-pick', product: product, weight: 5 %}{%- endcapture -%}
+{%- endcomment -%}
+{%- liquid
+  assign w = weight | append: ''
+  assign picked = ''
+
+  if w != blank
+    for variant in product.variants
+      unless variant.available
+        continue
+      endunless
+
+      assign t = variant.title | upcase | replace: 'WEIGHT', 'WT' | replace: 'WT', ' WT ' | replace: '#', ' # ' | replace: '/', ' / '
+      assign t = t | replace: '(', ' ' | replace: ')', ' ' | replace: ',', ' ' | replace: '-', ' ' | replace: '|', ' ' | replace: '+', ' '
+      assign tokens = t | split: ' '
+
+      for token in tokens
+        comment
+          Fly line codes join the taper and weight: WF5, WF7F, DT4F, ST9S, SH8.
+        endcomment
+        assign prefix = token | slice: 0, 2
+        if prefix == 'WF' or prefix == 'DT' or prefix == 'ST' or prefix == 'SH'
+          assign core = token | slice: 2, 6
+          assign last_char = core | slice: -1
+          if core.size > 1
+            if last_char == 'F' or last_char == 'S' or last_char == 'I' or last_char == 'H'
+              assign keep = core.size | minus: 1
+              assign core = core | slice: 0, keep
+            endif
+          endif
+          if core == w
+            assign picked = variant.id
+            break
+          endif
+        endif
+
+        if token == w
+          assign before = ''
+          if forloop.index0 > 0
+            assign i = forloop.index0 | minus: 1
+            assign before = tokens[i]
+          endif
+          assign after = tokens[forloop.index]
+          if before == '#' or before == '/' or after == 'WT' or after == '/'
+            assign picked = variant.id
+            break
+          endif
+        endif
+      endfor
+
+      if picked != blank
+        break
+      endif
+    endfor
+  endif
+
+  if picked == blank
+    for variant in product.variants
+      if variant.available
+        assign picked = variant.id
+        break
+      endif
+    endfor
+  endif
+-%}
+{{- picked -}}
