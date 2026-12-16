@@ -1,0 +1,9 @@
+/* Falling snow overlay (snippets/snow-overlay.liquid). Loaded only when a section turns snow on. */
+.snow{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden;container-type:size}
+.snow i{position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);
+  border-radius:50%;background:#fff;opacity:var(--o);box-shadow:0 0 4px rgba(0,0,0,.18);
+  animation:snow-fall var(--d) linear var(--delay) infinite,
+            snow-sway calc(var(--d)/3) ease-in-out var(--delay) infinite alternate}
+@keyframes snow-fall{to{transform:translateY(calc(100cqh + 24px))}}
+@keyframes snow-sway{from{margin-left:-14px}to{margin-left:14px}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}

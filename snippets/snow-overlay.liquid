@@ -1,0 +1,24 @@
+{%- comment -%}
+  Falling snow overlay, CSS only (assets/snow.css). Render inside a wrapper with position: relative.
+  60 flakes; each gets its own position, size, opacity, speed and start offset from forloop.index
+  multiplied by different primes and taken modulo the range, so they look scattered, not in step.
+    --x      0–100%
+    --s      2–6px
+    --o      0.55–1
+    --d      8–18s
+    --delay  0 to -d (negative, so the snow is already falling when the page loads)
+{%- endcomment -%}
+<div class="snow" aria-hidden="true">
+  {%- for flake in (1..60) -%}
+    {%- liquid
+      assign n = forloop.index
+      assign x = n | times: 37 | modulo: 101
+      assign s = n | times: 7 | modulo: 5 | plus: 2
+      assign o = n | times: 13 | modulo: 46 | plus: 55 | divided_by: 100.0
+      assign d = n | times: 17 | modulo: 11 | plus: 8
+      assign delay_range = d | times: 10 | plus: 1
+      assign delay = n | times: 29 | modulo: delay_range | divided_by: 10.0
+    -%}
+    <i style="--x:{{ x }}%;--s:{{ s }}px;--o:{{ o }};--d:{{ d }}s;--delay:-{{ delay }}s"></i>
+  {%- endfor -%}
+</div>

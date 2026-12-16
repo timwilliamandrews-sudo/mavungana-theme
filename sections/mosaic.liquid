@@ -1,4 +1,7 @@
-<section class="section" data-section-id="{{ section.id }}" data-section-type="mosaic">
+{%- if section.settings.show_snow -%}
+  {{ 'snow.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+<section class="section" data-section-id="{{ section.id }}" data-section-type="mosaic"{% if section.settings.show_snow %} style="position: relative; overflow: hidden;"{% endif %}>
   <div class="container">
     {%- for block in section.blocks -%}
       {%- capture block_capture -%}
@@ -137,6 +140,10 @@
       {%- endcase -%}
     </div>
   </div>
+
+  {%- if section.settings.show_snow -%}
+    {%- render 'snow-overlay' -%}
+  {%- endif -%}
 </section>
 
 {% schema %}
@@ -163,6 +170,12 @@
         }
       ],
       "default": "medium"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_snow",
+      "label": "Show Christmas snow",
+      "default": false
     }
   ],
   "blocks": [
