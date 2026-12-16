@@ -197,10 +197,11 @@
         "tile_reels": {
           "type": "tile",
           "settings": {
+            "image": "shopify://shop_images/Nautilus_CCF-X2_Fly_Reel_alt4.jpg",
             "art": "reel",
             "title": "Fly reels",
             "text": "Match it to their rod's #",
-            "url": "/collections/fly-reels",
+            "url": "shopify://collections/reels-1",
             "highlight": false
           }
         },
