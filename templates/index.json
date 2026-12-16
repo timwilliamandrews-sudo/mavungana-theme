@@ -24,6 +24,23 @@
     "1647273419326fc825": {
       "type": "mosaic",
       "blocks": {
+        "164727341843de7f38-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/christmas-green-tile-with-gold-fly-rod-silhouette.png",
+            "show_overlay": true,
+            "overlay_opacity": 46,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "CHRISTMAS GIFTS FOR EVERYONE",
+            "content": "Give the gift of fly fishing this Christmas with handpicked selections for all skillsets!",
+            "content_position": "middle_center",
+            "button_background": "#b21c1c",
+            "button_text_color": "#ffffff",
+            "button_text": "CHRISTMAS GIFT IDEAS",
+            "link": "shopify://pages/pages-christmas-gifts"
+          }
+        },
         "164727341843de7f38-0": {
           "type": "item",
           "settings": {
@@ -56,23 +73,6 @@
             "button_text_color": "#ffffff",
             "button_text": "FIND OUT MORE",
             "link": "shopify://pages/the-worlds-greatest-sea-run-brown-trout-fishery"
-          }
-        },
-        "164727341843de7f38-2": {
-          "type": "item",
-          "settings": {
-            "image": "shopify://shop_images/christmas-green-tile-with-gold-fly-rod-silhouette.png",
-            "show_overlay": true,
-            "overlay_opacity": 46,
-            "background": "#f3f4f4",
-            "text_color": "#ffffff",
-            "title": "CHRISTMAS GIFTS FOR EVERYONE",
-            "content": "Give the gift of fly fishing this Christmas with handpicked selections for all skillsets!",
-            "content_position": "middle_center",
-            "button_background": "#b21c1c",
-            "button_text_color": "#ffffff",
-            "button_text": "CHRISTMAS GIFT IDEAS",
-            "link": "shopify://pages/pages-christmas-gifts"
           }
         },
         "164727341843de7f38-1": {
@@ -111,9 +111,9 @@
         }
       },
       "block_order": [
+        "164727341843de7f38-2",
         "164727341843de7f38-0",
         "164727341843de7f38-3",
-        "164727341843de7f38-2",
         "164727341843de7f38-1",
         "164727341843de7f38-4"
       ],
