@@ -1,0 +1,91 @@
+{%- comment -%}
+  Rod card: Warehouse's product-item markup and classes, plus line weights, lengths, action and pieces
+  from the product's metafields. Line weights and lengths take their labels and order from the
+  collection's filters, and highlight the values the shopper has filtered by.
+  Accepts: product, grid_classes, weight_filter, weight_order, length_filter, length_order, labels
+  (action_label, pieces_label, weights_label, lengths_label), button_label, show_note.
+{%- endcomment -%}
+{%- liquid
+  assign product_weights = '|'
+  for item in product.metafields.custom.custom_line_weight.value
+    assign id = item.system.id | split: '/' | last
+    assign product_weights = product_weights | append: id | append: '|'
+  endfor
+
+  assign product_lengths = '|'
+  for item in product.metafields.custom.custom_rod_length.value
+    assign id = item.system.id | split: '/' | last
+    assign product_lengths = product_lengths | append: id | append: '|'
+  endfor
+
+  assign weight_indexes = weight_order | split: ','
+  assign length_indexes = length_order | split: ','
+  assign action = product.metafields.custom.custom_rod_action.value
+  assign pieces = product.metafields.custom.custom_pieces.value
+  assign note = product.metafields.custom.guide_note.value
+-%}
+<div class="product-item product-item--vertical mav-rf-card {{ grid_classes }}">
+  {%- render 'mav-rod-card-image', product: product -%}
+
+  <div class="product-item__info">
+    <div class="product-item__info-inner mav-rf-card__inner">
+      {%- if settings.show_vendor -%}
+        <a class="product-item__vendor link" href="{{ product.vendor | url_for_vendor }}">{{ product.vendor }}</a>
+      {%- endif -%}
+      <a href="{{ product.url }}" class="product-item__title text--strong link">{{ product.title }}</a>
+
+      {%- if product_weights != '|' -%}
+        <ul class="mav-rf-weights" role="list" aria-label="{{ weights_label | escape }}">
+          {%- for index in weight_indexes -%}
+            {%- assign position = index | plus: 0 -%}
+            {%- assign value = weight_filter.values[position] -%}
+            {%- assign token = value.value | split: '/' | last -%}
+            {%- assign needle = '|' | append: token | append: '|' -%}
+            {%- if product_weights contains needle -%}
+              <li class="mav-rf-weight{% if value.active %} is-hit{% endif %}">{{ value.label | remove: 'wt' | remove: 'WT' | strip }}</li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      <dl class="mav-rf-specs">
+        {%- if product_lengths != '|' -%}
+          <dt>{{ lengths_label | escape }}</dt>
+          <dd>
+            {%- assign first_length = true -%}
+            {%- for index in length_indexes -%}
+              {%- assign position = index | plus: 0 -%}
+              {%- assign value = length_filter.values[position] -%}
+              {%- assign token = value.value | split: '/' | last -%}
+              {%- assign needle = '|' | append: token | append: '|' -%}
+              {%- if product_lengths contains needle -%}
+                {%- unless first_length %}, {% endunless -%}
+                <span{% if value.active %} class="is-hit"{% endif %}>{{ value.label }}</span>
+                {%- assign first_length = false -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </dd>
+        {%- endif -%}
+        {%- if action != blank -%}
+          <dt>{{ action_label | escape }}</dt>
+          <dd>{{ action | escape }}</dd>
+        {%- endif -%}
+        {%- if pieces != blank -%}
+          <dt>{{ pieces_label | escape }}</dt>
+          <dd>{{ pieces | escape }}</dd>
+        {%- endif -%}
+      </dl>
+
+      {%- if show_note and note != blank -%}
+        <p class="mav-rf-card__note">{{ note | escape }}</p>
+      {%- endif -%}
+
+      <div class="mav-rf-card__buy">
+        {%- render 'mav-rod-card-price', product: product -%}
+        {%- if button_label != blank -%}
+          <a class="button button--primary button--small" href="{{ product.url }}">{{ button_label | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>

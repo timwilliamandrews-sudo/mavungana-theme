@@ -1,0 +1,106 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1647267852f1b2db0a": {
+      "type": "quick-links",
+      "blocks": {
+        "16472678521a8535ee-0": {
+          "type": "link",
+          "settings": {
+            "title": "Your link",
+            "link": ""
+          }
+        },
+        "16472678521a8535ee-1": {
+          "type": "link",
+          "settings": {
+            "title": "Your link",
+            "link": ""
+          }
+        },
+        "16472678521a8535ee-2": {
+          "type": "link",
+          "settings": {
+            "title": "Your link",
+            "link": ""
+          }
+        },
+        "16472678521a8535ee-3": {
+          "type": "link",
+          "settings": {
+            "title": "Your link",
+            "link": ""
+          }
+        },
+        "16472678521a8535ee-4": {
+          "type": "link",
+          "settings": {
+            "title": "Your link",
+            "link": ""
+          }
+        },
+        "16472678521a8535ee-5": {
+          "type": "link",
+          "settings": {
+            "title": "Your link",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "16472678521a8535ee-0",
+        "16472678521a8535ee-1",
+        "16472678521a8535ee-2",
+        "16472678521a8535ee-3",
+        "16472678521a8535ee-4",
+        "16472678521a8535ee-5"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "Quick links",
+        "expand_items": true,
+        "show_desktop": true,
+        "link_title": "",
+        "link": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_collection_image": false,
+        "collection_image_size": "small",
+        "collapse_collection_description": false,
+        "products_per_row": "4",
+        "default_products_per_page": 36,
+        "default_view_layout": "grid",
+        "show_quick_buy": "list_grid",
+        "show_quick_view": "list_grid",
+        "quick_links": "",
+        "quick_links_show_products_count": true,
+        "show_filters": true,
+        "show_filter_color_swatch": false,
+        "open_group_filters_mode": "first_open"
+      }
+    },
+    "recently-viewed-products": {
+      "type": "recently-viewed-products",
+      "settings": {
+        "title": "Recently viewed",
+        "show_quick_buy": false
+      }
+    }
+  },
+  "order": [
+    "1647267852f1b2db0a",
+    "main",
+    "recently-viewed-products"
+  ]
+}

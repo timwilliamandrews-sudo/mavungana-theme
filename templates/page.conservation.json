@@ -1,0 +1,257 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1653645060a295758f": {
+      "type": "slideshow",
+      "blocks": {
+        "1653645060284e772e-0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/fish_conservation_1.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 26,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "1653645060284e772e-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/fish_conservation_2.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 28,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "66d05790-d4b9-4d3e-aa71-fb60d39d2291": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/fish_conservation_3.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 14,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "a6228a0b-fe79-45a6-baf9-d41d986692cc": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/fish_conservation_4.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 18,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "c2e6d96d-1c17-481e-8d7a-6d138751e667": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/fish_conservation_5.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 16,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "1653645060284e772e-0",
+        "1653645060284e772e-1",
+        "66d05790-d4b9-4d3e-aa71-fb60d39d2291",
+        "a6228a0b-fe79-45a6-baf9-d41d986692cc",
+        "c2e6d96d-1c17-481e-8d7a-6d138751e667"
+      ],
+      "settings": {
+        "edge_to_edge": true,
+        "section_size": "preserve_ratio",
+        "carousel_effect": "slide",
+        "autoplay": true,
+        "cycle_speed": 3
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "custom_css": [],
+      "settings": {}
+    },
+    "16536462930e72aeed": {
+      "type": "mosaic",
+      "blocks": {
+        "165364629362a876b7-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Fish_TAGGING_1.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Fish_tagging_3.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/fish_conservation_6.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_center",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "",
+            "link": "shopify://pages/contact"
+          }
+        },
+        "165364629362a876b7-3": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Fish_tagging_4.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-4": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Fish_tagging_5.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "165364629362a876b7-0",
+        "165364629362a876b7-1",
+        "165364629362a876b7-2",
+        "165364629362a876b7-3",
+        "165364629362a876b7-4"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    },
+    "1653647112fc1d5227": {
+      "type": "video",
+      "disabled": true,
+      "settings": {
+        "title": "Videos",
+        "video_url": "https://www.youtube.com/watch?v=kmJo3QH2o20",
+        "image": "shopify://shop_images/DSCN1980.jpg"
+      }
+    },
+    "1653645065fa02b43f": {
+      "type": "blog-posts",
+      "settings": {
+        "blog": "fish-conservation-tagging",
+        "blog_posts_count": 3,
+        "title": "Blog posts",
+        "link_title": "View all",
+        "show_category": true,
+        "show_author": false,
+        "show_date": true,
+        "show_excerpt": false,
+        "stack_mobile": false
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "title": "Newsletter",
+        "content": "<p>Get a heads-up on exciting trips, in-store specials and other fishy news.</p>",
+        "background": "#e7e2de",
+        "text": "#3a2a2f"
+      }
+    }
+  },
+  "order": [
+    "1653645060a295758f",
+    "main",
+    "16536462930e72aeed",
+    "1653647112fc1d5227",
+    "1653645065fa02b43f",
+    "newsletter"
+  ]
+}

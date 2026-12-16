@@ -1,0 +1,257 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1653645060a295758f": {
+      "type": "slideshow",
+      "blocks": {
+        "1653645060284e772e-0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/web_slides_3.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 17,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "1653645060284e772e-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/angola_slide.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 26,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "66d05790-d4b9-4d3e-aa71-fb60d39d2291": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/angola_slide_2.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 14,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "image_ychVx6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/web_slides_5.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 30,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "846b59a0-698a-4c53-8324-a90c3caaf6ff": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/web_slides_4.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 28,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "1653645060284e772e-0",
+        "1653645060284e772e-1",
+        "66d05790-d4b9-4d3e-aa71-fb60d39d2291",
+        "image_ychVx6",
+        "846b59a0-698a-4c53-8324-a90c3caaf6ff"
+      ],
+      "settings": {
+        "edge_to_edge": true,
+        "section_size": "preserve_ratio",
+        "carousel_effect": "slide",
+        "autoplay": true,
+        "cycle_speed": 5
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "16536462930e72aeed": {
+      "type": "mosaic",
+      "blocks": {
+        "165364629362a876b7-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/angola_april_2024-252_e4cdc974-b598-4950-85c4-4ba7d584ecc8.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "bottom_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/ANGOLA_2024_-137.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/ANGOLA_2024_-103_2.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_center",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "ENQUIRE NOW",
+            "link": "shopify://pages/contact"
+          }
+        },
+        "165364629362a876b7-3": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/ANGOLA_2024_-287.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-4": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/ANGOLA_2024_-52.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "165364629362a876b7-0",
+        "165364629362a876b7-1",
+        "165364629362a876b7-2",
+        "165364629362a876b7-3",
+        "165364629362a876b7-4"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    },
+    "collection_with_image_aqMfx3": {
+      "type": "collection-with-image",
+      "settings": {
+        "collection": "angola-must-haves",
+        "products_count": 24,
+        "show_quick_buy": true,
+        "background": "#ffffff",
+        "text_color": "#000000",
+        "title": "ANGOLA MUST HAVE'S",
+        "content": "A selection of must have's hand picked by our guides",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "button_text": "",
+        "button_link": "shopify://collections/angola-must-haves"
+      }
+    },
+    "custom_liquid_NxEbn7": {
+      "type": "custom-liquid",
+      "settings": {
+        "title": "READ OUR FEATURED ARTICLE IN THE  - The Complete Fly Fisherman",
+        "include_margins": true,
+        "liquid": "<p style=\"color: black;\">To purchase the full TCFF Issue click <a href=\"https://www.completeflyfisherman.com/the-fly-fishing-gift-shoppe/single-digital-issues\" style=\"color: blue;\">here</a>.</p>\n<span style=\"color: black;\">**OR** Download the PDF for offline reading: <a href=\"https://cdn.shopify.com/s/files/1/0601/2744/5150/files/angola_tarpon.pdf?v=1721826197\" download=\"ash_river_article.pdf\" style=\"color: blue;\">here</a>.</span>\n<div style=\"position: relative; width: 100%; height: 0; padding-top: 56.25%; /* Aspect ratio for 16:9 videos */\">\n  <iframe src=\"https://cdn.shopify.com/s/files/1/0601/2744/5150/files/angola_tarpon.pdf?v=1721826197\" style=\"position: absolute; top: 0; left: 0; width: 100%; height: 100%;\"></iframe>\n</div>"
+      }
+    },
+    "newsletter_NhAYaT": {
+      "type": "newsletter",
+      "settings": {
+        "title": "Newsletter",
+        "content": "<p>Get a heads-up on exciting trips, in-store specials and other fishy news.</p>",
+        "background": "#e8e8e8",
+        "text": "#222021"
+      }
+    }
+  },
+  "order": [
+    "1653645060a295758f",
+    "main",
+    "16536462930e72aeed",
+    "collection_with_image_aqMfx3",
+    "custom_liquid_NxEbn7",
+    "newsletter_NhAYaT"
+  ]
+}

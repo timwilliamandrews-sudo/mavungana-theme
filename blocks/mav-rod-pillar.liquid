@@ -1,0 +1,24 @@
+{%- comment -%}One numbered pillar. The number follows the block's position in the row.{%- endcomment -%}
+<div class="mav-rf-pillar" {{ block.shopify_attributes }}>
+  <h3 class="mav-rf-pillar__title">{{ block.settings.title | escape }}</h3>
+  {%- if block.settings.text != blank -%}
+    <div class="mav-rf-pillar__text">{{ block.settings.text }}</div>
+  {%- endif -%}
+  {%- if block.settings.sets != blank -%}
+    <p class="mav-rf-pillar__sets">{{ block.settings.sets | escape }}</p>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Pillar",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Pillar heading" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "sets", "label": "Small note", "info": "For example which filters this sets." }
+  ],
+  "presets": [
+    { "name": "Pillar" }
+  ]
+}
+{% endschema %}

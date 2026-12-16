@@ -1,0 +1,334 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1653645060a295758f": {
+      "type": "slideshow",
+      "blocks": {
+        "66d05790-d4b9-4d3e-aa71-fb60d39d2291": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/amazon_slide_4.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 20,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "image_d4MQCY": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/peacock_bass_banner.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 30,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "1653645060284e772e-0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/amazon_slide.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 47,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "image_qXPwh8": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/peacock_bass_banner_1.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 30,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "image_mwn6Kz": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/agua_boa_lodge.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 30,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "image_DqMFdr": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/agua_boa_lodge_banner.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 30,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "66d05790-d4b9-4d3e-aa71-fb60d39d2291",
+        "image_d4MQCY",
+        "1653645060284e772e-0",
+        "image_qXPwh8",
+        "image_mwn6Kz",
+        "image_DqMFdr"
+      ],
+      "settings": {
+        "edge_to_edge": true,
+        "section_size": "preserve_ratio",
+        "carousel_effect": "slide",
+        "autoplay": true,
+        "cycle_speed": 3
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "e445045a-9830-4b6b-a6ed-50cf6ece23ba": {
+      "type": "promotion-list",
+      "blocks": {
+        "template--15697558765726__e445045a-9830-4b6b-a6ed-50cf6ece23ba-item-1": {
+          "type": "item",
+          "settings": {
+            "stretch_image": false,
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#231e20",
+            "text_color": "#ffffff",
+            "title": "TESTIMONIAL",
+            "content": "<p>I spent 7 wonderful days in the Amazon, fishing for Peacock Bass and many other species! The trip was hosted by  Jono Boulton of Mavungana Flyfishing, and it delivered in every way. From the fun in Manaus to the magnificent Aqua Boa Lodge it was absolutely not, just about the fishing.<br/>I would go back in a heartbeat.<br/>- Lilla Coetzee -</p>",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#6f42ef",
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--15697558765726__e445045a-9830-4b6b-a6ed-50cf6ece23ba-item-1"
+      ],
+      "settings": {
+        "expand_items": true,
+        "section_size": "medium",
+        "stack_mobile": true
+      }
+    },
+    "16536462930e72aeed": {
+      "type": "mosaic",
+      "blocks": {
+        "165364629362a876b7-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/IMG_2385.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-3": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/IMG_2217.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/1.2_Peacock_bass_Amazon_-_river.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_center",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "ENQUIRE NOW",
+            "link": "shopify://pages/contact"
+          }
+        },
+        "165364629362a876b7-4": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/John_Peacock_Bass_05e0b2f2-15af-456f-9276-118a96cce40f.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/119b62a8-d206-431f-90aa-8cbff75a5680.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "165364629362a876b7-0",
+        "165364629362a876b7-3",
+        "165364629362a876b7-2",
+        "165364629362a876b7-4",
+        "165364629362a876b7-1"
+      ],
+      "settings": {
+        "section_size": "small"
+      }
+    },
+    "1653647112fc1d5227": {
+      "type": "video",
+      "settings": {
+        "title": "VIDEO",
+        "video_url": "https://www.youtube.com/watch?v=fY1RFuF--rs",
+        "image": "shopify://shop_images/e5d4c91d-6c3b-4442-bbda-1184c51c6c1d.jpg"
+      }
+    },
+    "1653645065fa02b43f": {
+      "type": "blog-posts",
+      "settings": {
+        "blog": "peacock-bass",
+        "blog_posts_count": 3,
+        "title": "Blog posts",
+        "link_title": "View all",
+        "show_category": true,
+        "show_author": false,
+        "show_date": true,
+        "show_excerpt": false,
+        "stack_mobile": false
+      }
+    },
+    "1653739159b0e443a5": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "collection": "",
+        "title": "Featured collection",
+        "products_count": 12,
+        "layout": "vertical",
+        "stack_products": false,
+        "show_quick_buy": false,
+        "link_title": "View all",
+        "link_url": ""
+      }
+    },
+    "custom_liquid_JE4tM3": {
+      "type": "custom-liquid",
+      "settings": {
+        "title": "READ OUR FEATURED ARTICLE in The Complete Fly Fisherman below",
+        "include_margins": true,
+        "liquid": "<p style=\"color: black\n;\">To purchase the full TCFF Issue click <a href=\"https://www.completeflyfisherman.com/the-fly-fishing-gift-shoppe/single-digital-issues\" style=\"color: blue;\">here</a>.</p>\n<span style=\"color: black\n;\">**OR** Download the PDF for offline reading: <a href=https://cdn.shopify.com/s/files/1/0601/2744/5150/files/amazon.pdf?v=1718632944\" download=\"ash_river_article.pdf\" style=\"color: blue;\">here</a>.</span>\n<div style=\"position: relative; width: 100%; height: 0; padding-top: 56.25%; /* Aspect ratio for 16:9 videos */\">\n  <iframe src=\"https://cdn.shopify.com/s/files/1/0601/2744/5150/files/amazon.pdf?v=1718632944\" style=\"position: absolute; top: 0; left: 0; width: 100%; height: 100%;\"></iframe>\n</div>"
+      }
+    },
+    "165437247181be04fa": {
+      "type": "collection-with-image",
+      "settings": {
+        "collection": "amazon",
+        "products_count": 8,
+        "show_quick_buy": true,
+        "background": "#ffffff",
+        "text_color": "#000000",
+        "title": "Amazon Must Have's",
+        "content": "A selection of must have's for a 9wt kit, hand picked by our guides ...",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "button_text": "",
+        "button_link": "shopify://collections/amazon"
+      }
+    }
+  },
+  "order": [
+    "1653645060a295758f",
+    "main",
+    "e445045a-9830-4b6b-a6ed-50cf6ece23ba",
+    "16536462930e72aeed",
+    "1653647112fc1d5227",
+    "1653645065fa02b43f",
+    "1653739159b0e443a5",
+    "custom_liquid_JE4tM3",
+    "165437247181be04fa"
+  ]
+}

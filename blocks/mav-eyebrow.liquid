@@ -1,0 +1,63 @@
+{%- comment -%}
+  Small uppercase label above a heading. Blank text falls back to the page's Destination:
+  "<prefix> · <tag> · <tag>".
+{%- endcomment -%}
+{%- liquid
+  assign text = block.settings.text | strip
+  if text == blank and block.settings.use_destination
+    assign destination = page.metafields.custom.destination.value
+    if destination
+      assign parts = ''
+      if block.settings.prefix != blank
+        assign parts = block.settings.prefix | escape
+      endif
+      for tag in destination.tags.value
+        if parts != blank
+          assign parts = parts | append: ' · '
+        endif
+        assign parts = parts | append: tag | escape
+      endfor
+      assign text = parts
+    endif
+  else
+    assign destination = page.metafields.custom.destination.value
+    if destination
+      assign text = text | replace: '[destination]', destination.name.value
+    endif
+    assign text = text | escape
+  endif
+-%}
+{%- if text != blank -%}
+  <p class="mav-eyebrow" {{ block.shopify_attributes }}>{{ text }}</p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Mavungana eyebrow",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "info": "[destination] is replaced by the Destination name. Leave blank to build it from the Destination tags."
+    },
+    {
+      "type": "checkbox",
+      "id": "use_destination",
+      "label": "Use Destination tags when blank",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "prefix",
+      "label": "Prefix before Destination tags",
+      "default": "Destination"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mavungana eyebrow"
+    }
+  ]
+}
+{% endschema %}

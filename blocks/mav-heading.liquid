@@ -1,0 +1,116 @@
+{%- comment -%}
+  Heading in the Mavungana display font. Blank text falls back to the page title (keeps the page's
+  SEO H1) or a Destination field. The "highlight" word is shown in the accent colour.
+{%- endcomment -%}
+{%- liquid
+  assign destination = page.metafields.custom.destination.value
+  assign heading = block.settings.text | strip
+  assign highlight = block.settings.highlight | strip
+
+  if heading == blank
+    case block.settings.fallback
+      when 'page_title'
+        assign heading = page.title
+        if highlight == blank and destination
+          assign highlight = destination.hero_highlight.value
+        endif
+      when 'story_heading'
+        if destination
+          assign heading = destination.story_heading.value
+        endif
+    endcase
+  endif
+
+  if destination
+    assign heading = heading | replace: '[destination]', destination.name.value
+  endif
+  assign heading = heading | escape
+  if highlight != blank
+    assign highlight = highlight | escape
+    assign highlight_upcase = highlight | upcase
+    assign highlight_downcase = highlight | downcase
+    assign highlight_capitalize = highlight | capitalize
+    assign candidates = highlight | append: '|' | append: highlight_upcase | append: '|' | append: highlight_downcase | append: '|' | append: highlight_capitalize | split: '|'
+    for candidate in candidates
+      if heading contains candidate
+        assign emphasised = '<em>' | append: candidate | append: '</em>'
+        assign heading = heading | replace_first: candidate, emphasised
+        break
+      endif
+    endfor
+  endif
+
+  assign tag = block.settings.tag
+  assign classes = 'mav-heading mav-heading--' | append: block.settings.size
+  if block.settings.uppercase
+    assign classes = classes | append: ' mav-heading--upper'
+  endif
+-%}
+{%- if heading != blank -%}
+  <{{ tag }} class="{{ classes }}" {{ block.shopify_attributes }}>{{ heading }}</{{ tag }}>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Mavungana heading",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Heading",
+      "info": "[destination] is replaced by the Destination name. Leave blank to use the fallback below."
+    },
+    {
+      "type": "select",
+      "id": "fallback",
+      "label": "When blank, use",
+      "options": [
+        { "value": "page_title", "label": "Page title" },
+        { "value": "story_heading", "label": "Destination story heading" },
+        { "value": "none", "label": "Nothing (hide)" }
+      ],
+      "default": "page_title"
+    },
+    {
+      "type": "text",
+      "id": "highlight",
+      "label": "Word to highlight",
+      "info": "Shown in the accent colour. Leave blank to use the Destination's highlight word."
+    },
+    {
+      "type": "select",
+      "id": "tag",
+      "label": "Heading level",
+      "info": "Use H1 once per page, for the main page heading.",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "size",
+      "label": "Size",
+      "options": [
+        { "value": "xl", "label": "Hero" },
+        { "value": "lg", "label": "Large" },
+        { "value": "md", "label": "Medium" }
+      ],
+      "default": "lg"
+    },
+    {
+      "type": "checkbox",
+      "id": "uppercase",
+      "label": "Uppercase",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mavungana heading"
+    }
+  ]
+}
+{% endschema %}

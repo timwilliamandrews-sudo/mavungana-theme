@@ -1,0 +1,40 @@
+{%- comment -%}
+  Buttons that jump to the finder and the results. The finder button hides itself until the store
+  has entries for that finder.
+{%- endcomment -%}
+{%- assign has_options = false -%}
+{%- if shop.metaobjects[block.settings.finder].values.size > 0 -%}
+  {%- assign has_options = true -%}
+{%- endif -%}
+<div class="mav-rf-cta" {{ block.shopify_attributes }}>
+  {%- if has_options and block.settings.finder_label != blank -%}
+    <a class="button button--primary" href="#mav-rod-finder">{{ block.settings.finder_label | escape }}</a>
+  {%- endif -%}
+  {%- if block.settings.results_label != blank -%}
+    <a class="button {% if has_options and block.settings.finder_label != blank %}button--secondary{% else %}button--primary{% endif %}" href="#mav-rod-results">{{ block.settings.results_label | escape }}</a>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Finder buttons",
+  "settings": [
+    {
+      "type": "select",
+      "id": "finder",
+      "label": "Finder",
+      "options": [
+        { "value": "rod_finder_option", "label": "Rod finder" },
+        { "value": "reel_finder_option", "label": "Reel finder" },
+        { "value": "line_finder_option", "label": "Line finder" }
+      ],
+      "default": "rod_finder_option"
+    },
+    { "type": "text", "id": "finder_label", "label": "Button to the finder", "default": "Start the 3-step rod finder" },
+    { "type": "text", "id": "results_label", "label": "Button to the results", "default": "I know what I want, show all rods" }
+  ],
+  "presets": [
+    { "name": "Finder buttons" }
+  ]
+}
+{% endschema %}

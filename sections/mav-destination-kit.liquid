@@ -1,0 +1,239 @@
+{%- comment -%}
+  Destination must-haves: Kit items from the page's Destination (custom.destination -> kit_items).
+  Each Kit item is a product plus a destination-specific note. "Add to kit" adds it to the kit bar
+  from the setups section (window.MavKit); a spare spool card follows the chosen setup's reel.
+  Product names link to the product pages, so the page keeps its internal links without JavaScript.
+{%- endcomment -%}
+{%- liquid
+  assign destination = page.metafields.custom.destination.value
+  assign kit_items = destination.kit_items.value
+  assign items_count = kit_items | size
+
+  assign groups = ''
+  for item in kit_items
+    assign group = item.group.value | strip
+    if group != blank
+      assign group_key = '|' | append: group | append: '|'
+      unless groups contains group_key
+        assign groups = groups | append: group_key
+      endunless
+    endif
+  endfor
+  assign groups = groups | remove_first: '|' | split: '||'
+-%}
+
+{%- if items_count > 0 or request.design_mode -%}
+  {{ 'mav-destination.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'mav-kit.js' | asset_url }}" defer></script>
+
+  <div
+    class="mav mav--{{ section.settings.style }} mav-section mav-kit"
+    style="--mav-pad-top: {{ section.settings.padding_top }}px; --mav-pad-bottom: {{ section.settings.padding_bottom }}px;"
+    data-mav-kit
+  >
+    <div class="mav-wrap">
+      <div class="mav-kit__head">
+        <div class="mav-sec-head mav-stack">
+          {% content_for 'blocks' %}
+        </div>
+        <p class="mav-kit__for" data-kit-for hidden>{{ section.settings.label_matched | escape }} <b data-kit-for-name></b></p>
+      </div>
+
+      {%- if items_count == 0 -%}
+        <p class="mav-text mav-text--small">No must-haves yet. Link Kit item entries to this page's Destination (kit_items field).</p>
+      {%- endif -%}
+
+      {%- if section.settings.show_filters and groups.size > 1 -%}
+        <div class="mav-pills mav-kit__filters" role="toolbar" aria-label="{{ section.settings.label_filter | escape }}" data-kit-filters hidden>
+          <button type="button" class="mav-pill" data-filter="" aria-pressed="true">{{ section.settings.label_all | escape }}</button>
+          {%- for group in groups -%}
+            {%- assign group_name = group | remove: '|' -%}
+            <button type="button" class="mav-pill" data-filter="{{ group_name | handleize }}" aria-pressed="false">{{ group_name | escape }}</button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      <ul class="mav-kit__grid" role="list">
+        {%- for item in kit_items -%}
+          {%- liquid
+            assign product = item.product.value
+            unless product
+              continue
+            endunless
+            assign locked = item.variant.value
+            assign current = locked
+            comment
+              The product field may be a Product variant reference: use that variant as the starting choice
+              (shoppers can still pick another size or colour). Only the variant field locks an item.
+            endcomment
+            if product.product
+              if current == blank
+                assign current = product
+              endif
+              assign product = product.product
+            endif
+            if current == blank
+              assign current = product.selected_or_first_available_variant
+            endif
+            if locked == blank and current.available == false and product.available
+              assign current = product.selected_or_first_available_variant
+            endif
+            assign show_select = false
+            if locked == blank and product.variants.size > 1
+              assign show_select = true
+            endif
+          -%}
+          <li
+            class="mav-item"
+            data-kit-item="{{ item.system.handle }}"
+            data-group="{{ item.group.value | handleize }}"
+            data-preselected="{{ item.preselected.value | default: false }}"
+          >
+            <div class="mav-item__thumb">
+              {%- if product.featured_image -%}
+                {{ product.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', width: 64, height: 64, alt: product.featured_image.alt | default: product.title }}
+              {%- endif -%}
+            </div>
+            <div class="mav-item__body">
+              {%- if item.group.value != blank -%}<p class="mav-item__cat">{{ item.group.value | escape }}</p>{%- endif -%}
+              <h3 class="mav-item__title"><a href="{{ current.url | default: product.url }}">{{ product.title | escape }}</a></h3>
+              {%- if item.note.value != blank -%}<p class="mav-item__why">{{ item.note.value | escape }}</p>{%- endif -%}
+              {%- if item.fit_label.value != blank -%}<span class="mav-item__fits">{{ item.fit_label.value | escape }}</span>{%- endif -%}
+
+              {%- if show_select -%}
+                <label class="mav-visually-hidden" for="MavKitVariant-{{ section.id }}-{{ forloop.index }}">{{ section.settings.label_option | escape }}</label>
+                <select class="mav-item__select" id="MavKitVariant-{{ section.id }}-{{ forloop.index }}" data-kit-variant>
+                  {%- for v in product.variants -%}
+                    <option value="{{ v.id }}"{% if v.id == current.id %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>
+                      {{- v.title | escape }}{% unless v.available %} – {{ section.settings.label_sold_out | escape }}{% endunless -%}
+                    </option>
+                  {%- endfor -%}
+                </select>
+              {%- endif -%}
+
+              <div class="mav-item__foot">
+                <span class="mav-item__price" data-kit-price>{% if current.available %}{{ current.price | money }}{% else %}{{ section.settings.label_sold_out | escape }}{% endif %}</span>
+                <button type="button" class="mav-add" data-kit-toggle aria-pressed="false"{% unless current.available %} disabled{% endunless %} hidden>
+                  <span class="mav-add__idle">{{ section.settings.label_add | escape }}</span>
+                  <span class="mav-add__on">{{ section.settings.label_in_kit | escape }} ✓</span>
+                </button>
+              </div>
+            </div>
+            <script type="application/json" data-kit-json>
+              {
+                "title": {{ product.title | json }},
+                "locked": {% if locked %}{{ locked.id }}{% else %}null{% endif %},
+                "variants": [
+                  {%- for v in product.variants -%}
+                    {"id":{{ v.id }},"title":{{ v.title | json }},"price":{{ v.price }},"available":{{ v.available | json }},"url":{{ v.url | json }}}{% unless forloop.last %},{% endunless %}
+                  {%- endfor -%}
+                ]
+              }
+            </script>
+          </li>
+        {%- endfor -%}
+
+        {%- if section.settings.show_spare_spool -%}
+          <li class="mav-item" data-kit-spool data-group="{{ section.settings.spool_group | handleize }}" hidden>
+            <div class="mav-item__thumb mav-item__thumb--icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="20" cy="20" r="4" fill="currentColor"/></svg>
+            </div>
+            <div class="mav-item__body">
+              {%- if section.settings.spool_group != blank -%}<p class="mav-item__cat">{{ section.settings.spool_group | escape }}</p>{%- endif -%}
+              <h3 class="mav-item__title"><a href="#" data-kit-spool-title></a></h3>
+              {%- if section.settings.spool_note != blank -%}<p class="mav-item__why">{{ section.settings.spool_note | escape }}</p>{%- endif -%}
+              <span class="mav-item__fits" data-kit-spool-fits></span>
+              <div class="mav-item__foot">
+                <span class="mav-item__price" data-kit-price></span>
+                <button type="button" class="mav-add" data-kit-toggle aria-pressed="false">
+                  <span class="mav-add__idle">{{ section.settings.label_add | escape }}</span>
+                  <span class="mav-add__on">{{ section.settings.label_in_kit | escape }} ✓</span>
+                </button>
+              </div>
+            </div>
+          </li>
+        {%- endif -%}
+      </ul>
+    </div>
+
+    <script type="application/json" data-kit-config>
+      {
+        "moneyFormat": {{ shop.money_format | json }},
+        "soldOut": {{ section.settings.label_sold_out | json }},
+        "spoolFits": {{ section.settings.spool_fits | json }},
+        "weightPrefix": "#"
+      }
+    </script>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Mav destination kit",
+  "tag": "section",
+  "class": "shopify-section--mav-destination-kit",
+  "blocks": [
+    { "type": "mav-eyebrow" },
+    { "type": "mav-heading" },
+    { "type": "mav-text" }
+  ],
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows the Kit items linked to the page's Destination (kit_items field). \"Add to kit\" adds items to the kit bar from the setups section."
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Background",
+      "options": [
+        { "value": "surface", "label": "Light" },
+        { "value": "muted", "label": "Muted" }
+      ],
+      "default": "surface"
+    },
+    { "type": "checkbox", "id": "show_filters", "label": "Show group filters", "default": true },
+    {
+      "type": "header",
+      "content": "Labels"
+    },
+    { "type": "text", "id": "label_matched", "label": "Matched to", "default": "Matched to" },
+    { "type": "text", "id": "label_filter", "label": "Filter name for screen readers", "default": "Filter must-haves" },
+    { "type": "text", "id": "label_all", "label": "All filter", "default": "All" },
+    { "type": "text", "id": "label_option", "label": "Size or colour label for screen readers", "default": "Choose an option" },
+    { "type": "text", "id": "label_add", "label": "Add button", "default": "Add to kit" },
+    { "type": "text", "id": "label_in_kit", "label": "Added button", "default": "In your kit" },
+    { "type": "text", "id": "label_sold_out", "label": "Sold out", "default": "Sold out" },
+    {
+      "type": "header",
+      "content": "Spare spool"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_spare_spool",
+      "label": "Show spare spool for the chosen setup",
+      "info": "Uses the spare_spool of the chosen Setup weight. Hidden when it has none.",
+      "default": true
+    },
+    { "type": "text", "id": "spool_group", "label": "Group", "default": "Tools" },
+    { "type": "text", "id": "spool_note", "label": "Note", "default": "Load a second line and switch between the shallows and the drop-offs in a minute." },
+    { "type": "text", "id": "spool_fits", "label": "Fit label", "info": "[setup] is replaced by the chosen setup's name.", "default": "Fits your [setup] reel" },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 }
+  ],
+  "presets": [
+    {
+      "name": "Mav destination kit",
+      "category": "Mavungana",
+      "blocks": [
+        { "type": "mav-eyebrow", "settings": { "text": "Must-haves for your setup", "use_destination": false } },
+        { "type": "mav-heading", "settings": { "text": "Complete your [destination] kit", "tag": "h2", "size": "lg" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

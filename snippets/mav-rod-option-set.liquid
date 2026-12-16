@@ -1,0 +1,122 @@
+{%- comment -%}
+  Outputs the filters a Rod, Reel or Line finder option sets, as JSON for assets/mav-rod-finder.js:
+  [{"param":"filter.p.m...","name":"Line Weight","values":[{"v":"gid://...","l":"5 wt"}]}]
+  Only values that exist in the collection's real filters are included, so an answer can't produce a
+  URL Shopify would ignore.
+  Accepts: option (a finder option metaobject), value_orders ("param=indexes^param=indexes^" from mav-rod-values).
+{%- endcomment -%}
+{%- liquid
+  assign weight_ids = '|'
+  for item in option.line_weights.value
+    assign id = item.system.id | split: '/' | last
+    assign weight_ids = weight_ids | append: id | append: '|'
+  endfor
+
+  assign length_ids = '|'
+  for item in option.rod_lengths.value
+    assign id = item.system.id | split: '/' | last
+    assign length_ids = length_ids | append: id | append: '|'
+  endfor
+
+  assign action_values = '|'
+  for item in option.rod_actions.value
+    assign action_values = action_values | append: item | append: '|'
+  endfor
+
+  assign piece_values = '|'
+  for item in option.pieces.value
+    assign piece_values = piece_values | append: item | append: '|'
+  endfor
+
+  assign water_values = '|'
+  for item in option.water.value
+    assign water_values = water_values | append: item | append: '|'
+  endfor
+
+  assign power_values = '|'
+  for item in option.stopping_power.value
+    assign power_values = power_values | append: item | append: '|'
+  endfor
+
+  assign drag_values = '|'
+  for item in option.drag_type.value
+    assign drag_values = drag_values | append: item | append: '|'
+  endfor
+
+  assign coating_values = '|'
+  for item in option.coating.value
+    assign coating_values = coating_values | append: item | append: '|'
+  endfor
+
+  assign density_values = '|'
+  for item in option.density.value
+    assign density_values = density_values | append: item | append: '|'
+  endfor
+
+  assign taper_values = '|'
+  for item in option.taper.value
+    assign taper_values = taper_values | append: item | append: '|'
+  endfor
+
+  assign orders = value_orders | split: '^'
+-%}
+[
+{%- assign first_filter = true -%}
+{%- for filter in collection.filters -%}
+  {%- liquid
+    case filter.param_name
+      when 'filter.p.m.custom.custom_line_weight'
+        assign wanted = weight_ids
+      when 'filter.p.m.custom.custom_rod_length'
+        assign wanted = length_ids
+      when 'filter.p.m.custom.custom_rod_action'
+        assign wanted = action_values
+      when 'filter.p.m.custom.custom_pieces'
+        assign wanted = piece_values
+      when 'filter.p.m.custom.reel_water', 'filter.p.m.custom.line_water'
+        assign wanted = water_values
+      when 'filter.p.m.custom.line_coating'
+        assign wanted = coating_values
+      when 'filter.p.m.custom.line_density'
+        assign wanted = density_values
+      when 'filter.p.m.custom.line_taper'
+        assign wanted = taper_values
+      when 'filter.p.m.custom.reel_stopping_power'
+        assign wanted = power_values
+      when 'filter.p.m.custom.reel_drag_type'
+        assign wanted = drag_values
+      else
+        continue
+    endcase
+
+    if wanted == '|'
+      continue
+    endif
+
+    assign order_list = ''
+    for order in orders
+      assign order_parts = order | strip | split: '='
+      if order_parts[0] == filter.param_name
+        assign order_list = order_parts[1] | split: ','
+      endif
+    endfor
+  -%}
+  {%- capture values_json -%}
+    {%- for index in order_list -%}
+      {%- assign position = index | plus: 0 -%}
+      {%- assign value = filter.values[position] -%}
+      {%- assign token = value.value | split: '/' | last -%}
+      {%- assign needle = '|' | append: token | append: '|' -%}
+      {%- if wanted contains needle -%}
+        {"v":{{ value.value | json }},"l":{{ value.label | json }}},
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign values_json = values_json | strip -%}
+  {%- if values_json != blank -%}
+    {%- unless first_filter -%},{%- endunless -%}
+    {%- assign first_filter = false -%}
+    {"param":{{ filter.param_name | json }},"name":{{ filter.label | json }},"values":[{{ values_json | remove_last: ',' }}]}
+  {%- endif -%}
+{%- endfor -%}
+]

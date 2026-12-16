@@ -1,0 +1,24 @@
+/* Fly line depth graphic (snippets/mav-line-depth.liquid) for line cards and the product page panel
+   (snippets/mav-line-depth-panel.liquid). Colours are the Mavungana design tokens. */
+.mav-rf-depth { display: block; width: 100%; height: auto; margin-top: 8px; border-radius: 4px; background: var(--mav-surface-2); }
+.mav-rf-depth__band--1 { fill: color-mix(in srgb, var(--mav-river) 14%, transparent); }
+.mav-rf-depth__band--2 { fill: color-mix(in srgb, var(--mav-river) 26%, transparent); }
+.mav-rf-depth__band--3 { fill: color-mix(in srgb, var(--mav-river) 40%, transparent); }
+.mav-rf-depth__surface { stroke: var(--mav-river); stroke-opacity: .6; stroke-width: 1.5; stroke-dasharray: 3 5; }
+.mav-rf-depth__label { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; fill: var(--mav-ink); fill-opacity: .55; }
+.mav-rf-depth__rod { stroke: var(--mav-ink-2); stroke-width: 4; stroke-linecap: round; }
+.mav-rf-depth__line { fill: none; stroke: var(--mav-ink); stroke-width: 3.5; stroke-linecap: round; }
+.mav-rf-depth__line.is-hit { stroke: var(--mav-tiger); stroke-width: 5; }
+.mav-rf-depth__fly { fill: var(--mav-ink); }
+.mav-rf-depth__fly.is-hit { fill: var(--mav-tiger); }
+
+/* Product page panel */
+.mav-line-depth { display: block; }
+.mav-line-depth .mav-rf-depth { margin-top: 0; }
+.mav-line-depth .mav-line-depth__list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 4px; font-size: 13px; line-height: 1.4; }
+.mav-line-depth .mav-line-depth__list > li { margin: 0; padding-left: 8px; list-style: none; }
+.mav-line-depth .mav-line-depth__list > li::before, .mav-line-depth .mav-line-depth__list > li::marker { content: none; display: none; }
+.mav-line-depth__item { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; padding: 4px 8px; border-left: 3px solid transparent; }
+.mav-line-depth__item b { color: var(--heading-color, var(--mav-ink)); }
+.mav-line-depth__item.is-hit { border-left-color: var(--mav-tiger); background: var(--mav-tiger-soft); }
+.mav-line-depth__item.is-hit b { color: var(--mav-tiger); }

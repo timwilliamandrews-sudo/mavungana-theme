@@ -1,0 +1,74 @@
+{%- comment -%}
+  Rod collection intro: breadcrumb, then blocks for the title, heading, intro text, pillars and buttons.
+  Uses Warehouse's fonts with the Mavungana colours (see .mav-rf in assets/mav-rod-finder.css).
+{%- endcomment -%}
+{{ 'mav-rod-finder.css' | asset_url | stylesheet_tag }}
+
+<div class="mav mav-rf mav-rf-intro{% if section.settings.shorten_on_phone %} mav-rf--short{% endif %}" style="--mav-pad-top: {{ section.settings.padding_top }}px; --mav-pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="container">
+    {%- if section.settings.show_breadcrumb -%}
+      <nav aria-label="{{ 'general.breadcrumb.title' | t }}" class="breadcrumb">
+        <ol class="breadcrumb__list" role="list">
+          <li class="breadcrumb__item">
+            <a class="breadcrumb__link link" href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t }}</a> {%- render 'icon', icon: 'arrow-right' -%}
+          </li>
+          <li class="breadcrumb__item">
+            <a class="breadcrumb__link link" href="{{ collection.url }}" aria-current="page">{{ collection.title }}</a>
+          </li>
+        </ol>
+      </nav>
+    {%- endif -%}
+
+    <div class="mav-rf-intro__box mav-rf-intro__box--{{ section.settings.alignment }}">
+      <div class="mav-stack" style="--mav-gap: 14px;">
+        {% content_for 'blocks' %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Mav finder intro",
+  "tag": "section",
+  "class": "shopify-section--mav-rod-intro",
+  "enabled_on": { "templates": ["collection"] },
+  "blocks": [
+    { "type": "mav-rod-title" },
+    { "type": "mav-eyebrow" },
+    { "type": "mav-heading" },
+    { "type": "mav-text" },
+    { "type": "mav-rod-pillars" },
+    { "type": "mav-rod-cta" }
+  ],
+  "settings": [
+    { "type": "checkbox", "id": "shorten_on_phone", "label": "Shorten on phones", "info": "Hides the intro text and pillar paragraphs on phones.", "default": true },
+    { "type": "checkbox", "id": "show_breadcrumb", "label": "Show breadcrumb", "default": true },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Centre" }
+      ],
+      "default": "left"
+    },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 }
+  ],
+  "presets": [
+    {
+      "name": "Mav finder intro",
+      "blocks": [
+        { "type": "mav-rod-title" },
+        { "type": "mav-heading", "settings": { "text": "The right rod fits you, the fish and the water", "highlight": "fits you", "tag": "h2", "size": "xl", "uppercase": false, "fallback": "none" } },
+        { "type": "mav-text", "settings": { "fallback": "none" } },
+        { "type": "mav-rod-pillars" },
+        { "type": "mav-rod-cta" }
+      ]
+    }
+  ]
+}
+{% endschema %}

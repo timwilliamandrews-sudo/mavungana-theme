@@ -1,0 +1,131 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-blog",
+      "blocks": {
+        "newsletter": {
+          "type": "newsletter",
+          "disabled": true,
+          "settings": {
+            "title": "Join Us",
+            "content": "<p>A short sentence describing what someone will receive by subscribing</p>",
+            "subtext": "100% free, Unsubscribe any time!",
+            "background": "#1e2d7d",
+            "text": "#ffffff"
+          }
+        },
+        "social-media": {
+          "type": "social_media",
+          "disabled": true,
+          "settings": {
+            "title": "Follow us",
+            "show_rss": true
+          }
+        }
+      },
+      "block_order": [
+        "newsletter",
+        "social-media"
+      ],
+      "settings": {
+        "articles_per_page": 30,
+        "highlight_first_article": false,
+        "show_tags": true,
+        "show_category": true,
+        "show_author": true,
+        "show_date": true,
+        "show_excerpt": true
+      }
+    },
+    "1655928431e4511851": {
+      "type": "rich-text",
+      "disabled": true,
+      "settings": {
+        "text_width": "narrow",
+        "title": "GUIDES CORNER",
+        "content": "<p>Use this text to share information about your brand with your customers.<br/>Describe a product, share announcements, or welcome customers to your store.</p>",
+        "button_text": "Our products",
+        "button_link": ""
+      }
+    },
+    "1655903145f0202b05": {
+      "type": "mosaic",
+      "blocks": {
+        "165590314579f3ea38-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/24.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "SALTWATER",
+            "content": "",
+            "content_position": "top_center",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165590314579f3ea38-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/9039dd16-d21f-4af2-b6e4-2fab28451578.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "PEACOCK BASS",
+            "content": "",
+            "content_position": "top_center",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Read",
+            "link": "shopify://blogs/peacock-bass"
+          }
+        },
+        "165590314579f3ea38-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/image00108.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "SEARUN TROUT",
+            "content": "",
+            "content_position": "top_center",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Read",
+            "link": "shopify://blogs/trout"
+          }
+        }
+      },
+      "block_order": [
+        "165590314579f3ea38-0",
+        "165590314579f3ea38-1",
+        "165590314579f3ea38-2"
+      ],
+      "disabled": true,
+      "settings": {
+        "section_size": "medium"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1655928431e4511851",
+    "1655903145f0202b05"
+  ]
+}

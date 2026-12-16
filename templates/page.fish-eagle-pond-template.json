@@ -1,0 +1,211 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1653645060a295758f": {
+      "type": "slideshow",
+      "blocks": {
+        "1653645060284e772e-0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/fish_eagle_slide_1.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 32,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "1653645060284e772e-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/fish_eagle_slide.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 34,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "1653645060284e772e-0",
+        "1653645060284e772e-1"
+      ],
+      "settings": {
+        "edge_to_edge": true,
+        "section_size": "preserve_ratio",
+        "carousel_effect": "slide",
+        "autoplay": true,
+        "cycle_speed": 3
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "16536462930e72aeed": {
+      "type": "mosaic",
+      "blocks": {
+        "165364629362a876b7-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Millstream_July_2021_HiRes-15.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Mike_Byrd_2.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/FISH_EAGLE_2.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_center",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "ENQUIRE NOW",
+            "link": "shopify://pages/contact"
+          }
+        },
+        "165364629362a876b7-3": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/HighlandRun2018_65.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-4": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/374448_146938135506606_1436462486_n.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "165364629362a876b7-0",
+        "165364629362a876b7-1",
+        "165364629362a876b7-2",
+        "165364629362a876b7-3",
+        "165364629362a876b7-4"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    },
+    "1653647112fc1d5227": {
+      "type": "video",
+      "settings": {
+        "title": "VIDEO",
+        "video_url": "https://www.youtube.com/watch?v=znHAumcdUbI&feature=youtu.be",
+        "image": "shopify://shop_images/fish_eagle_slide.jpg"
+      }
+    },
+    "4f5e28de-38e9-4081-b3b5-164da7820a1b": {
+      "type": "collection-with-image",
+      "settings": {
+        "collection": "fish-eagle-pond-must-haves",
+        "products_count": 12,
+        "show_quick_buy": true,
+        "background": "#ffffff",
+        "text_color": "#231e20",
+        "title": "Fish Eagle Pond Must Have's",
+        "content": "A selection of must have's hand picked by our guides",
+        "button_background": "#ffffff",
+        "button_text_color": "#0774d7",
+        "button_text": "",
+        "button_link": ""
+      }
+    },
+    "1653645065fa02b43f": {
+      "type": "blog-posts",
+      "settings": {
+        "blog": "trout-1",
+        "blog_posts_count": 3,
+        "title": "Blog posts",
+        "link_title": "View all",
+        "show_category": true,
+        "show_author": true,
+        "show_date": false,
+        "show_excerpt": false,
+        "stack_mobile": false
+      }
+    }
+  },
+  "order": [
+    "1653645060a295758f",
+    "main",
+    "16536462930e72aeed",
+    "1653647112fc1d5227",
+    "4f5e28de-38e9-4081-b3b5-164da7820a1b",
+    "1653645065fa02b43f"
+  ]
+}

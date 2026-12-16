@@ -1,0 +1,24 @@
+{%- comment -%}Row of numbered pillars: "How you cast", "What you're chasing", "Where you're going".{%- endcomment -%}
+<div class="mav-rf-pillars" {{ block.shopify_attributes }}>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "Pillars",
+  "blocks": [
+    { "type": "mav-rod-pillar" }
+  ],
+  "settings": [],
+  "presets": [
+    {
+      "name": "Pillars",
+      "blocks": [
+        { "type": "mav-rod-pillar" },
+        { "type": "mav-rod-pillar" },
+        { "type": "mav-rod-pillar" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,186 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "1655382720b81f4bf1": {
+      "type": "mosaic",
+      "blocks": {
+        "1655382720a3ecd052-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/T_A_Dynamic_1_2.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 51,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "CASTING INSTRUCTION",
+            "content": "Learn to fly fish from casting to tackle setup.",
+            "content_position": "middle_left",
+            "button_background": "#000000",
+            "button_text_color": "#ffffff",
+            "button_text": "Learn more",
+            "link": "shopify://pages/casting-instruction"
+          }
+        },
+        "1655382720a3ecd052-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/DWTG_14_96a7535d-deba-41cf-aeac-7b389f5ddd83.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 58,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "CORPORATE FLYFISHING EVENTS",
+            "content": "Better than any golf Great client experiences.",
+            "content_position": "middle_right",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": "shopify://pages/fly-tying-lessons"
+          }
+        },
+        "1655382720a3ecd052-3": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "1655382720a3ecd052-4": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "1655382720a3ecd052-0",
+        "1655382720a3ecd052-1",
+        "1655382720a3ecd052-3",
+        "1655382720a3ecd052-4"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    },
+    "1655384420f39bf179": {
+      "type": "mosaic",
+      "blocks": {
+        "16553844209fc06159-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/rhino.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 60,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "CHARITY FLYFISHING EVENTS",
+            "content": "Exclusive invite-only charity flyfishing events entrants get to fish private waters and stand to win a fully paid international trip.",
+            "content_position": "top_left",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": "shopify://pages/charity-events"
+          }
+        },
+        "16553844209fc06159-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/IMG_1029-Edit.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 54,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "FISHERY MANAGEMENT",
+            "content": "Highly experienced fishery development and management.",
+            "content_position": "top_right",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": "shopify://pages/fishery-management"
+          }
+        },
+        "16553844209fc06159-2": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "16553844209fc06159-3": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "16553844209fc06159-0",
+        "16553844209fc06159-1",
+        "16553844209fc06159-2",
+        "16553844209fc06159-3"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1655382720b81f4bf1",
+    "1655384420f39bf179"
+  ]
+}

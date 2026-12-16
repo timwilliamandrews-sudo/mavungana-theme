@@ -1,0 +1,114 @@
+{%- comment -%}
+  Finder: guided steps that set the collection's real Shopify filters. Answers are Rod, Reel or Line finder
+  option metaobjects. Hidden on the storefront until the store has entries, so the template is safe
+  without them.
+{%- endcomment -%}
+{%- assign has_options = false -%}
+{%- if shop.metaobjects[section.settings.finder].values.size > 0 -%}
+  {%- assign has_options = true -%}
+{%- endif -%}
+
+{%- if has_options or request.design_mode -%}
+  {{ 'mav-rod-finder.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'mav-rod-finder.js' | asset_url }}" defer></script>
+
+  <mav-rod-finder
+    id="mav-rod-finder"
+    class="mav mav-rf mav-rf-finder{% if section.settings.shorten_on_phone %} mav-rf--short{% endif %}"
+    style="--mav-pad-top: {{ section.settings.padding_top }}px; --mav-pad-bottom: {{ section.settings.padding_bottom }}px;"
+    data-note-template="{{ section.settings.conflict_note | escape }}"
+    data-light-note="{{ section.settings.light_rod_note | escape }}"
+    data-backing-template="{{ section.settings.brief_backing | escape }}"
+  >
+    <div class="container">
+      <div class="mav-rf-finder__head">
+        <button type="button" class="mav-rf-link mav-rf-finder__reset" data-finder-reset>{{ section.settings.reset_label | escape }}</button>
+        <div class="mav-stack" style="--mav-gap: 14px;">
+          {% content_for 'blocks' %}
+        </div>
+      </div>
+
+      <div class="mav-rf-brief" data-brief hidden>
+        <div>
+          <p class="mav-rf-brief__eyebrow">{{ section.settings.brief_eyebrow | escape }}</p>
+          <p class="mav-rf-brief__spec" data-brief-spec></p>
+          <ul class="mav-rf-brief__why" data-brief-why></ul>
+        </div>
+        <a class="button button--primary" href="#mav-rod-results" data-brief-link data-template="{{ section.settings.brief_button | escape }}"></a>
+      </div>
+    </div>
+  </mav-rod-finder>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Mav finder",
+  "tag": "section",
+  "class": "shopify-section--mav-rod-finder",
+  "enabled_on": { "templates": ["collection"] },
+  "blocks": [
+    { "type": "mav-eyebrow" },
+    { "type": "mav-heading" },
+    { "type": "mav-text" },
+    { "type": "mav-rod-steps" }
+  ],
+  "settings": [
+    {
+      "type": "select",
+      "id": "finder",
+      "label": "Finder",
+      "info": "Which entries in Content > Metaobjects this finder reads.",
+      "options": [
+        { "value": "rod_finder_option", "label": "Rod finder" },
+        { "value": "reel_finder_option", "label": "Reel finder" },
+        { "value": "line_finder_option", "label": "Line finder" }
+      ],
+      "default": "rod_finder_option"
+    },
+    { "type": "checkbox", "id": "shorten_on_phone", "label": "Shorten on phones", "info": "Hides the small label, question text, filter chips and conditions on phones.", "default": true },
+    { "type": "text", "id": "reset_label", "label": "Start over link", "default": "Start over" },
+    {
+      "type": "text",
+      "id": "conflict_note",
+      "label": "Note when two answers disagree",
+      "info": "[answer] is the later answer, [filter] the filter they disagree on.",
+      "default": "[answer] needs a different [filter] to your earlier answer, so we've gone with [answer]."
+    },
+    {
+      "type": "text",
+      "id": "light_rod_note",
+      "label": "Note when the rod is light for the fish",
+      "info": "Reel and line finders. [weight] is the rod's line weight, [fish] the chosen answer.",
+      "default": "A [weight] wt rod is light for [fish]. We've matched the reel to your rod, but have a look at the rod finder too."
+    },
+    { "type": "header", "content": "Your rod brief" },
+    { "type": "text", "id": "brief_eyebrow", "label": "Small label", "default": "Your rod brief" },
+    {
+      "type": "text",
+      "id": "brief_button",
+      "label": "Button",
+      "info": "[count] is replaced by the number of matching rods.",
+      "default": "See matching rods ([count])"
+    },
+    {
+      "type": "text",
+      "id": "brief_backing",
+      "label": "Extra line in the brief",
+      "info": "Reel and line finders. [backing] is replaced by the backing or note the answers call for.",
+      "default": "Spool [backing] under the fly line."
+    },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 16 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 }
+  ],
+  "presets": [
+    {
+      "name": "Mav finder",
+      "blocks": [
+        { "type": "mav-heading", "settings": { "text": "Let's narrow it down", "fallback": "none", "tag": "h2", "size": "lg", "uppercase": false } },
+        { "type": "mav-rod-steps" }
+      ]
+    }
+  ]
+}
+{% endschema %}

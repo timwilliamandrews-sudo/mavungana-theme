@@ -1,0 +1,29 @@
+{%- comment -%}Warehouse price list for a rod or reel card. Accepts: product.{%- endcomment -%}
+<div class="product-item__price-list price-list">
+  {%- if product.price < product.compare_at_price -%}
+    <span class="price price--highlight">
+      <span class="visually-hidden">{{ 'product.general.sale_price' | t }}</span>
+      {%- if product.price_varies -%}
+        {%- capture price_min -%}{{ product.price_min | money }}{%- endcapture -%}
+        {{- 'collection.product.from_price_html' | t: price_min: price_min -}}
+      {%- else -%}
+        {{- product.price | money -}}
+      {%- endif -%}
+    </span>
+    <span class="price price--compare">
+      <span class="visually-hidden">{{ 'product.general.regular_price' | t }}</span>
+      {{- product.compare_at_price_min | money -}}
+    </span>
+  {%- elsif product.price_varies -%}
+    {%- capture price_min -%}{{ product.price_min | money }}{%- endcapture -%}
+    <span class="price">
+      <span class="visually-hidden">{{ 'product.general.sale_price' | t }}</span>
+      {{- 'collection.product.from_price_html' | t: price_min: price_min -}}
+    </span>
+  {%- else -%}
+    <span class="price">
+      <span class="visually-hidden">{{ 'product.general.sale_price' | t }}</span>
+      {{- product.price | money -}}
+    </span>
+  {%- endif -%}
+</div>

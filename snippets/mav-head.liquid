@@ -1,0 +1,52 @@
+{%- comment -%}
+  Mavungana design system: fonts, colour tokens and base CSS for `mav-` sections and blocks.
+  Rendered once in layout/theme.liquid after theme.css. Fonts are self-hosted (OFL) and only download
+  when a `mav-` element uses them; the main ones are preloaded on destination pages.
+{%- endcomment -%}
+{%- if template.suffix contains 'destination' -%}
+  {{ 'mav-barlow-condensed-800.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+  {{ 'mav-barlow-400.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+  {{ 'mav-source-serif-4.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{%- endif -%}
+
+<style>
+  @font-face { font-family: 'Mav Barlow Condensed'; font-weight: 500; font-style: normal; font-display: swap; src: url('{{ 'mav-barlow-condensed-500.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'Mav Barlow Condensed'; font-weight: 600; font-style: normal; font-display: swap; src: url('{{ 'mav-barlow-condensed-600.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'Mav Barlow Condensed'; font-weight: 700; font-style: normal; font-display: swap; src: url('{{ 'mav-barlow-condensed-700.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'Mav Barlow Condensed'; font-weight: 800; font-style: normal; font-display: swap; src: url('{{ 'mav-barlow-condensed-800.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'Mav Barlow'; font-weight: 400; font-style: normal; font-display: swap; src: url('{{ 'mav-barlow-400.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'Mav Barlow'; font-weight: 500; font-style: normal; font-display: swap; src: url('{{ 'mav-barlow-500.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'Mav Barlow'; font-weight: 600; font-style: normal; font-display: swap; src: url('{{ 'mav-barlow-600.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'Mav Source Serif'; font-weight: 400 600; font-style: normal; font-display: swap; src: url('{{ 'mav-source-serif-4.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'Mav Source Serif'; font-weight: 400; font-style: italic; font-display: swap; src: url('{{ 'mav-source-serif-4-italic.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'Mav Plex Mono'; font-weight: 400; font-style: normal; font-display: swap; src: url('{{ 'mav-ibm-plex-mono-400.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'Mav Plex Mono'; font-weight: 500; font-style: normal; font-display: swap; src: url('{{ 'mav-ibm-plex-mono-500.woff2' | asset_url }}') format('woff2'); }
+
+  :root {
+    --mav-bg: {{ settings.mav_bg | default: '#F2F3EE' }};
+    --mav-surface: {{ settings.mav_surface | default: '#FFFFFF' }};
+    --mav-surface-2: {{ settings.mav_surface_2 | default: '#E8EBE4' }};
+    --mav-ink: {{ settings.mav_ink | default: '#16211D' }};
+    --mav-ink-2: {{ settings.mav_ink_2 | default: '#4A5751' }};
+    --mav-line: {{ settings.mav_line | default: '#D3D8D0' }};
+    --mav-river: {{ settings.mav_river | default: '#24505A' }};
+    --mav-river-ink: {{ settings.mav_river_ink | default: '#EEF3EF' }};
+    --mav-tiger: {{ settings.mav_tiger | default: '#D9481C' }};
+    --mav-tiger-soft: {{ settings.mav_tiger_soft | default: '#FBE3D8' }};
+    --mav-silver: {{ settings.mav_silver | default: '#A7B2AE' }};
+    --mav-ok: {{ settings.mav_ok | default: '#2F7A4F' }};
+    --mav-paper: {{ settings.mav_paper | default: '#EFE7D5' }};
+    --mav-paper-ink: {{ settings.mav_paper_ink | default: '#2A2418' }};
+    --mav-tiger-rgb: {{ settings.mav_tiger | default: '#D9481C' | color_extract: 'red' }}, {{ settings.mav_tiger | default: '#D9481C' | color_extract: 'green' }}, {{ settings.mav_tiger | default: '#D9481C' | color_extract: 'blue' }};
+    --mav-ink-rgb: {{ settings.mav_ink | default: '#16211D' | color_extract: 'red' }}, {{ settings.mav_ink | default: '#16211D' | color_extract: 'green' }}, {{ settings.mav_ink | default: '#16211D' | color_extract: 'blue' }};
+    --mav-ink-2-rgb: {{ settings.mav_ink_2 | default: '#4A5751' | color_extract: 'red' }}, {{ settings.mav_ink_2 | default: '#4A5751' | color_extract: 'green' }}, {{ settings.mav_ink_2 | default: '#4A5751' | color_extract: 'blue' }};
+
+    --mav-display: 'Mav Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+    --mav-ui: 'Mav Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mav-serif: 'Mav Source Serif', Georgia, 'Times New Roman', serif;
+    --mav-mono: 'Mav Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+    --mav-radius: 6px;
+  }
+</style>
+
+{{ 'mav-base.css' | asset_url | stylesheet_tag }}

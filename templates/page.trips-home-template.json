@@ -1,0 +1,527 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "769cb66e-c18f-4336-b64b-9167198be744": {
+      "type": "promotion-list",
+      "blocks": {
+        "template--15721173024926__769cb66e-c18f-4336-b64b-9167198be744-item-1": {
+          "type": "item",
+          "settings": {
+            "stretch_image": false,
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#5b5a5a",
+            "text_color": "#ffffff",
+            "title": "INTERNATIONAL FLYFISHING TRIPS",
+            "content": "<p>With Mavungana Flyfishing having guided, managed and fished some of the world’s finest flyfishing destinations and having the owners as close friends we can offer the best fishing in the world at the prime time of the year, taking care of all the travel logistics, equipment requirements while guaranteeing a fun group dynamic lead by an experienced Mavunagana Flyfishing host.</p>",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#6f42ef",
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--15721173024926__769cb66e-c18f-4336-b64b-9167198be744-item-1"
+      ],
+      "settings": {
+        "expand_items": true,
+        "section_size": "small",
+        "stack_mobile": true
+      }
+    },
+    "1655382720b81f4bf1": {
+      "type": "mosaic",
+      "blocks": {
+        "1655382720a3ecd052-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/image00097.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 51,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "LOWER PARANA",
+            "content": "Golden Dorado Luxury River Cruiser",
+            "content_position": "middle_left",
+            "button_background": "#000000",
+            "button_text_color": "#ffffff",
+            "button_text": "LEARN MORE",
+            "link": "shopify://pages/argentina-lower-parana-river"
+          }
+        },
+        "1655382720a3ecd052-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/D7K_8771.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "ALASKA",
+            "content": "5 species of Salmon, float planes and grizzlies.",
+            "content_position": "middle_center",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "LEARN MORE",
+            "link": "shopify://pages/alaska-bristol-bay"
+          }
+        },
+        "1655382720a3ecd052-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Tarpon_in_Angola.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 37,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "ANGOLA",
+            "content": "Extreme surf casting for baby Tarpon, Jacks, Snapper & Grunter.",
+            "content_position": "middle_right",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "LEARN MORE",
+            "link": "shopify://pages/saltwater-surf-fishing-in-central-angola"
+          }
+        },
+        "1655382720a3ecd052-3": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "1655382720a3ecd052-4": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "1655382720a3ecd052-0",
+        "1655382720a3ecd052-1",
+        "1655382720a3ecd052-2",
+        "1655382720a3ecd052-3",
+        "1655382720a3ecd052-4"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    },
+    "1655384420f39bf179": {
+      "type": "mosaic",
+      "blocks": {
+        "16553844209fc06159-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/image00077.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 35,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "JURASSIC LAKE",
+            "content": "Access the most amount of shore frontage & river.",
+            "content_position": "middle_left",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "LEARN MORE",
+            "link": "shopify://pages/argentina-jurassic-lake"
+          }
+        },
+        "16553844209fc06159-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/8757fe2f-6e36-4892-a108-b0094b736bc9.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 54,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "AMAZON",
+            "content": "Experience exhilarating fishing in  unspoiled depths of the Amazon jungle.",
+            "content_position": "middle_center",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "LEARN MORE",
+            "link": "shopify://pages/amazon-peacock-bass"
+          }
+        },
+        "16553844209fc06159-4": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/DSCN0008_2019_10_27_13_11_12_UTC_2019_10_28_15_33_43_UTC.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 32,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "SEYCHELLES",
+            "content": "The biggest, most remote atoll system & finest saltwater fishing out there.",
+            "content_position": "middle_right",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "LEARN MORE",
+            "link": "shopify://pages/seychelles-outer-atolls"
+          }
+        }
+      },
+      "block_order": [
+        "16553844209fc06159-0",
+        "16553844209fc06159-1",
+        "16553844209fc06159-4"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    },
+    "mosaic_pwTTgY": {
+      "type": "mosaic",
+      "blocks": {
+        "item_JJEbHm": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Villa-Maria-Lodge-16.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "RIO GRANDE",
+            "content": "Target sea run browns that average well into double digits",
+            "content_position": "top_left",
+            "button_background": "#222021",
+            "button_text_color": "#f3f4f4",
+            "button_text": "LEARN MORE",
+            "link": "shopify://pages/the-worlds-greatest-sea-run-brown-trout-fishery"
+          }
+        },
+        "item_c3hRDg": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/marlin_in_hand_mexico.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "MEXICO",
+            "content": "Finest striped Marlin fishery in the world",
+            "content_position": "top_center",
+            "button_background": "#222021",
+            "button_text_color": "#f3f4f4",
+            "button_text": "LEARN MORE",
+            "link": "shopify://pages/magdelana-bay-the-finest-striped-marlin-fishery-in-the-world"
+          }
+        },
+        "item_ewRjEV": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Dylan-Rose--12.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "GABON",
+            "content": "Saltwater surf fishing for Monster Tarpon, Jack Trevally, Snapper",
+            "content_position": "middle_right",
+            "button_background": "#222021",
+            "button_text_color": "#f3f4f4",
+            "button_text": "LEARN MORE",
+            "link": "shopify://pages/saltwater-surf-fishing-gabon"
+          }
+        }
+      },
+      "block_order": [
+        "item_JJEbHm",
+        "item_c3hRDg",
+        "item_ewRjEV"
+      ],
+      "name": "Mosaic",
+      "settings": {
+        "section_size": "medium"
+      }
+    },
+    "27d76d7a-2745-44f5-ad27-51a3ee5119c2": {
+      "type": "promotion-list",
+      "blocks": {
+        "template--15721173024926__27d76d7a-2745-44f5-ad27-51a3ee5119c2-item-1": {
+          "type": "item",
+          "settings": {
+            "stretch_image": false,
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#5b5a5a",
+            "text_color": "#ffffff",
+            "title": "LOCAL FLYFISHING TRIPS",
+            "content": "<p>South Africa has a huge diversity of flyfishing from trout in high altitude regions, from the Western Cape streams,  to Lesotho and the Natal Midlands through to Dullstroom. Tigerfish on Pongola dam. Yellowfish on the Orange river, wild trout on the Ash River as well as the gin-clear Sterkfontein Dam. Our challenging coastal fishing for the prized Grunter on the Garden Route. You can do the hard yards yourself or take the pleasurable shortcut with us.</p>",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#6f42ef",
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--15721173024926__27d76d7a-2745-44f5-ad27-51a3ee5119c2-item-1"
+      ],
+      "settings": {
+        "expand_items": true,
+        "section_size": "small",
+        "stack_mobile": true
+      }
+    },
+    "1655476763aded45fe": {
+      "type": "mosaic",
+      "blocks": {
+        "165547676371f81a90-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/PG_Dynamic.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 36,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "TIGERFISH",
+            "content": "Shallow water tiger fishing while bird and game viewing from our custom built boats.",
+            "content_position": "middle_left",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "LEARN MORE",
+            "link": "shopify://pages/pongola"
+          }
+        },
+        "165547676371f81a90-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/DSC01352.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 62,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "VAAL RIVER DRIFTS",
+            "content": "A first-of-its-kind bespoke, drift-boat experience for Yellowfish",
+            "content_position": "top_center",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "LEARN MORE",
+            "link": "shopify://pages/yellowfish-drifts-on-the-vaal-river"
+          }
+        },
+        "165547676371f81a90-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/PC040181.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "CAPE STREAMS",
+            "content": "SA’s premier dry fly fisheries for wild trout with dramatic mountain views",
+            "content_position": "top_right",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "LEARN MORE",
+            "link": "shopify://pages/cape-streams"
+          }
+        },
+        "165547676371f81a90-3": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165547676371f81a90-4": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "165547676371f81a90-0",
+        "165547676371f81a90-1",
+        "165547676371f81a90-2",
+        "165547676371f81a90-3",
+        "165547676371f81a90-4"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    },
+    "16558136402505a035": {
+      "type": "mosaic",
+      "blocks": {
+        "16558136403c1e0388-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/T_A_June_-17.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "TROUT & ABOUT",
+            "content": "Guided fishing THE most exclusive waters in Dullstroom.",
+            "content_position": "top_left",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "LEARN MORE",
+            "link": "shopify://pages/dullstroom-private-waters"
+          }
+        },
+        "16558136403c1e0388-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Drift_Trip_10-8999.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "RICHTERSVELD DRIFTS",
+            "content": "Target Large & Smallmouth yellowfish on the Orange River in breath-taking and remote desert scenery.",
+            "content_position": "top_center",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "LEARN MORE",
+            "link": "shopify://pages/richersveld-drift-orange"
+          }
+        },
+        "16558136403c1e0388-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/garden_route_grunter_estuary.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "GARDEN ROUTE",
+            "content": "Target the elusive Grunter and Leeries.",
+            "content_position": "top_right",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "LEARN MORE",
+            "link": "shopify://pages/estaury-sightfishing-on-the-garden-route"
+          }
+        },
+        "16558136403c1e0388-3": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "16558136403c1e0388-4": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "16558136403c1e0388-0",
+        "16558136403c1e0388-1",
+        "16558136403c1e0388-2",
+        "16558136403c1e0388-3",
+        "16558136403c1e0388-4"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "title": "Newsletter",
+        "content": "<p>Get a heads-up on exciting trips, in-store specials and other fishy news.</p>",
+        "background": "#e7e2de",
+        "text": "#000000"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "769cb66e-c18f-4336-b64b-9167198be744",
+    "1655382720b81f4bf1",
+    "1655384420f39bf179",
+    "mosaic_pwTTgY",
+    "27d76d7a-2745-44f5-ad27-51a3ee5119c2",
+    "1655476763aded45fe",
+    "16558136402505a035",
+    "newsletter"
+  ]
+}

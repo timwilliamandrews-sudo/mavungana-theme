@@ -1,0 +1,310 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1653645060a295758f": {
+      "type": "slideshow",
+      "blocks": {
+        "a863b408-64b1-4588-84fd-8860e3179453": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/watson_river_web_slides.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 12,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "1653645060284e772e-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/watson_river_2web_slides.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 34,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "66d05790-d4b9-4d3e-aa71-fb60d39d2291": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/watson_river_1_web_slides.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 33,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "c1eb8d19-747f-4a6b-9850-ab52ea87e2bd": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/watson_river_4_web_slides.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 30,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "image_qQ4t9F": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/watson_river_3_web_slides.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 30,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "a863b408-64b1-4588-84fd-8860e3179453",
+        "1653645060284e772e-1",
+        "66d05790-d4b9-4d3e-aa71-fb60d39d2291",
+        "c1eb8d19-747f-4a6b-9850-ab52ea87e2bd",
+        "image_qQ4t9F"
+      ],
+      "settings": {
+        "edge_to_edge": true,
+        "section_size": "preserve_ratio",
+        "carousel_effect": "slide",
+        "autoplay": true,
+        "cycle_speed": 3
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "16536462930e72aeed": {
+      "type": "mosaic",
+      "blocks": {
+        "165364629362a876b7-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Watson_wild_river_trout-79.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Watson_wild_river_trout-33.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/drone_Watson_river-21_1.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_center",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "BOOK NOW",
+            "link": "shopify://pages/contact"
+          }
+        },
+        "165364629362a876b7-3": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Watson_wild_river_trout-134_1.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-4": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Watson_wilk_river_trout-54.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "165364629362a876b7-0",
+        "165364629362a876b7-1",
+        "165364629362a876b7-2",
+        "165364629362a876b7-3",
+        "165364629362a876b7-4"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    },
+    "promotion_list_xfbbrc": {
+      "type": "promotion-list",
+      "blocks": {
+        "item_w4fPLH": {
+          "type": "item",
+          "settings": {
+            "stretch_image": false,
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#231e20",
+            "text_color": "#ffffff",
+            "title": "TESTIMONIAL",
+            "content": "<p>I always look forward to my guided fishing with Mavungana Flyfishing with much anticipation. Exploring some of the most exclusive and private waters Mavungana Flyfishing has access to in the Dullstroom area filled with tranquillity and beauty. Always learning something new from each session. These learnings go beyond the obvious casting skills into some serious strategy trying to get into the mind of the fish with Colen explaining their behaviour traits and continually adapting strategy to succeed against a highly temperamental foe.Too soon it is over, all my problems forgotten, and I am looking forward to my next session feeling better equipped and with an increased understanding of a sport filled with so many nuances it will never stop giving.<br/>- Brandon Loots -</p>",
+            "content_position": "middle_center",
+            "button_background": "#5b5a5a",
+            "button_text_color": "#ffffff",
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_w4fPLH"
+      ],
+      "disabled": true,
+      "settings": {
+        "expand_items": true,
+        "section_size": "medium",
+        "stack_mobile": true
+      }
+    },
+    "collection_with_image_GVEXLG": {
+      "type": "collection-with-image",
+      "settings": {
+        "collection": "dorps-river-must-haves",
+        "products_count": 12,
+        "show_quick_buy": false,
+        "background": "#ffffff",
+        "text_color": "#231e20",
+        "title": "Guided Fishing Must Have's...",
+        "content": "A selection of must have's hand picked by our guides...",
+        "button_background": "#ffffff",
+        "button_text_color": "#0774d7",
+        "button_text": "Learn more",
+        "button_link": ""
+      }
+    },
+    "1653647112fc1d5227": {
+      "type": "video",
+      "disabled": true,
+      "settings": {
+        "title": "VIDEO",
+        "video_url": "https://www.youtube.com/watch?v=8PKJHhO646k",
+        "image": "shopify://shop_images/TV_Upper_15-03-2021_LM_Farm_Shoot_3_copy.jpg"
+      }
+    },
+    "1653739159b0e443a5": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "collection": "",
+        "title": "Featured collection",
+        "products_count": 12,
+        "layout": "vertical",
+        "stack_products": false,
+        "show_quick_buy": false,
+        "link_title": "View all",
+        "link_url": ""
+      }
+    },
+    "1653645065fa02b43f": {
+      "type": "blog-posts",
+      "settings": {
+        "blog": "trout-1",
+        "blog_posts_count": 3,
+        "title": "Blog posts",
+        "link_title": "View all",
+        "show_category": true,
+        "show_author": true,
+        "show_date": false,
+        "show_excerpt": false,
+        "stack_mobile": false
+      }
+    }
+  },
+  "order": [
+    "1653645060a295758f",
+    "main",
+    "16536462930e72aeed",
+    "promotion_list_xfbbrc",
+    "collection_with_image_GVEXLG",
+    "1653647112fc1d5227",
+    "1653739159b0e443a5",
+    "1653645065fa02b43f"
+  ]
+}

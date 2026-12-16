@@ -1,0 +1,191 @@
+{%- comment -%}
+  Destination story: text blocks (usually the page's own body copy) beside a "when to go" chart.
+  Monthly ratings (0 to 5) come from the Destination fields season_jan ... season_dec.
+{%- endcomment -%}
+{%- liquid
+  assign destination = page.metafields.custom.destination.value
+  assign month_keys = 'season_jan,season_feb,season_mar,season_apr,season_may,season_jun,season_jul,season_aug,season_sep,season_oct,season_nov,season_dec' | split: ','
+
+  assign has_season = false
+  if section.settings.show_season and destination
+    for key in month_keys
+      if destination[key].value != blank
+        assign has_season = true
+        break
+      endif
+    endfor
+  endif
+
+  assign caption = section.settings.season_caption | strip
+  if caption == blank and destination
+    assign caption = destination.season_note.value
+  endif
+-%}
+
+<div class="mav mav--{{ section.settings.style }} mav-section" style="--mav-pad-top: {{ section.settings.padding_top }}px; --mav-pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="mav-wrap mav-story{% unless has_season %} mav-story--single{% endunless %}">
+    <div class="mav-stack" style="--mav-gap: 20px;">
+      {% content_for 'blocks' %}
+    </div>
+
+    {%- if has_season -%}
+      {%- liquid
+        assign summary = ''
+        assign bars = ''
+        assign months = ''
+        for key in month_keys
+          assign rating = destination[key].value | default: 0 | at_least: 0 | at_most: 5
+          assign month_number = forloop.index | prepend: '0' | slice: -2, 2
+          assign month_date = '2026-' | append: month_number | append: '-15'
+          assign month_name = month_date | date: '%B'
+          assign month_short = month_date | date: '%b'
+          assign month_initial = month_short | slice: 0
+
+          assign summary = summary | append: month_name | append: ' ' | append: rating
+          unless forloop.last
+            assign summary = summary | append: ', '
+          endunless
+
+          assign height = rating | times: 20
+          assign bar_class = 'mav-season__bar'
+          if rating >= section.settings.peak_from
+            assign bar_class = bar_class | append: ' mav-season__bar--peak'
+          endif
+          assign bars = bars | append: '<div class="' | append: bar_class | append: '"><i style="height:' | append: height | append: '%"></i></div>'
+          assign months = months | append: '<span title="' | append: month_name | append: '">' | append: month_initial | append: '</span>'
+        endfor
+      -%}
+      <figure class="mav-season">
+        {%- if section.settings.season_heading != blank -%}
+          <h3 class="mav-season__title">{{ section.settings.season_heading | escape }}</h3>
+        {%- endif -%}
+        {%- if caption != blank -%}
+          <p class="mav-season__sub">{{ caption | escape }}</p>
+        {%- endif -%}
+        <div class="mav-season__bars" role="img" aria-label="{{ section.settings.season_heading | escape }}: {{ summary | escape }} ({{ section.settings.scale_label | escape }})">
+          <div class="mav-season__axis" aria-hidden="true"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span><span>0</span></div>
+          {{ bars }}
+        </div>
+        <div class="mav-season__months" aria-hidden="true"><span></span>{{ months }}</div>
+        {%- if section.settings.legend_peak != blank or section.settings.legend_low != blank -%}
+          <figcaption class="mav-season__legend">
+            {%- if section.settings.legend_peak != blank -%}<span class="mav-season__legend-peak">{{ section.settings.legend_peak | escape }}</span>{%- endif -%}
+            {%- if section.settings.legend_low != blank -%}<span>{{ section.settings.legend_low | escape }}</span>{%- endif -%}
+          </figcaption>
+        {%- endif -%}
+      </figure>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Mav destination story",
+  "tag": "section",
+  "class": "shopify-section--mav-destination-story",
+  "blocks": [
+    { "type": "mav-eyebrow" },
+    { "type": "mav-heading" },
+    { "type": "mav-page-content" },
+    { "type": "mav-text" }
+  ],
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Background",
+      "options": [
+        { "value": "surface", "label": "Light" },
+        { "value": "muted", "label": "Muted" },
+        { "value": "river", "label": "River (dark)" }
+      ],
+      "default": "surface"
+    },
+    {
+      "type": "header",
+      "content": "When to go chart"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_season",
+      "label": "Show chart",
+      "info": "Uses the Destination's monthly ratings (0 to 5). Hidden if none are filled in.",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "season_heading",
+      "label": "Heading",
+      "default": "When to go"
+    },
+    {
+      "type": "text",
+      "id": "season_caption",
+      "label": "Caption",
+      "info": "Leave blank to use the Destination's season note."
+    },
+    {
+      "type": "text",
+      "id": "scale_label",
+      "label": "Scale description for screen readers",
+      "default": "rated 0 to 5"
+    },
+    {
+      "type": "range",
+      "id": "peak_from",
+      "label": "Highlight months rated at least",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "text",
+      "id": "legend_peak",
+      "label": "Legend for highlighted months",
+      "default": "Best conditions (4 to 5)"
+    },
+    {
+      "type": "text",
+      "id": "legend_low",
+      "label": "Legend for other months",
+      "default": "Fishable or off season (0 to 3)"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mav destination story",
+      "category": "Mavungana",
+      "blocks": [
+        { "type": "mav-eyebrow", "settings": { "text": "The water", "use_destination": false } },
+        { "type": "mav-heading", "settings": { "fallback": "story_heading", "tag": "h2", "size": "lg" } },
+        { "type": "mav-page-content" }
+      ]
+    }
+  ]
+}
+{% endschema %}

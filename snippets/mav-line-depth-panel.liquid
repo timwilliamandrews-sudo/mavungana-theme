@@ -1,0 +1,47 @@
+{%- comment -%}
+  Depth panel for fly line product pages, placed with a Liquid block in the product section
+  (templates/product.fly-line.json). Shows every density the line comes in and picks out the selected variant's,
+  following the variant picker. Outputs nothing for products without custom.line_density.
+  Accepts: labels ("Top, Middle, Deep"), captions ("Floating=Top · 0 to 1 m|Sinking=Deep · 3 m and below|..."),
+  title (screen reader text for the graphic).
+{%- endcomment -%}
+{%- assign densities = product.metafields.custom.line_density.value -%}
+{%- if densities != blank -%}
+  {%- liquid
+    assign variant = product.selected_or_first_available_variant
+    capture active
+      render 'mav-line-variant-density', product: product, variant: variant
+    endcapture
+    if active == blank and densities.size == 1
+      assign active = '|' | append: densities.first | append: '|'
+    endif
+    assign caption_list = captions | split: '|'
+    assign label_list = labels | split: ','
+  -%}
+  {{ 'mav-line-depth.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'mav-line-depth.js' | asset_url }}" defer></script>
+  <mav-line-depth class="mav-line-depth">
+    {%- render 'mav-line-depth', densities: densities, active: active, labels: label_list, title: title -%}
+    <ul class="mav-line-depth__list" role="list">
+      {%- for density in densities -%}
+        {%- assign needle = '|' | append: density | append: '|' -%}
+        {%- assign caption = '' -%}
+        {%- for item in caption_list -%}
+          {%- assign key = item | split: '=' | first | strip -%}
+          {%- if key == density -%}{%- assign caption = item | split: '=' | last | strip -%}{%- endif -%}
+        {%- endfor -%}
+        <li class="mav-line-depth__item{% if active contains needle %} is-hit{% endif %}" data-density="{{ density | escape }}">
+          <b>{{ density | escape }}</b>{% if caption != blank %} <span>{{ caption | escape }}</span>{% endif %}
+        </li>
+      {%- endfor -%}
+    </ul>
+    <script type="application/json">
+      {
+      {%- for item in product.variants -%}
+        {%- capture kinds -%}{%- render 'mav-line-variant-density', product: product, variant: item -%}{%- endcapture -%}
+        {{ item.id | json }}: {{ kinds | json }}{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+      }
+    </script>
+  </mav-line-depth>
+{%- endif -%}

@@ -1,0 +1,38 @@
+{%- comment -%}
+  Outputs the line_density values a fly line variant is, as "|Sink tip|Intermediate|", from its density option
+  (the first option with dens, desn or type in its name). TIP, FLOAT/, F/I, F/S = Sink tip; FLOAT, SKY = Floating;
+  H/, HOVER = Hover; INTER, INTEM, H/ = Intermediate; SINK, or a word starting DI (DI3, INTER/DI3) = Sinking.
+  Slashes are read as spaces so INTERMEDIATE isn't mistaken for DI. Outputs nothing without a density option.
+  Accepts: product, variant.
+{%- endcomment -%}
+{%- liquid
+  assign position = nil
+  for option in product.options_with_values
+    assign option_name = option.name | downcase
+    if option_name contains 'dens' or option_name contains 'desn' or option_name contains 'type'
+      assign position = forloop.index0
+      break
+    endif
+  endfor
+  if position == nil
+    break
+  endif
+
+  assign text = variant.options[position] | upcase | replace: '/', ' ' | prepend: ' '
+  assign kinds = '|'
+  if text contains 'TIP' or text contains 'FLOAT ' or text contains ' F I' or text contains ' F S' or text contains 'F I' or text contains 'F S'
+    assign kinds = kinds | append: 'Sink tip|'
+  elsif text contains 'FLOAT' or text contains 'SKY'
+    assign kinds = kinds | append: 'Floating|'
+  endif
+  if text contains ' H ' or text contains 'HOVER'
+    assign kinds = kinds | append: 'Hover|'
+  endif
+  if text contains 'INTER' or text contains 'INTEM' or text contains ' H '
+    assign kinds = kinds | append: 'Intermediate|'
+  endif
+  if text contains 'SINK' or text contains ' DI'
+    assign kinds = kinds | append: 'Sinking|'
+  endif
+  echo kinds
+-%}

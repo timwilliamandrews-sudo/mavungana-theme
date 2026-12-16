@@ -1,0 +1,357 @@
+{%- comment -%}
+  Destination setups: recommended outfits from the page's Destination (custom.destination -> setups).
+  Each Setup has Setup weights with exact rod/reel/line/backing/leader variants, so prices and stock
+  come from the store. Cards are rendered server-side for the default weight and pack; mav-setups.js
+  handles weight/pack changes, choosing a setup and "Add kit to cart" (no bundle discounts).
+{%- endcomment -%}
+{%- liquid
+  assign destination = page.metafields.custom.destination.value
+  assign setups = destination.setups.value
+  assign setups_count = setups | size
+
+  assign cols = setups_count | at_most: section.settings.max_columns | at_least: 1
+
+  assign active_index = section.settings.preselected
+  if active_index > setups_count
+    assign active_index = 1
+  endif
+
+  assign pack_ids = 'rod,rodreel,setup,trip' | split: ','
+  assign setup_keys = 'rod,reel,line,backing,leader' | split: ','
+-%}
+
+{%- if setups_count > 0 or request.design_mode -%}
+  {{ 'mav-destination.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'mav-setups.js' | asset_url }}" defer></script>
+
+  <div
+    class="mav mav--{{ section.settings.style }} mav-section mav-setups"
+    style="--mav-pad-top: {{ section.settings.padding_top }}px; --mav-pad-bottom: {{ section.settings.padding_bottom }}px;"
+    data-mav-setups
+    data-destination="{{ destination.name.value | escape }}"
+  >
+    <div class="mav-wrap">
+      <div class="mav-sec-head mav-stack">
+        {% content_for 'blocks' %}
+      </div>
+
+      {%- if setups_count == 0 -%}
+        <p class="mav-text mav-text--small">No setups yet. Link Setup entries to this page's Destination (setups field).</p>
+      {%- endif -%}
+
+      <div class="mav-cards" style="--mav-cards-cols: {{ cols }};">
+        {%- for setup in setups -%}
+          {%- liquid
+            assign weights = setup.weights.value
+            assign default_weight = setup.default_weight.value
+            assign selected = nil
+            for w in weights
+              if forloop.first or w.weight.value == default_weight
+                assign selected = w
+              endif
+            endfor
+
+            assign is_active = false
+            if forloop.index == active_index
+              assign is_active = true
+            endif
+
+            assign pack = section.settings.default_pack
+            assign image = setup.image.value
+            if image == blank
+              assign image = selected.rod.value.product.featured_image
+            endif
+          -%}
+          <article
+            class="mav-card{% if is_active %} is-active{% endif %}"
+            data-setup="{{ setup.system.handle }}"
+            data-weight="{{ selected.weight.value }}"
+            data-pack="{{ pack }}"
+            aria-labelledby="MavSetup-{{ section.id }}-{{ forloop.index }}"
+          >
+            <div class="mav-card__art">
+              {%- if image != blank -%}
+                {{ image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(max-width: 600px) 100vw, (max-width: 1040px) 50vw, 25vw', widths: '400, 600, 800', alt: setup.name.value }}
+              {%- endif -%}
+              {%- if setup.badge.value != blank -%}<span class="mav-card__badge">{{ setup.badge.value | escape }}</span>{%- endif -%}
+              {%- if setup.tier.value != blank -%}<span class="mav-card__tier">{{ setup.tier.value | escape }}</span>{%- endif -%}
+            </div>
+
+            <div class="mav-card__body">
+              <div>
+                {%- if setup.brand_line.value != blank -%}<p class="mav-card__brand">{{ setup.brand_line.value | escape }}</p>{%- endif -%}
+                <h3 class="mav-card__title" id="MavSetup-{{ section.id }}-{{ forloop.index }}">{{ setup.name.value | escape }}</h3>
+              </div>
+
+              {%- if weights.size > 1 -%}
+                <div>
+                  <p class="mav-opt-label" id="MavWt-{{ section.id }}-{{ forloop.index }}">{{ section.settings.label_weight | escape }}</p>
+                  <div class="mav-pills" role="group" aria-labelledby="MavWt-{{ section.id }}-{{ forloop.index }}">
+                    {%- for w in weights -%}
+                      <button type="button" class="mav-pill" data-act="weight" data-value="{{ w.weight.value }}" aria-pressed="{% if w.weight.value == selected.weight.value %}true{% else %}false{% endif %}">
+                        {{- section.settings.weight_prefix | escape }}{{ w.weight.value -}}
+                      </button>
+                    {%- endfor -%}
+                  </div>
+                </div>
+              {%- endif -%}
+
+              <div>
+                <p class="mav-opt-label" id="MavPack-{{ section.id }}-{{ forloop.index }}">{{ section.settings.label_pack | escape }}</p>
+                <div class="mav-pills" role="group" aria-labelledby="MavPack-{{ section.id }}-{{ forloop.index }}">
+                  {%- for p in pack_ids -%}
+                    {%- assign pack_label_key = 'pack_' | append: p -%}
+                    {%- if p == 'trip' and setup.trip_extras.value == blank -%}{%- continue -%}{%- endif -%}
+                    <button type="button" class="mav-pill mav-pill--pack" data-act="pack" data-value="{{ p }}" aria-pressed="{% if p == pack %}true{% else %}false{% endif %}">
+                      {{- section.settings[pack_label_key] | escape -}}
+                    </button>
+                  {%- endfor -%}
+                </div>
+              </div>
+
+              <div class="mav-box">
+                <p class="mav-opt-label">{{ section.settings.label_box | escape }}</p>
+                <ul data-box>
+                  {%- liquid
+                    assign total = 0
+                    case pack
+                      when 'rod'
+                        assign keys = 'rod' | split: ','
+                      when 'rodreel'
+                        assign keys = 'rod,reel' | split: ','
+                      else
+                        assign keys = setup_keys
+                    endcase
+                  -%}
+                  {%- for key in keys -%}
+                    {%- assign v = selected[key].value -%}
+                    {%- if v -%}
+                      {%- if v.available -%}{%- assign total = total | plus: v.price -%}{%- endif -%}
+                      <li{% unless v.available %} class="is-sold-out"{% endunless %}>
+                        <span>1 × <a href="{{ v.url }}">{{ v.product.title | escape }}{% unless v.product.has_only_default_variant %} – {{ v.title | escape }}{% endunless %}</a></span>
+                        <span class="mav-mono">{% if v.available %}{{ v.price | money }}{% else %}{{ section.settings.label_sold_out | escape }}{% endif %}</span>
+                      </li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                  {%- if pack == 'trip' -%}
+                    {%- for v in setup.trip_extras.value -%}
+                      {%- if v.available -%}{%- assign total = total | plus: v.price -%}{%- endif -%}
+                      <li{% unless v.available %} class="is-sold-out"{% endunless %}>
+                        <span>1 × <a href="{{ v.url }}">{{ v.product.title | escape }}{% unless v.product.has_only_default_variant %} – {{ v.title | escape }}{% endunless %}</a></span>
+                        <span class="mav-mono">{% if v.available %}{{ v.price | money }}{% else %}{{ section.settings.label_sold_out | escape }}{% endif %}</span>
+                      </li>
+                    {%- endfor -%}
+                  {%- endif -%}
+                </ul>
+              </div>
+
+              {%- assign specs = setup.specs.value -%}
+              {%- if specs != blank -%}
+                <dl class="mav-specs">
+                  {%- for spec in specs -%}
+                    <dt>{{ spec.label.value | escape }}</dt>
+                    <dd>{{ spec.value.value | escape }}{% if spec.note.value != blank %}<small>{{ spec.note.value | escape }}</small>{% endif %}</dd>
+                  {%- endfor -%}
+                </dl>
+              {%- endif -%}
+
+              {%- if setup.note.value != blank -%}
+                <blockquote class="mav-card__note">
+                  <p>{{ setup.note.value | escape }}</p>
+                  {%- if setup.guide.value != blank -%}<cite>{{ setup.guide.value.name.value | escape }}</cite>{%- endif -%}
+                </blockquote>
+              {%- endif -%}
+
+              <div class="mav-card__buy">
+                <div class="mav-card__price-row">
+                  <div>
+                    <p class="mav-opt-label">{{ section.settings.label_price | escape }}</p>
+                    <span class="mav-price" data-total>{{ total | money }}</span>
+                  </div>
+                  {%- if selected.rod.value -%}
+                    <a class="mav-card__view" href="{{ selected.rod.value.url }}" data-rod-link>{{ section.settings.label_view | escape }} →</a>
+                  {%- endif -%}
+                </div>
+                <button type="button" class="mav-choose" data-act="choose" aria-pressed="{{ is_active }}">
+                  <span class="mav-choose__idle">{{ section.settings.label_choose | escape }}</span>
+                  <span class="mav-choose__active">{{ section.settings.label_chosen | escape }} ✓</span>
+                </button>
+              </div>
+            </div>
+
+            <script type="application/json" data-setup-json>
+              {
+                "handle": {{ setup.system.handle | json }},
+                "name": {{ setup.name.value | json }},
+                "weights": [
+                  {%- for w in weights -%}
+                    {
+                      "weight": {{ w.weight.value | default: 0 }},
+                      "rod": {% render 'mav-variant-json', variant: w.rod.value %},
+                      "reel": {% render 'mav-variant-json', variant: w.reel.value %},
+                      "line": {% render 'mav-variant-json', variant: w.line.value %},
+                      "backing": {% render 'mav-variant-json', variant: w.backing.value %},
+                      "leader": {% render 'mav-variant-json', variant: w.leader.value %},
+                      "spare_spool": {% render 'mav-variant-json', variant: w.spare_spool.value %}
+                    }{% unless forloop.last %},{% endunless %}
+                  {%- endfor -%}
+                ],
+                "extras": [
+                  {%- for v in setup.trip_extras.value -%}
+                    {% render 'mav-variant-json', variant: v %}{% unless forloop.last %},{% endunless %}
+                  {%- endfor -%}
+                ]
+              }
+            </script>
+          </article>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- if section.settings.show_kit_bar and setups_count > 0 -%}
+      <div class="mav mav-kitbar" data-kitbar hidden role="region" aria-label="{{ section.settings.kit_label | escape }}">
+        <div class="mav-kitbar__in">
+          <p class="mav-kitbar__sum" data-kit-summary aria-live="polite"></p>
+          <div class="mav-kitbar__tot">
+            <span class="mav-price" data-kit-total></span>
+            <button type="button" class="mav-btn" data-kit-add>{{ section.settings.kit_add | escape }}</button>
+          </div>
+        </div>
+        <p class="mav-kitbar__status" data-kit-status role="status" hidden></p>
+      </div>
+    {%- endif -%}
+
+    <script type="application/json" data-setups-config>
+      {
+        "moneyFormat": {{ shop.money_format | json }},
+        "weightPrefix": {{ section.settings.weight_prefix | json }},
+        "soldOut": {{ section.settings.label_sold_out | json }},
+        "kitLabel": {{ section.settings.kit_label | json }},
+        "extrasLabel": {{ section.settings.kit_extras | json }},
+        "added": {{ section.settings.kit_added | json }},
+        "error": {{ section.settings.kit_error | json }},
+        "packs": {
+          "rod": {{ section.settings.pack_rod | json }},
+          "rodreel": {{ section.settings.pack_rodreel | json }},
+          "setup": {{ section.settings.pack_setup | json }},
+          "trip": {{ section.settings.pack_trip | json }}
+        }
+      }
+    </script>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Mav destination setups",
+  "tag": "section",
+  "class": "shopify-section--mav-destination-setups",
+  "blocks": [
+    { "type": "mav-eyebrow" },
+    { "type": "mav-heading" },
+    { "type": "mav-text" }
+  ],
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows the Setups linked to the page's Destination (setups field). Prices and stock come from the linked product variants."
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Background",
+      "options": [
+        { "value": "muted", "label": "Muted" },
+        { "value": "surface", "label": "Light" }
+      ],
+      "default": "muted"
+    },
+    {
+      "type": "range",
+      "id": "max_columns",
+      "label": "Maximum cards per row on desktop",
+      "info": "Uses one column per setup up to this number. Tablets show 2, phones 1.",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "preselected",
+      "label": "Pre-selected setup",
+      "info": "Position of the setup chosen when the page opens (1 = first).",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "select",
+      "id": "default_pack",
+      "label": "Pack shown first",
+      "options": [
+        { "value": "rod", "label": "Rod only" },
+        { "value": "rodreel", "label": "Rod + reel" },
+        { "value": "setup", "label": "Full setup" },
+        { "value": "trip", "label": "Trip ready" }
+      ],
+      "default": "setup"
+    },
+    {
+      "type": "header",
+      "content": "Pack names"
+    },
+    { "type": "text", "id": "pack_rod", "label": "Rod only", "default": "Rod only" },
+    { "type": "text", "id": "pack_rodreel", "label": "Rod + reel", "default": "Rod + reel" },
+    { "type": "text", "id": "pack_setup", "label": "Full setup", "info": "Rod, reel, line, backing and leader.", "default": "Full setup" },
+    { "type": "text", "id": "pack_trip", "label": "Trip ready", "info": "Full setup plus the Setup's trip extras.", "default": "Trip ready" },
+    {
+      "type": "header",
+      "content": "Card labels"
+    },
+    { "type": "text", "id": "label_weight", "label": "Line weight", "default": "Line weight" },
+    { "type": "text", "id": "weight_prefix", "label": "Weight prefix", "default": "#" },
+    { "type": "text", "id": "label_pack", "label": "Pack", "default": "Pack" },
+    { "type": "text", "id": "label_box", "label": "In the box", "default": "In the box" },
+    { "type": "text", "id": "label_price", "label": "Price", "default": "Price" },
+    { "type": "text", "id": "label_view", "label": "View rod link", "default": "View rod" },
+    { "type": "text", "id": "label_choose", "label": "Choose button", "default": "Choose this setup" },
+    { "type": "text", "id": "label_chosen", "label": "Chosen button", "default": "Your setup" },
+    { "type": "text", "id": "label_sold_out", "label": "Sold out", "default": "Sold out" },
+    {
+      "type": "header",
+      "content": "Kit bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_kit_bar",
+      "label": "Show kit bar",
+      "info": "Fixed bar at the bottom of the screen with the chosen setup, total and \"Add kit to cart\".",
+      "default": true
+    },
+    { "type": "text", "id": "kit_label", "label": "Kit label", "default": "Your kit" },
+    { "type": "text", "id": "kit_add", "label": "Add button", "default": "Add kit to cart" },
+    { "type": "text", "id": "kit_extras", "label": "Must-haves count label", "info": "Shown as \"+ 3 must-haves\" when items are added from the must-haves section.", "default": "must-haves" },
+    { "type": "text", "id": "kit_added", "label": "Added message", "default": "Added to your cart" },
+    { "type": "text", "id": "kit_error", "label": "Error message", "default": "Some items couldn't be added. Please try again." },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 }
+  ],
+  "presets": [
+    {
+      "name": "Mav destination setups",
+      "category": "Mavungana",
+      "blocks": [
+        { "type": "mav-eyebrow", "settings": { "text": "Recommended kit", "use_destination": false } },
+        { "type": "mav-heading", "settings": { "text": "Pick your setup", "tag": "h2", "size": "lg" } },
+        { "type": "mav-text", "settings": { "fallback": "none", "style": "small", "text": "<p>Buy the rod on its own or add the reel, line and leader for a complete outfit.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

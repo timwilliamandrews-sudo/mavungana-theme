@@ -1,0 +1,42 @@
+{%- comment -%}
+  Side-on view of a line in the water: one path per density the product comes in. Paths for the active densities
+  (filtered by on the collection, or the selected variant on the product page) are picked out. Styles are in
+  assets/mav-line-depth.css. Accepts: densities (array of line_density values),
+  active ("|Floating|Sinking|", or blank), labels (array: top, middle and deep band names), title.
+{%- endcomment -%}
+<svg class="mav-rf-depth" viewBox="0 0 400 150" role="img" aria-label="{{ title | escape }}">
+  <rect class="mav-rf-depth__band mav-rf-depth__band--1" y="30" width="400" height="40"/>
+  <rect class="mav-rf-depth__band mav-rf-depth__band--2" y="70" width="400" height="40"/>
+  <rect class="mav-rf-depth__band mav-rf-depth__band--3" y="110" width="400" height="40"/>
+  <path class="mav-rf-depth__surface" d="M0 30H400"/>
+  {%- for label in labels -%}
+    <text class="mav-rf-depth__label" x="8" y="{{ forloop.index0 | times: 40 | plus: 55 }}">{{ label | strip | escape }}</text>
+  {%- endfor -%}
+  <path class="mav-rf-depth__rod" d="M0 0L24 14"/>
+  {%- for density in densities -%}
+    {%- liquid
+      case density
+        when 'Floating'
+          assign path = 'M24 14C90 28 150 30 386 30'
+          assign end_y = 30
+        when 'Hover'
+          assign path = 'M24 14C90 32 170 46 386 56'
+          assign end_y = 56
+        when 'Intermediate'
+          assign path = 'M24 14C90 36 180 70 386 90'
+          assign end_y = 90
+        when 'Sink tip'
+          assign path = 'M24 14C90 28 200 30 280 32C330 38 360 80 386 118'
+          assign end_y = 118
+        when 'Sinking'
+          assign path = 'M24 14C70 40 150 110 386 136'
+          assign end_y = 136
+        else
+          continue
+      endcase
+      assign needle = '|' | append: density | append: '|'
+    -%}
+    <path class="mav-rf-depth__line{% if active contains needle %} is-hit{% endif %}" d="{{ path }}" data-density="{{ density | escape }}"/>
+    <circle class="mav-rf-depth__fly{% if active contains needle %} is-hit{% endif %}" cx="386" cy="{{ end_y }}" r="5" data-density="{{ density | escape }}"/>
+  {%- endfor -%}
+</svg>

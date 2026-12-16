@@ -1,0 +1,43 @@
+{%- comment -%}Closing band: heading and text blocks with one button.{%- endcomment -%}
+{{ 'mav-rod-finder.css' | asset_url | stylesheet_tag }}
+
+<div class="mav mav-rf mav-rf-band" style="--mav-pad-top: {{ section.settings.padding_top }}px; --mav-pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="container">
+    <div class="mav-rf-band__box">
+      <div class="mav-stack" style="--mav-gap: 8px;">
+        {% content_for 'blocks' %}
+      </div>
+      {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+        <a class="button button--primary" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Mav finder call to action",
+  "tag": "section",
+  "class": "shopify-section--mav-rod-cta",
+  "blocks": [
+    { "type": "mav-heading" },
+    { "type": "mav-text" }
+  ],
+  "settings": [
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Ask a guide" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 }
+  ],
+  "presets": [
+    {
+      "name": "Mav finder call to action",
+      "blocks": [
+        { "type": "mav-heading", "settings": { "text": "Still torn between two rods?", "fallback": "none", "tag": "h2", "size": "md", "uppercase": false } },
+        { "type": "mav-text", "settings": { "fallback": "none", "style": "small" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

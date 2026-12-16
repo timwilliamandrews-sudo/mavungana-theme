@@ -1,0 +1,345 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1653645060a295758f": {
+      "type": "slideshow",
+      "blocks": {
+        "66d05790-d4b9-4d3e-aa71-fb60d39d2291": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/alaska_web_slides.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 30,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "76c85377-d60d-48a2-b424-0dc4994d06e2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/alaska_banner_5d8ff8e6-b7b1-4ec7-bbe9-e8568b9a4c57.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 30,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "1653645060284e772e-0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/alaska_2.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 29,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "89c89c7d-7b7d-4869-8318-8c35b1cd4082": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/alaska_banner_1.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 30,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "66d05790-d4b9-4d3e-aa71-fb60d39d2291",
+        "76c85377-d60d-48a2-b424-0dc4994d06e2",
+        "1653645060284e772e-0",
+        "89c89c7d-7b7d-4869-8318-8c35b1cd4082"
+      ],
+      "settings": {
+        "edge_to_edge": true,
+        "section_size": "preserve_ratio",
+        "carousel_effect": "slide",
+        "autoplay": true,
+        "cycle_speed": 3
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "16536462930e72aeed": {
+      "type": "mosaic",
+      "blocks": {
+        "165364629362a876b7-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/alaska_page_pic_q.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/DSC_3489.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/alaska_page_pic.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_center",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "ENQUIRE NOW",
+            "link": "shopify://pages/contact"
+          }
+        },
+        "165364629362a876b7-3": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/alaska_page_pic_a.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-4": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Photo_2019-07-01_20_44_13.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "165364629362a876b7-0",
+        "165364629362a876b7-1",
+        "165364629362a876b7-2",
+        "165364629362a876b7-3",
+        "165364629362a876b7-4"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    },
+    "4e33680d-434b-4913-a7b0-ef2e549c9351": {
+      "type": "promotion-list",
+      "blocks": {
+        "template--15681474822302__4e33680d-434b-4913-a7b0-ef2e549c9351-item-1": {
+          "type": "item",
+          "settings": {
+            "stretch_image": false,
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#231e20",
+            "text_color": "#ffffff",
+            "title": "TESTIMONIAL",
+            "content": "<p>Over the last 25 years, I have been fortunate enough to have fished many exotic locations with Mavungana Flyfishing.<br/>My first love is saltwater, but having reflected on the trips I have done, if I had I only one trip I could do again, it would have to be Alaska. The Royal Coachman is in a remote part of Alaska where you enter and leave the lodge every day in DeHavilland Beaver floatplanes. Watching massive moose and grizzly bears below each day brings on a new experience. You can catch pike in a lake in the mountains in 3 feet of water on surface flies, grayling outside the lodge, at least 4 different types of Salmon including fresh Salmon as they join the river system from the sea to spawn, and 3 trout species. The guides are 5 star as is everything else in the lodge. Food is as good as you will get anywhere - sadly the chef declined my job offer.<br/>- Craig Smith -</p>",
+            "content_position": "middle_center",
+            "button_background": "#5b5a5a",
+            "button_text_color": "#6f42ef",
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--15681474822302__4e33680d-434b-4913-a7b0-ef2e549c9351-item-1"
+      ],
+      "settings": {
+        "expand_items": true,
+        "section_size": "medium",
+        "stack_mobile": true
+      }
+    },
+    "1653647112fc1d5227": {
+      "type": "video",
+      "settings": {
+        "title": "Videos",
+        "video_url": "https://www.youtube.com/watch?v=kmJo3QH2o20",
+        "image": "shopify://shop_images/DSCN1980.jpg"
+      }
+    },
+    "1653645065fa02b43f": {
+      "type": "blog-posts",
+      "disabled": true,
+      "settings": {
+        "blog": "news",
+        "blog_posts_count": 3,
+        "title": "Blog posts",
+        "link_title": "View all",
+        "show_category": true,
+        "show_author": true,
+        "show_date": true,
+        "show_excerpt": false,
+        "stack_mobile": false
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "disabled": true,
+      "settings": {
+        "title": "Newsletter",
+        "content": "<p>A short sentence describing what someone will receive by subscribing</p>",
+        "background": "#1e2d7d",
+        "text": "#ffffff"
+      }
+    },
+    "16537352548823c516": {
+      "type": "featured-product",
+      "blocks": {
+        "165373525488287d42-0": {
+          "type": "product_meta",
+          "settings": {
+            "show_vendor": true,
+            "show_sku": false,
+            "show_reviews_badge": false,
+            "show_share_buttons": true
+          }
+        },
+        "165373525488287d42-1": {
+          "type": "featured_description",
+          "settings": {}
+        },
+        "165373525488287d42-2": {
+          "type": "variant_selector",
+          "settings": {
+            "selector_mode": "block",
+            "color_mode": "color",
+            "variant_image_options": "",
+            "show_quantity_selector": true,
+            "show_taxes_included": false,
+            "show_inventory_quantity": false,
+            "low_inventory_threshold": 0,
+            "progress_bar_max_value": 50
+          }
+        },
+        "165373525488287d42-3": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_payment_button": true,
+            "show_gift_card_recipient": true
+          }
+        }
+      },
+      "block_order": [
+        "165373525488287d42-0",
+        "165373525488287d42-1",
+        "165373525488287d42-2",
+        "165373525488287d42-3"
+      ],
+      "disabled": true,
+      "settings": {
+        "product": "",
+        "title": "Featured product",
+        "link_title": "View details",
+        "link_url": "",
+        "image_size": "small",
+        "enable_image_zoom": true,
+        "enable_video_looping": false,
+        "zoom_effect": "outside",
+        "carousel_effect": "fade"
+      }
+    },
+    "1653735519ce76ec9e": {
+      "type": "collection-with-image",
+      "settings": {
+        "collection": "alaska-must-haves",
+        "products_count": 8,
+        "show_quick_buy": true,
+        "background": "#ffffff",
+        "text_color": "#000000",
+        "title": "Alaska Must Have's",
+        "content": "A selection of must have's hand picked by our guides...",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "button_text": "",
+        "button_link": ""
+      }
+    }
+  },
+  "order": [
+    "1653645060a295758f",
+    "main",
+    "16536462930e72aeed",
+    "4e33680d-434b-4913-a7b0-ef2e549c9351",
+    "1653647112fc1d5227",
+    "1653645065fa02b43f",
+    "newsletter",
+    "16537352548823c516",
+    "1653735519ce76ec9e"
+  ]
+}

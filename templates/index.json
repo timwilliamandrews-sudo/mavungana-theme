@@ -1,0 +1,761 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1647273419326fc825": {
+      "type": "mosaic",
+      "blocks": {
+        "164727341843de7f38-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Wim_van_den_Heever_-__DSC4849.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 61,
+            "background": "#000000",
+            "text_color": "#ffffff",
+            "title": "SHOP ONLINE",
+            "content": "Anything from our Dullstroom shop delivered anywhere in South Africa.",
+            "content_position": "top_left",
+            "button_background": "#000000",
+            "button_text_color": "#ffffff",
+            "button_text": "SHOP HERE",
+            "link": "shopify://pages/online-shop"
+          }
+        },
+        "164727341843de7f38-3": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Sea_run_trout_Patagonia.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 54,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "GUIDED TRIPS -  ARGENTINA 2027",
+            "content": "The Rio Grande awaits - the greatest sea‑run brown trout river on earth.",
+            "content_position": "top_left",
+            "button_background": "#222021",
+            "button_text_color": "#ffffff",
+            "button_text": "FIND OUT MORE",
+            "link": "shopify://pages/the-worlds-greatest-sea-run-brown-trout-fishery"
+          }
+        },
+        "164727341843de7f38-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/GT_on_Alphonse_Island_Seychelles.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 63,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "GUIDED TRIPS: ALPHONSE 2027",
+            "content": "Target GT's, triggerfish, and bonefish in an iconic saltwater destination.",
+            "content_position": "top_center",
+            "button_background": "#000000",
+            "button_text_color": "#ffffff",
+            "button_text": "FIND OUT MORE",
+            "link": "shopify://pages/seychelles-outer-atolls"
+          }
+        },
+        "164727341843de7f38-4": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Vaal_Drift_5.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 67,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "GUIDED TRIPS: VAAL RIVER 2026",
+            "content": "Exclusive yellowfish drifts",
+            "content_position": "top_left",
+            "button_background": "#000000",
+            "button_text_color": "#ffffff",
+            "button_text": "MORE INFO",
+            "link": "shopify://pages/yellowfish-drifts-on-the-vaal-river"
+          }
+        },
+        "164727341843de7f38-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Laverpa_8590f80a-a52c-424d-8a49-a5379df50ec0.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 46,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "BOOK DULLSTROOM FISHING",
+            "content": "Book one of our beginner or trophy waters before your next visit to Dullstroom.",
+            "content_position": "top_left",
+            "button_background": "#000000",
+            "button_text_color": "#ffffff",
+            "button_text": "AVAILABILITY",
+            "link": "shopify://pages/dullstroom-day-waters"
+          }
+        }
+      },
+      "block_order": [
+        "164727341843de7f38-0",
+        "164727341843de7f38-3",
+        "164727341843de7f38-1",
+        "164727341843de7f38-4",
+        "164727341843de7f38-2"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    },
+    "1732635045ddd95745": {
+      "type": "apps",
+      "blocks": {
+        "instafeed_app_block_XWwhMd": {
+          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
+          "settings": {
+            "title": "LATEST ACTION FROM THE TEAM ON INSTAGRAM",
+            "title_color": "#231e20",
+            "title_size_v2": 0,
+            "alignment": "left",
+            "instafeed_margin_top": 0,
+            "instafeed_margin_bottom": 0,
+            "instafeed_margin_sides": 0,
+            "show_instagram_link": false,
+            "link_alignment": "left",
+            "link_color": "#000000",
+            "background_color": "",
+            "feed_id": "",
+            "html_area": ""
+          }
+        }
+      },
+      "block_order": [
+        "instafeed_app_block_XWwhMd"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "1646238078f65283f7": {
+      "type": "logo-list",
+      "blocks": {
+        "1646238078a95b625e-3": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/orvis_logo.png",
+            "link": "shopify://collections/orivs"
+          }
+        },
+        "1646238078a95b625e-2": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Nautilus-Cat.png",
+            "link": "shopify://collections/nautilus"
+          }
+        },
+        "1646238078a95b625e-4": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/loop-tackle-logo-vector.png",
+            "link": "shopify://collections/loop"
+          }
+        },
+        "1646238078a95b625e-5": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/FullingMill.webp",
+            "link": "shopify://collections/fulling-mill"
+          }
+        },
+        "1646238078a95b625e-0": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/hairline.jpg",
+            "link": "shopify://collections/hareline-1"
+          }
+        }
+      },
+      "block_order": [
+        "1646238078a95b625e-3",
+        "1646238078a95b625e-2",
+        "1646238078a95b625e-4",
+        "1646238078a95b625e-5",
+        "1646238078a95b625e-0"
+      ],
+      "settings": {
+        "title": "SHOP YOUR FAVOURITE BRANDS",
+        "link_title": "",
+        "link": ""
+      }
+    },
+    "featured-collection": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "collection": "fly-rods",
+        "title": "Shop Rods",
+        "products_count": 12,
+        "layout": "horizontal",
+        "stack_products": true,
+        "show_quick_buy": false,
+        "link_title": "View all",
+        "link_url": ""
+      }
+    },
+    "collection-list": {
+      "type": "collection-list",
+      "blocks": {
+        "collection-1": {
+          "type": "collection",
+          "settings": {
+            "collection": "fly-rods",
+            "link": ""
+          }
+        },
+        "collection-2": {
+          "type": "collection",
+          "settings": {
+            "collection": "reels-1",
+            "image": "shopify://shop_images/Nautilus_CCF-X2_Fly_Reel_alt4.jpg",
+            "link": ""
+          }
+        },
+        "collection-4": {
+          "type": "collection",
+          "settings": {
+            "collection": "fly-lines",
+            "image": "shopify://shop_images/orvis-clearwarter-flueline-info.jpg",
+            "link": ""
+          }
+        },
+        "collection-6": {
+          "type": "collection",
+          "settings": {
+            "collection": "flies-1",
+            "link": ""
+          }
+        },
+        "collection-5": {
+          "type": "collection",
+          "settings": {
+            "collection": "accessories",
+            "image": "shopify://shop_images/Orvis-flow-nippers-45-203.jpg",
+            "link": ""
+          }
+        },
+        "428e2edc-ad48-41bd-9d3a-5f047c25f1fe": {
+          "type": "collection",
+          "settings": {
+            "collection": "tackle-and-boat-bags",
+            "image": "shopify://shop_images/ORVISPROWaterproofRollTopBackpack20L.webp",
+            "link": ""
+          }
+        },
+        "collection-3": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": "technical-clothing",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection-1",
+        "collection-2",
+        "collection-4",
+        "collection-6",
+        "collection-5",
+        "428e2edc-ad48-41bd-9d3a-5f047c25f1fe",
+        "collection-3"
+      ],
+      "settings": {
+        "title": "SHOP MOST POPULAR CATEGORIES",
+        "link_title": "View all",
+        "link": "shopify://collections",
+        "round_images": true,
+        "show_collection_title": true
+      }
+    },
+    "featured-product": {
+      "type": "featured-product",
+      "blocks": {
+        "product-meta": {
+          "type": "product_meta",
+          "settings": {
+            "show_vendor": true,
+            "show_sku": false,
+            "show_reviews_badge": false,
+            "show_share_buttons": false
+          }
+        },
+        "featured-description": {
+          "type": "featured_description",
+          "settings": {}
+        },
+        "variant_selector_GnwRwN": {
+          "type": "variant_selector",
+          "settings": {
+            "selector_mode": "block",
+            "color_mode": "none",
+            "variant_image_options": "",
+            "show_quantity_selector": true,
+            "show_taxes_included": true,
+            "show_inventory_quantity": false,
+            "low_inventory_threshold": 0,
+            "progress_bar_max_value": 50
+          }
+        },
+        "buy-buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_payment_button": false,
+            "show_gift_card_recipient": true
+          }
+        }
+      },
+      "block_order": [
+        "product-meta",
+        "featured-description",
+        "variant_selector_GnwRwN",
+        "buy-buttons"
+      ],
+      "settings": {
+        "product": "loop-strom-fly-rod",
+        "title": "FEATURED PRODUCT OF THE MONTH",
+        "link_title": "View details",
+        "link_url": "",
+        "image_size": "medium",
+        "enable_image_zoom": true,
+        "enable_video_looping": false,
+        "zoom_effect": "outside",
+        "carousel_effect": "fade"
+      }
+    },
+    "17582849008df6b224": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_0231418_JcKxx9": {
+          "type": "ai_gen_block_0231418",
+          "settings": {
+            "title": "REAL TALK – From Waters Edge, Shop Floor & Far-Flung Shores",
+            "subtitle": "From clicking “add to cart” to casting lines in remote waters, our guests have stories worth sharing. Whether it’s a smooth online order, a great chat in-store, or a trip that turned into a lifelong memory—these testimonials say it best.",
+            "section_padding": 60,
+            "card_width": 320,
+            "card_border_radius": 12,
+            "truncate_words": 25,
+            "avatar_size": 48,
+            "avatar_fallback_bg": "#e0e0e0",
+            "avatar_fallback_text": "#666666",
+            "title_size": 32,
+            "subtitle_size": 16,
+            "name_size": 16,
+            "date_size": 12,
+            "review_text_size": 14,
+            "star_size": 16,
+            "background_color": "#ffffff",
+            "title_color": "#000000",
+            "subtitle_color": "#666666",
+            "card_background": "#ffffff",
+            "card_border_color": "#e0e0e0",
+            "name_color": "#000000",
+            "date_color": "#999999",
+            "review_text_color": "#333333",
+            "star_color": "#ffd700",
+            "star_empty_color": "#e0e0e0",
+            "read_more_color": "#0066cc",
+            "nav_button_bg": "#ffffff",
+            "nav_button_border": "#e0e0e0",
+            "nav_button_color": "#666666",
+            "nav_button_hover_bg": "#f5f5f5",
+            "nav_button_hover_color": "#000000",
+            "review_1_name": "Clive Pretorius, NZ",
+            "review_1_date": "September 1, 2025",
+            "review_1_rating": 5,
+            "review_1_text": "I would like to say that your customer care and service is fantastic. The fact that you took the time, effort and money to call me all the way in New Zealand to make a slight change to my online order. The professionalism of the lady that called me, I want to say thank you and keep up the amazing work.",
+            "review_2_name": "Edward Burrell, City Flickers UK",
+            "review_2_photo": "shopify://shop_images/Flyfishing_guide_with_tiger_fish.png",
+            "review_2_date": "August 16, 2025",
+            "review_2_rating": 5,
+            "review_2_text": "Thanks everyone for such an incredible Pongola trip - very possibly the best week of fishing I’ve ever done and that’s thanks to the company as much as the fishing and the location. Top tier chat and top tier guiding all round - going to be very strange not doing fines tonight! Looking forward to round four in a year’s time 🎣🍻🍹🐆🦏🦒🦛🐊🇿🇦",
+            "review_3_name": "Matthew Fearnhead, SA",
+            "review_3_date": "January 9, 2025",
+            "review_3_rating": 5,
+            "review_3_text": "Hi Mavungana team,\nJust wanted to let you know, I had a casting lesson with Brendon at your Illovo store and it was the best thing I could have done to get back into fishing seriously. \n\nI've fished on and off for a long time, and thought I had the basics down. I was wrong and the lesson made the biggest difference on the water. Well worth it and I'll be looking at more lessons in future. Great experience all round and I'm definitely going to be in touch before my next outing.",
+            "review_4_name": "Werner Breedt, SA",
+            "review_4_date": "April 29, 2025",
+            "review_4_rating": 5,
+            "review_4_text": "First of all, the Dullstroom store's store, personnel, and staff expertise are on an entirely different level! Many thanks for the fantastic product that has been created! This past weekend, while my partner and I were staying at Dunkeld, we were able to catch a total of about 20 fish because of the advice that was given to us by the fantastic staff!",
+            "review_5_name": "Deneys Zeederberg, SA",
+            "review_5_photo": "shopify://shop_images/PHOTO-2025-06-11-11-52-20_1.jpg",
+            "review_5_date": "June 9, 2025",
+            "review_5_rating": 5,
+            "review_5_text": "We did not know what to expect from the Trout & About weekend, and everything certainly surpassed all our expectations. \n\nThere are so many things to mention... from the morning coffee and breakfast sharmas to the awesome venues and the perfectly prepared gin cocktails and enlightening conversation over dinner.  Everyone was so kind and helpful.  \n\nLastly, Brendon, John, Craig, and Trevor... thank you for all the guidance and patience. We learned a lot over the weekend and look forward to our next visit to Dullies during July. We'll definitely pop into the shop to catch up. \n\nIt is safe to say that we have had an amazing weekend and can't wait to see you guys next year or, hopefully, sooner. \n\nDeneys and Andrea 🐠🐟",
+            "review_6_name": "Ryan McMeeking",
+            "review_6_date": "September 29, 2025",
+            "review_6_rating": 5,
+            "review_6_text": "Just wanted to say thank you for a great shopping experience - my new rod case arrived this morning - super chuffed with the product itself and grateful for the additional Mission mag and book!\nRyan"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_0231418_JcKxx9"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "promotion_list_qFjUwE": {
+      "type": "promotion-list",
+      "blocks": {
+        "item_tEVKCe": {
+          "type": "item",
+          "settings": {
+            "stretch_image": false,
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#000000",
+            "text_color": "#ffffff",
+            "title": "What sets us apart?",
+            "content": "<p>With 30 years of experience in the industry, we understand the needs of both the novice and experienced fly anglers. Our team has managed and fished in some of the world's finest flyfishing destinations, giving us unparalleled expertise both on the water and in our specialist flyfishing stores.</p>",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#6f42ef",
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "item_mxGLpM": {
+          "type": "item",
+          "settings": {
+            "stretch_image": false,
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#000000",
+            "text_color": "#ffffff",
+            "title": "How can we help you?",
+            "content": "<p>Whether you're looking for a new fly rod, fly reel, or fly line, we have you covered. Our extensive selection of products caters to all skill levels and preferences with our team of experts always on hand to provide guidance and advice to help you make the best choice for your needs.</p>",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#fc2a68",
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "item_LF44yj": {
+          "type": "item",
+          "settings": {
+            "stretch_image": false,
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#000000",
+            "text_color": "#ffffff",
+            "title": "Why choose us?",
+            "content": "<p>We understand that you're not just buying flyfishing equipment  or booking a flyfishing trip – you're investing in a passion. We are committed to helping you make the most of your flyfishing experience. From the quality of our flyfishing products to the best experiences at top fly fishing destinations over prime times.</p>",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#26c1ce",
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_tEVKCe",
+        "item_mxGLpM",
+        "item_LF44yj"
+      ],
+      "settings": {
+        "expand_items": false,
+        "section_size": "medium",
+        "stack_mobile": true
+      }
+    },
+    "17580275498e9ba124": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_a67ceb1_9YKBcW": {
+          "type": "ai_gen_block_a67ceb1",
+          "settings": {
+            "title": "REAL TALK – From Waters Edge, Shop Floor & Far-Flung Shores",
+            "subtitle": "From clicking “add to cart” to casting lines in remote waters, our guests have stories worth sharing. Whether it’s a smooth online order, a great chat in-store, or a trip that turned into a lifelong memory—these testimonials say it best.",
+            "show_controls": true,
+            "background_color": "#f8f9fa",
+            "title_color": "#222021",
+            "subtitle_color": "#616161",
+            "title_size": 32,
+            "subtitle_size": 16,
+            "section_padding": 60,
+            "card_background": "#ffffff",
+            "card_border_color": "#e8e8e8",
+            "card_border_radius": 12,
+            "card_width": 320,
+            "review_text_color": "#616161",
+            "review_text_size": 16,
+            "star_color": "#ffbd00",
+            "star_empty_color": "#e8e8e8",
+            "name_color": "#222021",
+            "name_size": 16,
+            "date_color": "#999999",
+            "avatar_background": "#105bfc",
+            "avatar_text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_color": "#222021",
+            "button_border_color": "#e8e8e8",
+            "button_hover_background": "#105bfc",
+            "button_hover_color": "#ffffff",
+            "button_hover_border": "#105bfc",
+            "review_1_text": "I would like to say that your customer care and service is fantastic. The fact that you took the time, effort and money to call me all the way in New Zealand to make a slight change to my online order. \n\nThe professionalism of the lady that called me, I want to say thank you and keep up the amazing work.",
+            "review_1_name": "Clive Pretorius, NZ",
+            "review_1_rating": 5,
+            "review_1_date": "September 1, 2025",
+            "review_2_text": "Thanks everyone for such an incredible Pongola trip - very possibly the best week of fishing I’ve ever done and that’s thanks to the company as much as the fishing and the location. Top tier chat and top tier guiding all round - going to be very strange not doing fines tonight! Looking forward to round four in a year’s time 🎣🍻🍹🐆🦏🦒🦛🐊🇿🇦",
+            "review_2_name": "Edward Burrell, City Flickers UK",
+            "review_2_photo": "shopify://shop_images/Flyfishing_guide_with_tiger_fish.png",
+            "review_2_rating": 5,
+            "review_2_date": "August 16, 2025",
+            "review_3_text": "Hi Mavungana team,\nJust wanted to let you know, I had a casting lesson with Brendon at your Illovo store and it was the best thing I could have done to get back into fishing seriously. \n\nI've fished on and off for a long time, and thought I had the basics down. I was wrong and the lesson made the biggest difference on the water. Well worth it and I'll be looking at more lessons in future. Great experience all round and I'm definitely going to be in touch before my next outing.",
+            "review_3_name": "Matthew Fearnhead, SA",
+            "review_3_rating": 5,
+            "review_3_date": "January 9, 2025",
+            "review_4_text": "First of all, the Dullstroom store's store, personnel, and staff expertise are on an entirely different level! Many thanks for the fantastic product that has been created! This past weekend, while my partner and I were staying at Dunkeld, we were able to catch a total of about 20 fish because of the advice that was given to us by the fantastic staff!",
+            "review_4_name": "Werner Breedt, SA",
+            "review_4_rating": 5,
+            "review_4_date": "April 29, 2025",
+            "review_5_text": "We did not know what to expect from the Trout & About weekend, and everything certainly surpassed all our expectations. \n\nThere are so many things to mention... from the morning coffee and breakfast sharmas to the awesome venues and the perfectly prepared gin cocktails and enlightening conversation over dinner.  Everyone was so kind and helpful.  \n\nLastly, Brendon, John, Craig, and Trevor... thank you for all the guidance and patience. We learned a lot over the weekend and look forward to our next visit to Dullies during July. We'll definitely pop into the shop to catch up. \n\nIt is safe to say that we have had an amazing weekend and can't wait to see you guys next year or, hopefully, sooner. \n\nDeneys and Andrea 🐠🐟",
+            "review_5_name": "Deneys Zeederberg, SA",
+            "review_5_photo": "shopify://shop_images/PHOTO-2025-06-11-11-52-20_1.jpg",
+            "review_5_rating": 5,
+            "review_5_date": "June 9, 2025",
+            "review_6_text": "",
+            "review_6_name": "",
+            "review_6_rating": 5,
+            "review_6_date": "",
+            "review_7_text": "",
+            "review_7_name": "",
+            "review_7_rating": 5,
+            "review_7_date": "",
+            "review_8_text": "",
+            "review_8_name": "",
+            "review_8_rating": 5,
+            "review_8_date": "",
+            "review_9_text": "",
+            "review_9_name": "",
+            "review_9_rating": 5,
+            "review_9_date": "",
+            "review_10_text": "",
+            "review_10_name": "",
+            "review_10_rating": 5,
+            "review_10_date": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_a67ceb1_9YKBcW"
+      ],
+      "disabled": true,
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "blog-posts": {
+      "type": "blog-posts",
+      "disabled": true,
+      "settings": {
+        "blog": "news",
+        "blog_posts_count": 3,
+        "title": "Blog posts",
+        "link_title": "View all",
+        "show_category": true,
+        "show_author": true,
+        "show_date": true,
+        "show_excerpt": false,
+        "stack_mobile": false
+      }
+    },
+    "1646164621ac5cc7f4": {
+      "type": "video",
+      "settings": {
+        "title": "OUR STORY SO FAR",
+        "video_url": "https://www.youtube.com/watch?v=MjTcFNk13Ik",
+        "image": "shopify://shop_images/mavunganashopscale.jpg"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "title": "OUR  NEWSLETTER",
+        "content": "<p>Get a heads-up on exciting trips, in-store specials and other fishy news.</p>",
+        "background": "#e7e2de",
+        "text": "#231e20"
+      }
+    },
+    "17558537780714151d": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_0f01e0e_icc7TJ": {
+          "type": "ai_gen_block_0f01e0e",
+          "settings": {
+            "left_image": "shopify://shop_images/orvis_helios.webp",
+            "left_title": "Product A",
+            "left_features": "<ul><li>Premium carbon fiber</li><li>Fast action</li><li>Lightweight design</li></ul>",
+            "left_label": "Orvis Helios",
+            "right_image": "shopify://shop_images/Hardy_UltraliteXRod_RHW_alt5_633b1a4e-3a71-415c-86ef-67207fb01720.webp",
+            "right_title": "Hardy ultralight",
+            "right_features": "<ul><li>Fast tip</li><li></li></ul>",
+            "right_label": "After",
+            "show_overlays": true,
+            "show_labels": true,
+            "slider_height": 500,
+            "title_size": 24,
+            "features_size": 14,
+            "background_color": "#ffffff",
+            "border_radius": 8,
+            "handle_size": 40,
+            "handle_color": "#ffffff",
+            "handle_border_color": "#105bfc",
+            "handle_arrow_color": "#105bfc",
+            "divider_color": "#105bfc",
+            "label_bg_color": "#ffffff",
+            "label_text_color": "#222021"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_0f01e0e_icc7TJ"
+      ],
+      "disabled": true,
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "1755854955aca0e70d": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_5ea7e2d_Vqm3WN": {
+          "type": "ai_gen_block_5ea7e2d",
+          "disabled": true,
+          "settings": {
+            "heading": "Build Your Perfect Fly Fishing Combo",
+            "subtitle": "Follow our 3-step process to create the ideal rod, reel, and line combination",
+            "rod_collection": "fly-rods",
+            "reel_collection": "reels-1",
+            "line_collection": "fly-lines",
+            "background_color": "#ffffff",
+            "heading_color": "#222021",
+            "text_color": "#616161",
+            "accent_color": "#105bfc",
+            "accent_text_color": "#ffffff",
+            "success_color": "#1c7b36",
+            "inactive_color": "#e8e8e8",
+            "card_background": "#ffffff",
+            "selected_background": "#f8f9ff",
+            "card_border_color": "#e8e8e8",
+            "summary_background": "#f5f5f5",
+            "card_border_radius": 8,
+            "image_border_radius": 6,
+            "primary_button_color": "#105bfc",
+            "primary_button_text": "#ffffff",
+            "primary_button_hover": "#0d4fd1",
+            "secondary_button_color": "#222021",
+            "secondary_button_text": "#ffffff",
+            "secondary_button_hover": "#1a1819",
+            "button_border_radius": 6,
+            "heading_size": 32,
+            "text_size": 16,
+            "border_radius": 12
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_5ea7e2d_Vqm3WN"
+      ],
+      "disabled": true,
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "17786734322066f977": {
+      "type": "apps",
+      "blocks": {
+        "instafeed_app_block_t478iA": {
+          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
+          "settings": {
+            "title": "",
+            "title_color": "",
+            "title_size_v2": 0,
+            "alignment": "center",
+            "instafeed_margin_top": 0,
+            "instafeed_margin_bottom": 0,
+            "instafeed_margin_sides": 0,
+            "show_instagram_link": false,
+            "link_alignment": "left",
+            "link_color": "#000000",
+            "background_color": "",
+            "feed_id": "",
+            "html_area": ""
+          }
+        }
+      },
+      "block_order": [
+        "instafeed_app_block_t478iA"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "17786739183067b237": {
+      "type": "apps",
+      "blocks": {
+        "instafeed_app_block_kWcNp7": {
+          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
+          "settings": {
+            "title": "",
+            "title_color": "",
+            "title_size_v2": 0,
+            "alignment": "center",
+            "instafeed_margin_top": 0,
+            "instafeed_margin_bottom": 0,
+            "instafeed_margin_sides": 0,
+            "show_instagram_link": false,
+            "link_alignment": "left",
+            "link_color": "#000000",
+            "background_color": "",
+            "feed_id": "",
+            "html_area": ""
+          }
+        }
+      },
+      "block_order": [
+        "instafeed_app_block_kWcNp7"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "1647273419326fc825",
+    "1732635045ddd95745",
+    "1646238078f65283f7",
+    "featured-collection",
+    "collection-list",
+    "featured-product",
+    "17582849008df6b224",
+    "promotion_list_qFjUwE",
+    "17580275498e9ba124",
+    "blog-posts",
+    "1646164621ac5cc7f4",
+    "newsletter",
+    "17558537780714151d",
+    "1755854955aca0e70d",
+    "17786734322066f977",
+    "17786739183067b237"
+  ]
+}

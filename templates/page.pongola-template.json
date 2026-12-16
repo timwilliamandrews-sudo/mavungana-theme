@@ -1,0 +1,297 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1653645060a295758f": {
+      "type": "slideshow",
+      "blocks": {
+        "1653645060284e772e-0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/pg_slide.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 30,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "1653645060284e772e-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/pg_slide_2.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 26,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "66d05790-d4b9-4d3e-aa71-fb60d39d2291": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/pongola_slide_1.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 14,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "846b59a0-698a-4c53-8324-a90c3caaf6ff": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/pongola_slide_2_29b5cfb0-2dcc-44d0-ab1b-697a8674c753.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 28,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "1653645060284e772e-0",
+        "1653645060284e772e-1",
+        "66d05790-d4b9-4d3e-aa71-fb60d39d2291",
+        "846b59a0-698a-4c53-8324-a90c3caaf6ff"
+      ],
+      "settings": {
+        "edge_to_edge": true,
+        "section_size": "preserve_ratio",
+        "carousel_effect": "slide",
+        "autoplay": true,
+        "cycle_speed": 5
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "16536462930e72aeed": {
+      "type": "mosaic",
+      "blocks": {
+        "165364629362a876b7-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Mike_Lilla_3.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "bottom_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Tigerfish_Fly_Fishing_in_South_Africa_4.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/PG2_2021_68.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_center",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "ENQUIRE NOW",
+            "link": "shopify://pages/contact"
+          }
+        },
+        "165364629362a876b7-3": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/PG_Wildlife_-_Elephant.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-4": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/PG_PIC_1.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "165364629362a876b7-0",
+        "165364629362a876b7-1",
+        "165364629362a876b7-2",
+        "165364629362a876b7-3",
+        "165364629362a876b7-4"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    },
+    "a2a30274-9914-47e5-a939-67e5d83cb65c": {
+      "type": "promotion-list",
+      "blocks": {
+        "template--15681803059358__a2a30274-9914-47e5-a939-67e5d83cb65c-item-1": {
+          "type": "item",
+          "settings": {
+            "stretch_image": false,
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#231e20",
+            "text_color": "#ffffff",
+            "title": "TESTIMONIAL",
+            "content": "<p>Dear Jonathan,<br/>I'm sure you realise how much we enjoyed all aspects of our time at Pongola, tigerfish were on our bucket list and, following two prior failures, we surpassed our expectations. I was impressed that you quickly assessed us and cobbled together equipment that made the best of our limited skills. Thank you (and Johann) for the photos.  I've now put them in a file with our own and this will give us the opportunity to bore our dwindling numbers of friends.  Finally, genuine thanks for a trip that was superb from all respects and will live fondly in our memories till death or the onset of Alzheimers.<br/> - Douglas and Robin Wise, Cambridge UK -</p>",
+            "content_position": "top_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#6f42ef",
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--15681803059358__a2a30274-9914-47e5-a939-67e5d83cb65c-item-1"
+      ],
+      "settings": {
+        "expand_items": true,
+        "section_size": "medium",
+        "stack_mobile": true
+      }
+    },
+    "collection_with_image_aqMfx3": {
+      "type": "collection-with-image",
+      "settings": {
+        "collection": "tiger-fish-must-haves",
+        "products_count": 24,
+        "show_quick_buy": true,
+        "background": "#ffffff",
+        "text_color": "#000000",
+        "title": "PONGOLA MUST HAVE'S",
+        "content": "A selection of must have's hand picked by our guides",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "button_text": "",
+        "button_link": "shopify://collections/tiger-fish-must-haves"
+      }
+    },
+    "1653647112fc1d5227": {
+      "type": "video",
+      "settings": {
+        "title": "Videos",
+        "video_url": "https://www.youtube.com/watch?v=yn_x7HJcoE8&t=10s",
+        "image": "shopify://shop_images/PONGOLADRONESTILL2019_24_of_68.jpg"
+      }
+    },
+    "16547722069b57125d": {
+      "type": "rich-text",
+      "disabled": true,
+      "settings": {
+        "text_width": "regular",
+        "title": "ESSENTIALS LIST",
+        "content": "",
+        "button_text": "Our products",
+        "button_link": ""
+      }
+    },
+    "641bbff2-d96f-4325-9811-1c251fbfd1ec": {
+      "type": "blog-posts",
+      "settings": {
+        "blog": "tigerfish",
+        "blog_posts_count": 6,
+        "title": "Blog posts",
+        "link_title": "View all",
+        "show_category": true,
+        "show_author": false,
+        "show_date": true,
+        "show_excerpt": true,
+        "stack_mobile": true
+      }
+    },
+    "custom_liquid_H6pecf": {
+      "type": "custom-liquid",
+      "settings": {
+        "title": "READ OUR FEATURED ARTICLE IN - The Complete Fly Fisherman",
+        "include_margins": true,
+        "liquid": "<p style=\"color: black;\">To purchase the full TCFF Issue click <a href=\"https://www.completeflyfisherman.com/the-fly-fishing-gift-shoppe/single-digital-issues\" style=\"color: blue;\">here</a>.</p>\n<span style=\"color: black\n;\">**OR** Download the PDF for offline reading: <a href=\"https://cdn.shopify.com/s/files/1/0601/2744/5150/files/pongola.pdf?v=1721825633\" download=\"ash_river_article.pdf\" style=\"color: blue;\">here</a>.</span>\n<div style=\"position: relative; width: 100%; height: 0; padding-top: 56.25%; /* Aspect ratio for 16:9 videos */\">\n  <iframe src=\"https://cdn.shopify.com/s/files/1/0601/2744/5150/files/pongola.pdf?v=1721825633\" style=\"position: absolute; top: 0; left: 0; width: 100%; height: 100%;\"></iframe>\n</div>"
+      }
+    }
+  },
+  "order": [
+    "1653645060a295758f",
+    "main",
+    "16536462930e72aeed",
+    "a2a30274-9914-47e5-a939-67e5d83cb65c",
+    "collection_with_image_aqMfx3",
+    "1653647112fc1d5227",
+    "16547722069b57125d",
+    "641bbff2-d96f-4325-9811-1c251fbfd1ec",
+    "custom_liquid_H6pecf"
+  ]
+}

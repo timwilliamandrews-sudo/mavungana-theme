@@ -1,0 +1,151 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "1655897519a68abd95": {
+      "type": "rich-text",
+      "disabled": true,
+      "settings": {
+        "text_width": "regular",
+        "title": "PRIVATE DULLSTROOM DAY WATERS",
+        "content": "<p>Mavungana Flyfishing has spent over 25 years building relationships to bring you the best waters available, in and around the Dullstroom area. These waters with test any angler’s ability. Bird of Prey is a 3ha lake situated 1km outside of Dullstroom, which contains massive trophy rainbow and brown trout. Laverpa consists of three, crystal clear, well-stocked dams just 7km’s out of Dullstroom The fishing at Laverpa is rewarding, with some bigger fish (5-7lb) being landed occasionally. Fish Eagle Pond is 1km outside Dullstroom it is a catch and keep pond. Fish virtually guaranteed. A dead easy ‘put and take’ fishery. No Catch and Release allowed. Perfect for kids and introducing friends to fly fishing. Restaurant and Rod-hire on site.</p>",
+        "button_text": "Our products",
+        "button_link": ""
+      }
+    },
+    "1654857501604e1173": {
+      "type": "mosaic",
+      "blocks": {
+        "16548575010ecefaa9-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/T_A_June_-29.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 52,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "LAVERPA",
+            "content": "Home of our trophy trout.",
+            "content_position": "top_left",
+            "button_background": "#000000",
+            "button_text_color": "#ffffff",
+            "button_text": "LEARN MORE",
+            "link": "shopify://pages/laverpa-car"
+          }
+        },
+        "16548575010ecefaa9-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/IMG-20180409-WA0005.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "FISH EAGLE POND",
+            "content": "Perfect for kids & beginners.",
+            "content_position": "top_right",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "LEARN MORE",
+            "link": "shopify://pages/fish-eagle-pond-beginners-catch-and-keep"
+          }
+        }
+      },
+      "block_order": [
+        "16548575010ecefaa9-0",
+        "16548575010ecefaa9-1"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    },
+    "1655897094144faa2a": {
+      "type": "mosaic",
+      "blocks": {
+        "1655897094d4d7c288-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/T_A_June_-37.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "BIRD OF PREY",
+            "content": "Producing double figure fish every year, for over 20 years.",
+            "content_position": "top_left",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "LEARN MORE",
+            "link": "shopify://pages/bird-of-prey-trophy-water-technical-car"
+          }
+        },
+        "1655897094d4d7c288-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/CC_20.01.06_Dullstroom_16167.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "PRIVATE GUIDING",
+            "content": "Acquire deadly skills",
+            "content_position": "top_right",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "LEARN MORE",
+            "link": "shopify://pages/enhance-your-skills-with-private-guiding-on-exclusive-waters-1"
+          }
+        }
+      },
+      "block_order": [
+        "1655897094d4d7c288-0",
+        "1655897094d4d7c288-1"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    },
+    "16551098749f72e22a": {
+      "type": "blog-posts",
+      "settings": {
+        "blog": "trout-1",
+        "blog_posts_count": 3,
+        "title": "Blog posts",
+        "link_title": "View all",
+        "show_category": true,
+        "show_author": true,
+        "show_date": true,
+        "show_excerpt": false,
+        "stack_mobile": false
+      }
+    },
+    "newsletter_fYTDpN": {
+      "type": "newsletter",
+      "settings": {
+        "title": "Our Newsletter",
+        "content": "<p>Get a heads-up on exciting trips, in-store specials and other fishy news.</p>",
+        "background": "#e7e2de",
+        "text": "#000000"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1655897519a68abd95",
+    "1654857501604e1173",
+    "1655897094144faa2a",
+    "16551098749f72e22a",
+    "newsletter_fYTDpN"
+  ]
+}

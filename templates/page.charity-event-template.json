@@ -1,0 +1,368 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "16548618436e5a877b": {
+      "type": "slideshow",
+      "blocks": {
+        "1e53f347-a313-4295-bb10-a75e0ed8a1b9": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/charity_banner_2.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 30,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "165486184304fb5400-0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/TCFF_Lower_Orange_Netting_-40.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 51,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "165486184304fb5400-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/charity_banner_1.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 30,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "3db7adb4-a982-4f95-8fc2-0e1c54292f3d": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/charity_banner.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 30,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "fe5b04b7-d159-416c-a42d-a5378197c96c": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/compition_banner.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 30,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "1e53f347-a313-4295-bb10-a75e0ed8a1b9",
+        "165486184304fb5400-0",
+        "165486184304fb5400-1",
+        "3db7adb4-a982-4f95-8fc2-0e1c54292f3d",
+        "fe5b04b7-d159-416c-a42d-a5378197c96c"
+      ],
+      "settings": {
+        "edge_to_edge": true,
+        "section_size": "medium",
+        "carousel_effect": "slide",
+        "autoplay": true,
+        "cycle_speed": 3
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "1654857501604e1173": {
+      "type": "mosaic",
+      "blocks": {
+        "16548575010ecefaa9-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/CC_21.06.25_Day_3_2304.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "top_right",
+            "button_background": "#000000",
+            "button_text_color": "#ffffff",
+            "button_text": "",
+            "link": "shopify://pages/contact"
+          }
+        },
+        "16548575010ecefaa9-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/PHOTO-2019-08-24-18-45-47.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "",
+            "link": ""
+          }
+        },
+        "16548575010ecefaa9-2": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "16548575010ecefaa9-0",
+        "16548575010ecefaa9-1",
+        "16548575010ecefaa9-2"
+      ],
+      "settings": {
+        "section_size": "large"
+      }
+    },
+    "promotion_list_8Wdnff": {
+      "type": "promotion-list",
+      "blocks": {
+        "item_GFtDyw": {
+          "type": "item",
+          "settings": {
+            "stretch_image": false,
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#5b5a5a",
+            "text_color": "#ffffff",
+            "title": "Testimonial",
+            "content": "<p>I have been involved with the Winter One Fly Event organised by Jono and Sarah since inception. It is a wounderful way of connecting with an amazing group of conservation minded Flyfishers. Funds raised go directly to the men and women in the field protecting our nation's heritage in the form of essential equipment for specialized operations in  anti rhino poaching and our fish conservation.<br/>- Bruce Leslie - Regional Ranger Special Operations</p>",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#6f42ef",
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_GFtDyw"
+      ],
+      "settings": {
+        "expand_items": true,
+        "section_size": "medium",
+        "stack_mobile": false
+      }
+    },
+    "video_ePYLyL": {
+      "type": "video",
+      "settings": {
+        "title": "Videos",
+        "video_url": "https://youtu.be/jOPCitAqr_g",
+        "image": "shopify://shop_images/ONE_FLY_-_CHARITY_EVENT.jpg"
+      }
+    },
+    "1654861849f15eb144": {
+      "type": "mosaic",
+      "blocks": {
+        "1654861849b87d9009-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/WP_20170826_16_35_09_Pro_3.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "",
+            "link": ""
+          }
+        },
+        "1654861849b87d9009-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/PG5_2022-23.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "",
+            "link": ""
+          }
+        },
+        "1654861849b87d9009-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/orange_fire-5.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "",
+            "link": ""
+          }
+        },
+        "1654861849b87d9009-3": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "1654861849b87d9009-4": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "1654861849b87d9009-0",
+        "1654861849b87d9009-1",
+        "1654861849b87d9009-2",
+        "1654861849b87d9009-3",
+        "1654861849b87d9009-4"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    },
+    "promotion_list_6aCRhB": {
+      "type": "promotion-list",
+      "blocks": {
+        "item_hm8UYB": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "stretch_image": false,
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#5b5a5a",
+            "text_color": "#ffffff",
+            "title": "Testimonial",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#ffffff",
+            "button_text_color": "#6f42ef",
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_hm8UYB"
+      ],
+      "settings": {
+        "expand_items": false,
+        "section_size": "medium",
+        "stack_mobile": false
+      }
+    },
+    "1654863464fed5cad4": {
+      "type": "newsletter",
+      "settings": {
+        "title": "Newsletter",
+        "content": "<p>Get a heads-up on exciting trips, in-store specials and other fishing news.</p>",
+        "background": "#e7e2de",
+        "text": "#000000"
+      }
+    }
+  },
+  "order": [
+    "16548618436e5a877b",
+    "main",
+    "1654857501604e1173",
+    "promotion_list_8Wdnff",
+    "video_ePYLyL",
+    "1654861849f15eb144",
+    "promotion_list_6aCRhB",
+    "1654863464fed5cad4"
+  ]
+}

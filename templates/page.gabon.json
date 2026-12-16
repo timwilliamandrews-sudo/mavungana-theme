@@ -1,0 +1,425 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "1654857501604e1173": {
+      "type": "mosaic",
+      "blocks": {
+        "16548575010ecefaa9-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/PG9_2021_-_GARETH_REID_128_1e21203a-932c-4fdd-b51b-9fe41813b175.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 31,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "FLY TACKLE",
+            "content": "",
+            "content_position": "middle_left",
+            "button_background": "#231e20",
+            "button_text_color": "#ffffff",
+            "button_text": "SHOP HERE",
+            "link": "shopify://pages/fly-tackle"
+          }
+        },
+        "16548575010ecefaa9-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/JHB_Store_2024_27_of_46.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 48,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "FLIES",
+            "content": "",
+            "content_position": "middle_left",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "SHOP HERE",
+            "link": "shopify://pages/flies"
+          }
+        },
+        "16548575010ecefaa9-2": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_center",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "BOOK NOW",
+            "link": "shopify://pages/contact"
+          }
+        },
+        "16548575010ecefaa9-3": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "16548575010ecefaa9-4": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "16548575010ecefaa9-0",
+        "16548575010ecefaa9-1",
+        "16548575010ecefaa9-2",
+        "16548575010ecefaa9-3",
+        "16548575010ecefaa9-4"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    },
+    "66c93bd4-69d0-4363-b7dd-a7f5b3a8b518": {
+      "type": "mosaic",
+      "blocks": {
+        "template--15491299737758__66c93bd4-69d0-4363-b7dd-a7f5b3a8b518-167784143180ef8d15-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Flyfishing_gear_south_africa.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "ACCESSORIES",
+            "content": "",
+            "content_position": "middle_left",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "SHOP HERE",
+            "link": "shopify://pages/accessories"
+          }
+        },
+        "template--15491299737758__66c93bd4-69d0-4363-b7dd-a7f5b3a8b518-167784143180ef8d15-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/fly_tying_tools_south_africa.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "FLY TYING",
+            "content": "",
+            "content_position": "middle_left",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "SHOP HERE",
+            "link": "shopify://pages/fly-tying"
+          }
+        },
+        "template--15491299737758__66c93bd4-69d0-4363-b7dd-a7f5b3a8b518-167784143180ef8d15-2": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "template--15491299737758__66c93bd4-69d0-4363-b7dd-a7f5b3a8b518-167784143180ef8d15-3": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "template--15491299737758__66c93bd4-69d0-4363-b7dd-a7f5b3a8b518-167784143180ef8d15-4": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--15491299737758__66c93bd4-69d0-4363-b7dd-a7f5b3a8b518-167784143180ef8d15-0",
+        "template--15491299737758__66c93bd4-69d0-4363-b7dd-a7f5b3a8b518-167784143180ef8d15-1",
+        "template--15491299737758__66c93bd4-69d0-4363-b7dd-a7f5b3a8b518-167784143180ef8d15-2",
+        "template--15491299737758__66c93bd4-69d0-4363-b7dd-a7f5b3a8b518-167784143180ef8d15-3",
+        "template--15491299737758__66c93bd4-69d0-4363-b7dd-a7f5b3a8b518-167784143180ef8d15-4"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    },
+    "10fee4ab-9625-4c3f-b5c8-4ce32e23de28": {
+      "type": "mosaic",
+      "blocks": {
+        "template--15491299737758__10fee4ab-9625-4c3f-b5c8-4ce32e23de28-167784143180ef8d15-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/photo_2023-03-03_12-25-32.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 50,
+            "background": "#ffffff",
+            "text_color": "#ffffff",
+            "title": "WADING",
+            "content": "",
+            "content_position": "middle_left",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "SHOP HERE",
+            "link": "shopify://pages/wading"
+          }
+        },
+        "template--15491299737758__10fee4ab-9625-4c3f-b5c8-4ce32e23de28-167784143180ef8d15-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Flyfishing_guiding_Clarens.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 48,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "CLOTHING",
+            "content": "",
+            "content_position": "middle_left",
+            "button_background": "#231e20",
+            "button_text_color": "#f3f4f4",
+            "button_text": "SHOP HERE",
+            "link": "shopify://pages/clothing"
+          }
+        },
+        "template--15491299737758__10fee4ab-9625-4c3f-b5c8-4ce32e23de28-167784143180ef8d15-2": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "template--15491299737758__10fee4ab-9625-4c3f-b5c8-4ce32e23de28-167784143180ef8d15-3": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "template--15491299737758__10fee4ab-9625-4c3f-b5c8-4ce32e23de28-167784143180ef8d15-4": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--15491299737758__10fee4ab-9625-4c3f-b5c8-4ce32e23de28-167784143180ef8d15-0",
+        "template--15491299737758__10fee4ab-9625-4c3f-b5c8-4ce32e23de28-167784143180ef8d15-1",
+        "template--15491299737758__10fee4ab-9625-4c3f-b5c8-4ce32e23de28-167784143180ef8d15-2",
+        "template--15491299737758__10fee4ab-9625-4c3f-b5c8-4ce32e23de28-167784143180ef8d15-3",
+        "template--15491299737758__10fee4ab-9625-4c3f-b5c8-4ce32e23de28-167784143180ef8d15-4"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    },
+    "e22ca662-061c-4076-a8ba-6c4a5745fc7e": {
+      "type": "mosaic",
+      "blocks": {
+        "template--15491299737758__e22ca662-061c-4076-a8ba-6c4a5745fc7e-167784143180ef8d15-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Trout_water_in_Dullstroom.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 51,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "STORAGE & LUGGAGE",
+            "content": "",
+            "content_position": "middle_left",
+            "button_background": "#231e20",
+            "button_text_color": "#f3f4f4",
+            "button_text": "SHOP HERE",
+            "link": "shopify://pages/storage-luggage"
+          }
+        },
+        "template--15491299737758__e22ca662-061c-4076-a8ba-6c4a5745fc7e-167784143180ef8d15-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/IMG_1561.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "TAKE A WALK THROUGH OUR STORE",
+            "content": "",
+            "content_position": "middle_right",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "WATCH HERE",
+            "link": "https://www.youtube.com/watch?v=gEoRbY_5obs"
+          }
+        },
+        "template--15491299737758__e22ca662-061c-4076-a8ba-6c4a5745fc7e-167784143180ef8d15-2": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "template--15491299737758__e22ca662-061c-4076-a8ba-6c4a5745fc7e-167784143180ef8d15-3": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "template--15491299737758__e22ca662-061c-4076-a8ba-6c4a5745fc7e-167784143180ef8d15-4": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--15491299737758__e22ca662-061c-4076-a8ba-6c4a5745fc7e-167784143180ef8d15-0",
+        "template--15491299737758__e22ca662-061c-4076-a8ba-6c4a5745fc7e-167784143180ef8d15-1",
+        "template--15491299737758__e22ca662-061c-4076-a8ba-6c4a5745fc7e-167784143180ef8d15-2",
+        "template--15491299737758__e22ca662-061c-4076-a8ba-6c4a5745fc7e-167784143180ef8d15-3",
+        "template--15491299737758__e22ca662-061c-4076-a8ba-6c4a5745fc7e-167784143180ef8d15-4"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1654857501604e1173",
+    "66c93bd4-69d0-4363-b7dd-a7f5b3a8b518",
+    "10fee4ab-9625-4c3f-b5c8-4ce32e23de28",
+    "e22ca662-061c-4076-a8ba-6c4a5745fc7e"
+  ]
+}

@@ -1,0 +1,95 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "text-with-icons": {
+      "type": "text-with-icons",
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "icon": "bi-delivery",
+            "title": "R99 Flat delivery fee - Small items",
+            "content": "<p>Delivery Anywhere in South Africa</p>"
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "icon": "bi-returns",
+            "title": "R99 Flat delivery fee - Medium Items",
+            "content": "<p>For all medium sized items up to the value of R5000</p>"
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "icon": "bi-customer-support",
+            "title": "FREE Delivery - Purchases over R5,000",
+            "content": "<p>All items big or small - free delivery over the value of R5,000.&nbsp;</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3"
+      ],
+      "settings": {
+        "stack_mobile": false
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "text_VRmVFP": {
+          "type": "text",
+          "settings": {
+            "title": "Mavungana Flyfishing CC",
+            "content": "<p>Dullstroom Mpumalanga </p><p>1110</p><p>South Africa </p><p>info@flyfishing.co.za</p>"
+          }
+        },
+        "footer-1": {
+          "type": "links",
+          "settings": {
+            "menu": "policies"
+          }
+        },
+        "links_mnWjND": {
+          "type": "links",
+          "settings": {
+            "menu": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_VRmVFP",
+        "footer-1",
+        "links_mnWjND"
+      ],
+      "custom_css": [],
+      "settings": {
+        "show_social_media": false,
+        "enable_follow_on_shop": true,
+        "show_payment_icons": false,
+        "show_powered_by_shopify": false,
+        "mav_credit": "Shop made by: <a href=\"https://www.windtunl.co.uk\">www.windtunl.co.uk</a>",
+        "show_locale_selector": false,
+        "show_country_selector": false
+      }
+    }
+  },
+  "order": [
+    "text-with-icons",
+    "footer"
+  ]
+}

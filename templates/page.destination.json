@@ -1,0 +1,260 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "mav-destination-hero",
+      "blocks": {
+        "eyebrow": {
+          "type": "mav-eyebrow",
+          "settings": {
+            "text": "",
+            "use_destination": true,
+            "prefix": "Destination"
+          }
+        },
+        "heading": {
+          "type": "mav-heading",
+          "settings": {
+            "text": "",
+            "fallback": "page_title",
+            "highlight": "",
+            "tag": "h1",
+            "size": "xl",
+            "uppercase": true
+          }
+        },
+        "lede": {
+          "type": "mav-text",
+          "settings": {
+            "text": "",
+            "fallback": "lede",
+            "style": "lede"
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow",
+        "heading",
+        "lede"
+      ],
+      "settings": {
+        "style": "river",
+        "show_facts": true,
+        "show_breadcrumb": true,
+        "breadcrumb_label": "Breadcrumb",
+        "parent_label": "Destinations",
+        "padding_top": 48,
+        "padding_bottom": 0
+      }
+    },
+    "story": {
+      "type": "mav-destination-story",
+      "blocks": {
+        "eyebrow": {
+          "type": "mav-eyebrow",
+          "settings": {
+            "text": "The water",
+            "use_destination": false,
+            "prefix": ""
+          }
+        },
+        "heading": {
+          "type": "mav-heading",
+          "settings": {
+            "text": "",
+            "fallback": "story_heading",
+            "highlight": "",
+            "tag": "h2",
+            "size": "lg",
+            "uppercase": true
+          }
+        },
+        "content": {
+          "type": "mav-page-content",
+          "settings": {
+            "dropcap": true,
+            "collapse": true,
+            "collapsed_height": 260,
+            "more_label": "Read more",
+            "less_label": "Show less"
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow",
+        "heading",
+        "content"
+      ],
+      "settings": {
+        "style": "surface",
+        "show_season": true,
+        "season_heading": "When to go",
+        "season_caption": "",
+        "scale_label": "rated 0 to 5",
+        "peak_from": 4,
+        "legend_peak": "Best conditions (4 to 5)",
+        "legend_low": "Fishable or off season (0 to 3)",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "setups": {
+      "type": "mav-destination-setups",
+      "blocks": {
+        "eyebrow": {
+          "type": "mav-eyebrow",
+          "settings": {
+            "text": "Recommended kit · Guide-picked setups",
+            "use_destination": false,
+            "prefix": ""
+          }
+        },
+        "heading": {
+          "type": "mav-heading",
+          "settings": {
+            "text": "Pick your [destination] setup",
+            "fallback": "none",
+            "highlight": "",
+            "tag": "h2",
+            "size": "lg",
+            "uppercase": true
+          }
+        },
+        "text": {
+          "type": "mav-text",
+          "settings": {
+            "text": "<p>Buy the rod on its own, or add the reel, line and leader for a complete outfit that's ready to fish.</p>",
+            "fallback": "none",
+            "style": "small"
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow",
+        "heading",
+        "text"
+      ],
+      "settings": {
+        "style": "muted",
+        "preselected": 2,
+        "default_pack": "setup",
+        "show_kit_bar": true,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "kit": {
+      "type": "mav-destination-kit",
+      "blocks": {
+        "eyebrow": {
+          "type": "mav-eyebrow",
+          "settings": {
+            "text": "Must-haves for your setup",
+            "use_destination": false,
+            "prefix": ""
+          }
+        },
+        "heading": {
+          "type": "mav-heading",
+          "settings": {
+            "text": "Complete your [destination] kit",
+            "fallback": "none",
+            "highlight": "",
+            "tag": "h2",
+            "size": "lg",
+            "uppercase": true
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow",
+        "heading"
+      ],
+      "settings": {
+        "style": "surface",
+        "show_filters": true,
+        "show_spare_spool": true,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "techniques": {
+      "type": "mav-destination-techniques",
+      "blocks": {
+        "eyebrow": {
+          "type": "mav-eyebrow",
+          "settings": {
+            "text": "How our guides fish it",
+            "use_destination": false,
+            "prefix": ""
+          }
+        },
+        "heading": {
+          "type": "mav-heading",
+          "settings": {
+            "text": "How to fish [destination]",
+            "fallback": "none",
+            "highlight": "",
+            "tag": "h2",
+            "size": "lg",
+            "uppercase": true
+          }
+        },
+        "text": {
+          "type": "mav-text",
+          "settings": {
+            "text": "<p>The same water fishes very differently depending on where the boat is. Your guide reads the day and moves between them.</p>",
+            "fallback": "none",
+            "style": "small"
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow",
+        "heading",
+        "text"
+      ],
+      "settings": {
+        "style": "surface",
+        "show_quote": true,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "trip": {
+      "type": "mav-destination-trip",
+      "settings": {
+        "style": "muted",
+        "card_eyebrow": "Mavungana guided trip",
+        "card_heading": "[destination] guided trip",
+        "button_label": "Enquire now",
+        "brochure_label": "Download the trip brochure (PDF)",
+        "reads_heading": "From Guides Corner",
+        "articles_limit": 4,
+        "read_time": "[minutes] min read",
+        "all_label": "All reports",
+        "show_video": true,
+        "video_heading": "Watch: fishing [destination]",
+        "play_label": "Play video",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "story",
+    "setups",
+    "techniques",
+    "kit",
+    "trip"
+  ]
+}

@@ -1,0 +1,34 @@
+{%- comment -%}
+  Outputs a comma-separated list of indexes into filter.values, in display order. Length filters sort
+  by real length ("7 ft 6 in" before "10 ft"); everything else keeps Shopify's order.
+  Accepts: filter (a collection filter).
+{%- endcomment -%}
+{%- liquid
+  assign keys = ''
+  for value in filter.values
+    if filter.param_name contains 'length'
+      assign parts = value.label | downcase | replace: ' ', '' | replace: "'", 'ft' | remove: '"' | split: 'ft'
+      assign feet = parts[0] | plus: 0
+      assign inches = 0
+      if parts.size > 1
+        assign inches = parts[1] | remove: 'in' | plus: 0
+      endif
+      assign order = feet | times: 12 | plus: inches
+    else
+      assign order = forloop.index
+    endif
+    assign order = order | prepend: '00000' | slice: -5, 5
+    assign keys = keys | append: order | append: '~' | append: forloop.index0 | append: '^'
+  endfor
+  assign keys = keys | split: '^' | sort
+  assign output = ''
+  for key in keys
+    assign index = key | split: '~' | last
+    if forloop.first
+      assign output = index
+    else
+      assign output = output | append: ',' | append: index
+    endif
+  endfor
+-%}
+{{- output -}}

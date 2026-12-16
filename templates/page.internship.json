@@ -1,0 +1,384 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "16548618436e5a877b": {
+      "type": "slideshow",
+      "blocks": {
+        "cefaf403-2486-4942-9e0c-cc32823362b8": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/guides_course_web_slides.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 30,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "165486184304fb5400-0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/guides_course_1web_slides.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 29,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "165486184304fb5400-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/guides_course_1jpg.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 30,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "cefaf403-2486-4942-9e0c-cc32823362b8",
+        "165486184304fb5400-0",
+        "165486184304fb5400-1"
+      ],
+      "settings": {
+        "edge_to_edge": true,
+        "section_size": "preserve_ratio",
+        "carousel_effect": "slide",
+        "autoplay": true,
+        "cycle_speed": 3
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "promotion_list_rbPXjb": {
+      "type": "promotion-list",
+      "settings": {
+        "expand_items": false,
+        "section_size": "medium",
+        "stack_mobile": false
+      }
+    },
+    "promotion_list_iJD8gW": {
+      "type": "promotion-list",
+      "blocks": {
+        "item_NcQqiA": {
+          "type": "item",
+          "settings": {
+            "stretch_image": false,
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#231e20",
+            "text_color": "#ffffff",
+            "title": "TESTIMONIAL",
+            "content": "<p>Luke has had an amazing last 12 months at Mavungana Flyfishing learning his trade. Based at the HQ in Dullstroom, he has also had the opportunity to fish with some wonderful local fly fishermen and clients in locations like Pongola, Clarens, the Orange River, the Vaal and Sedgefeild. Most of all, a thank you to Jono Boulton and Trevor Philips and the full guide and back office teams at Mavungana Flyfishing for the guidance, support and friendship you have given Luke. A special mention on my part to John Thoabala, who has been an incredible roll model for Luke during his period of time in Dullstroom. Finally, Luke, I'm so proud of you and who you are.<br/>- Dale Waterman, Dubai. Father of Luke, 2023 entrant - </p>",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#6f42ef",
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "item_8WKEpi": {
+          "type": "item",
+          "settings": {
+            "stretch_image": false,
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#000000",
+            "text_color": "#ffffff",
+            "title": "TESTIMONIAL",
+            "content": "<p>The Mavungana Flyfishing Guide's Course has been absolutely outstanding. Over the last three months I've fished and shadow guided many breathtaking locations, interacted with awesome people, and caught some incredible fish. <br/>I've learnt so much during my time with Mavungana Flyfishing with the goal of becoming a flyfishing guide, and this experience has certainly been something I'll never forget, and has put me on the right path to achieving my goal.<br/>- William Cooper, Devon UK. 2024 entrant -</p>",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_NcQqiA",
+        "item_8WKEpi"
+      ],
+      "settings": {
+        "expand_items": true,
+        "section_size": "medium",
+        "stack_mobile": true
+      }
+    },
+    "1654857501604e1173": {
+      "type": "mosaic",
+      "blocks": {
+        "16548575010ecefaa9-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Tigerfish_Fly_Fishing_in_South_Africa_4_b1420bb4-ded9-4d3c-ba7a-70244712a13f.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "top_right",
+            "button_background": "#000000",
+            "button_text_color": "#ffffff",
+            "button_text": "ENQUIRE NOW",
+            "link": "shopify://pages/contact"
+          }
+        },
+        "16548575010ecefaa9-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Tayla_elephant_and_students.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "",
+            "link": ""
+          }
+        },
+        "16548575010ecefaa9-2": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "16548575010ecefaa9-3": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "16548575010ecefaa9-4": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "16548575010ecefaa9-0",
+        "16548575010ecefaa9-1",
+        "16548575010ecefaa9-2",
+        "16548575010ecefaa9-3",
+        "16548575010ecefaa9-4"
+      ],
+      "settings": {
+        "section_size": "large"
+      }
+    },
+    "video_3QGL9G": {
+      "type": "video",
+      "name": "Video",
+      "settings": {
+        "title": "Video",
+        "video_url": "https://youtu.be/7ocL-2b6TKA?si=8xAOoKcCOxi4XWCY",
+        "image": "shopify://shop_images/guides_course-65.png"
+      }
+    },
+    "1654861849f15eb144": {
+      "type": "mosaic",
+      "blocks": {
+        "1654861849b87d9009-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/IMG_1555.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "",
+            "link": ""
+          }
+        },
+        "1654861849b87d9009-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/guides_course-63.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "",
+            "link": ""
+          }
+        },
+        "1654861849b87d9009-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Karongwe_early_morning_with_Wesley_Cragg_Christoff_Els-4.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "",
+            "link": ""
+          }
+        },
+        "1654861849b87d9009-3": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "1654861849b87d9009-4": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "1654861849b87d9009-0",
+        "1654861849b87d9009-1",
+        "1654861849b87d9009-2",
+        "1654861849b87d9009-3",
+        "1654861849b87d9009-4"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    },
+    "1654863464fed5cad4": {
+      "type": "newsletter",
+      "settings": {
+        "title": "Newsletter",
+        "content": "<p>Get a heads-up on exciting trips, in-store specials and other fishing news.</p>",
+        "background": "#e7e2de",
+        "text": "#000000"
+      }
+    },
+    "promotion_list_gG9rnN": {
+      "type": "promotion-list",
+      "settings": {
+        "expand_items": false,
+        "section_size": "medium",
+        "stack_mobile": false
+      }
+    },
+    "promotion_list_mBjXxm": {
+      "type": "promotion-list",
+      "settings": {
+        "expand_items": false,
+        "section_size": "medium",
+        "stack_mobile": false
+      }
+    }
+  },
+  "order": [
+    "16548618436e5a877b",
+    "main",
+    "promotion_list_rbPXjb",
+    "promotion_list_iJD8gW",
+    "1654857501604e1173",
+    "video_3QGL9G",
+    "1654861849f15eb144",
+    "1654863464fed5cad4",
+    "promotion_list_gG9rnN",
+    "promotion_list_mBjXxm"
+  ]
+}

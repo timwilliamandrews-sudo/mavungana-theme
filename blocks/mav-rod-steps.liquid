@@ -1,0 +1,24 @@
+{%- comment -%}Holds the finder's steps. Each step block renders its own tab and panel.{%- endcomment -%}
+<div class="mav-rf-steps" {{ block.shopify_attributes }}>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "Finder steps",
+  "blocks": [
+    { "type": "mav-rod-step" }
+  ],
+  "settings": [],
+  "presets": [
+    {
+      "name": "Finder steps",
+      "blocks": [
+        { "type": "mav-rod-step", "settings": { "questions": "tempo,application" } },
+        { "type": "mav-rod-step", "settings": { "questions": "species" } },
+        { "type": "mav-rod-step", "settings": { "questions": "destination" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

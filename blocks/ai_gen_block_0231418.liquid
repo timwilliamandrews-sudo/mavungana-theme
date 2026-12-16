@@ -1,0 +1,877 @@
+{% doc %}
+  @prompt
+    Enhance the compact customer reviews scroller section to include customer photo upload functionality. Add an image field for each review block that allows uploading customer photos. If no photo is provided, display customer initials as a fallback. Maintain the compact design with expandable "read more" functionality while incorporating the customer photos in an attractive layout within each review card.
+
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-review-scroller-{{ ai_gen_id }} {
+    position: relative;
+    overflow: hidden;
+    padding: {{ block.settings.section_padding }}px 0;
+    background-color: {{ block.settings.background_color }};
+  }
+
+  .ai-review-scroller__header-{{ ai_gen_id }} {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .ai-review-scroller__title-{{ ai_gen_id }} {
+    color: {{ block.settings.title_color }};
+    font-size: {{ block.settings.title_size }}px;
+    margin: 0 0 10px;
+    font-weight: 600;
+  }
+
+  .ai-review-scroller__subtitle-{{ ai_gen_id }} {
+    color: {{ block.settings.subtitle_color }};
+    font-size: {{ block.settings.subtitle_size }}px;
+    margin: 0;}
+
+  .ai-review-scroller__container-{{ ai_gen_id }} {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .ai-review-scroller__track-{{ ai_gen_id }} {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding-bottom: 10px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .ai-review-scroller__track-{{ ai_gen_id }}::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ai-review-card-{{ ai_gen_id }} {
+    flex: 0 0 {{ block.settings.card_width }}px;
+    background-color: {{ block.settings.card_background }};
+    border-radius: {{ block.settings.card_border_radius }}px;
+    padding:24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid {{ block.settings.card_border_color }};
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .ai-review-card-{{ ai_gen_id }}:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  }
+
+  .ai-review-card__header-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .ai-review-card__avatar-{{ ai_gen_id }} {
+    width: {{ block.settings.avatar_size }}px;
+    height: {{ block.settings.avatar_size }}px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;background-color: {{ block.settings.avatar_fallback_bg }};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-review-card__avatar-image-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ai-review-card__initials-{{ ai_gen_id }} {
+    color: {{ block.settings.avatar_fallback_text }};
+    font-size: {{ block.settings.avatar_size | divided_by: 2.5 }}px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .ai-review-card__customer-info-{{ ai_gen_id }} {
+    flex-grow: 1;
+  }
+
+  .ai-review-card__name-{{ ai_gen_id }} {
+    color: {{ block.settings.name_color }};
+    font-size: {{ block.settings.name_size }}px;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+
+  .ai-review-card__date-{{ ai_gen_id }} {
+    color: {{ block.settings.date_color }};
+    font-size: {{ block.settings.date_size }}px;
+    margin: 0;
+  }
+
+  .ai-review-card__rating-{{ ai_gen_id }} {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 12px;
+  }
+
+  .ai-review-card__star-{{ ai_gen_id }} {
+    width: {{ block.settings.star_size }}px;
+    height: {{ block.settings.star_size }}px;
+    color: {{ block.settings.star_color }};}
+
+  .ai-review-card__star--empty-{{ ai_gen_id }} {
+    color: {{ block.settings.star_empty_color }};
+  }
+
+  .ai-review-card__content-{{ ai_gen_id }} {
+    color: {{ block.settings.review_text_color }};
+    font-size: {{ block.settings.review_text_size }}px;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .ai-review-card__content--truncated-{{ ai_gen_id }} {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .ai-review-card__toggle-{{ ai_gen_id }} {
+    background: none;
+    border: none;
+    color: {{ block.settings.read_more_color }};
+    font-size: {{ block.settings.review_text_size }}px;
+    cursor: pointer;
+    padding: 0;
+    margin-top: 8px;
+    text-decoration: underline;
+  }
+
+  .ai-review-card__toggle-{{ ai_gen_id }}:hover {
+    opacity: 0.8;
+  }
+
+  .ai-review-scroller__navigation-{{ ai_gen_id }} {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .ai-review-scroller__nav-button-{{ ai_gen_id }} {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: {{ block.settings.nav_button_bg }};
+    border: 1px solid {{ block.settings.nav_button_border }};
+    color: {{ block.settings.nav_button_color }};
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;}
+
+  .ai-review-scroller__nav-button-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.nav_button_hover_bg }};
+    color: {{ block.settings.nav_button_hover_color }};
+  }
+
+  .ai-review-scroller__nav-button-{{ ai_gen_id }}:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .ai-review-scroller__empty-state-{{ ai_gen_id }} {
+    text-align: center;
+    padding: 60px 20px;
+    color: {{ block.settings.subtitle_color }};
+  }
+
+  .ai-review-scroller__empty-icon-{{ ai_gen_id }} {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    opacity: 0.5;
+  }
+
+  @media screen and (max-width: 768px) {
+    .ai-review-card-{{ ai_gen_id }} {
+      flex: 0 0 280px;
+      padding: 20px;
+    }
+
+    .ai-review-card__header-{{ ai_gen_id }} {
+      gap: 10px;
+    }
+
+    .ai-review-card__avatar-{{ ai_gen_id }} {
+      width: {{ block.settings.avatar_size | times: 0.8 }}px;
+      height: {{ block.settings.avatar_size | times: 0.8 }}px;
+    }
+
+    .ai-review-card__initials-{{ ai_gen_id }} {
+      font-size: {{ block.settings.avatar_size | times: 0.8 | divided_by: 2.5 }}px;
+    }
+  }
+{% endstyle %}<customer-reviews-scroller-{{ ai_gen_id }}
+  class="ai-review-scroller-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-review-scroller__container-{{ ai_gen_id }}">
+    {% if block.settings.title != blank or block.settings.subtitle != blank %}
+      <div class="ai-review-scroller__header-{{ ai_gen_id }}">
+        {% if block.settings.title != blank %}
+          <h2 class="ai-review-scroller__title-{{ ai_gen_id }}">{{ block.settings.title }}</h2>
+        {% endif %}
+        {% if block.settings.subtitle != blank %}
+          <p class="ai-review-scroller__subtitle-{{ ai_gen_id }}">{{ block.settings.subtitle }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% assign has_reviews = false %}
+    {% for i in (1..6) %}
+      {% assign name_key = 'review_' | append: i | append: '_name' %}
+      {% assign review_key = 'review_' | append: i | append: '_text' %}
+      {% if block.settings[name_key] != blank and block.settings[review_key] != blank %}
+        {% assign has_reviews = true %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+
+    {% if has_reviews %}
+      <div class="ai-review-scroller__track-{{ ai_gen_id }}" data-track>
+        {% for i in (1..6) %}
+          {% liquid
+            assign name_key = 'review_' | append: i | append: '_name'
+            assign review_key = 'review_' | append: i | append: '_text'
+            assign rating_key = 'review_' | append: i | append: '_rating'
+            assign date_key = 'review_' | append: i | append: '_date'
+            assign photo_key = 'review_' | append: i | append: '_photo'
+
+            assign customer_name = block.settings[name_key]
+            assign review_text = block.settings[review_key]
+            assign rating = block.settings[rating_key]
+            assign review_date = block.settings[date_key]
+            assign customer_photo = block.settings[photo_key]
+          %}
+
+          {% if customer_name != blank and review_text != blank %}
+            <div class="ai-review-card-{{ ai_gen_id }}">
+              <div class="ai-review-card__header-{{ ai_gen_id }}">
+                <div class="ai-review-card__avatar-{{ ai_gen_id }}">
+                  {% if customer_photo != blank %}
+                    <img
+                      src="{{ customer_photo | image_url: width: 100}}"
+                      alt="{{ customer_name | escape }}"
+                      class="ai-review-card__avatar-image-{{ ai_gen_id }}"
+                      loading="lazy"
+                      width="100"
+                      height="100"
+                    >
+                  {% else %}
+                    {% assign initials = customer_name | split: ' ' | map: 'first' | join: '' | slice: 0, 2 %}
+                    <span class="ai-review-card__initials-{{ ai_gen_id }}">{{ initials }}</span>
+                  {% endif %}
+                </div>
+                <div class="ai-review-card__customer-info-{{ ai_gen_id }}">
+                  <h3 class="ai-review-card__name-{{ ai_gen_id }}">{{ customer_name }}</h3>
+                  {% if review_date != blank %}
+                    <p class="ai-review-card__date-{{ ai_gen_id }}">{{ review_date }}</p>
+                  {% endif %}
+                </div>
+              </div>
+
+              <div class="ai-review-card__rating-{{ ai_gen_id }}">
+                {% for star in (1..5) %}
+                  <svg
+                    class="ai-review-card__star-{{ ai_gen_id }} {% if star > rating %}ai-review-card__star--empty-{{ ai_gen_id }}{% endif %}"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                {% endfor %}
+              </div>
+
+              <div class="ai-review-card__content-wrapper-{{ ai_gen_id }}">
+                {% assign word_count = review_text | split: ' ' | size %}
+                {% if word_count > block.settings.truncate_words %}
+                  <p class="ai-review-card__content-{{ ai_gen_id }} ai-review-card__content--truncated-{{ ai_gen_id }}" data-content>
+                    {{ review_text }}
+                  </p>
+                <button class="ai-review-card__toggle-{{ ai_gen_id }}" data-toggle>
+                    Read more
+                  </button>
+                {% else %}
+                  <p class="ai-review-card__content-{{ ai_gen_id }}">{{ review_text }}</p>
+                {% endif %}
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <div class="ai-review-scroller__navigation-{{ ai_gen_id }}">
+        <button class="ai-review-scroller__nav-button-{{ ai_gen_id }}" data-prev aria-label="Previous reviews">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15,18 9,12 15,6"></polyline>
+          </svg>
+        </button>
+        <button class="ai-review-scroller__nav-button-{{ ai_gen_id }}" data-next aria-label="Next reviews">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9,18 15,12 9,6"></polyline>
+          </svg>
+        </button>
+      </div>
+    {% else %}
+      <div class="ai-review-scroller__empty-state-{{ ai_gen_id }}">
+        <div class="ai-review-scroller__empty-icon-{{ ai_gen_id }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </div>
+        <h3>No reviews yet</h3>
+        <p>Add customer reviews to showcase social proof and build trust with potential buyers.</p>
+      </div>
+    {% endif %}
+  </div>
+</customer-reviews-scroller-{{ ai_gen_id }}><script>
+  (function() {
+    class CustomerReviewsScroller{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.track = this.querySelector('[data-track]');
+        this.prevButton = this.querySelector('[data-prev]');
+        this.nextButton = this.querySelector('[data-next]');
+        this.toggleButtons = this.querySelectorAll('[data-toggle]');
+      }
+
+      connectedCallback() {
+        this.setupScrolling();
+        this.setupReadMore();
+        this.updateNavigationButtons();
+      }
+
+      setupScrolling() {
+        if (!this.track || !this.prevButton || !this.nextButton) return;
+
+        this.prevButton.addEventListener('click', () => {
+          this.track.scrollBy({ left: -320, behavior: 'smooth' });
+        });
+
+        this.nextButton.addEventListener('click', () => {
+          this.track.scrollBy({ left: 320, behavior: 'smooth' });
+        });
+
+        this.track.addEventListener('scroll', () => {
+          this.updateNavigationButtons();
+        });
+      }
+
+      setupReadMore() {
+        this.toggleButtons.forEach(button => {
+          button.addEventListener('click', () => {
+            const content = button.previousElementSibling;
+            const isExpanded = !content.classList.contains('ai-review-card__content--truncated-{{ ai_gen_id }}');
+
+            if (isExpanded) {
+              content.classList.add('ai-review-card__content--truncated-{{ ai_gen_id }}');
+              button.textContent = 'Read more';
+            } else {
+              content.classList.remove('ai-review-card__content--truncated-{{ ai_gen_id }}');
+              button.textContent = 'Read less';
+            }
+          });
+        });
+      }
+
+      updateNavigationButtons() {
+        if (!this.track || !this.prevButton || !this.nextButton) return;
+
+        const { scrollLeft, scrollWidth, clientWidth } = this.track;
+        this.prevButton.disabled = scrollLeft <= 0;
+        this.nextButton.disabled = scrollLeft >= scrollWidth - clientWidth - 1;
+      }
+    }
+
+    customElements.define('customer-reviews-scroller-{{ ai_gen_id }}', CustomerReviewsScroller{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Customer reviews scroller",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "What our customers say"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Real reviews from real customers"
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "label": "Section padding",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Card style"
+    },
+    {
+      "type": "range",
+      "id": "card_width",
+      "min": 250,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "label": "Card width",
+      "default": 320
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Card border radius",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "truncate_words",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "label": "Words before truncation",
+      "default": 25
+    },
+    {
+      "type": "header",
+      "content": "Avatar style"
+    },
+    {
+      "type": "range",
+      "id": "avatar_size",
+      "min": 30,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Avatar size",
+      "default": 48
+    },
+    {
+      "type": "color",
+      "id": "avatar_fallback_bg",
+      "label": "Fallback background",
+      "default": "#e0e0e0"
+    },
+    {
+      "type": "color",
+      "id": "avatar_fallback_text",
+      "label": "Fallback text",
+      "default": "#666666"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 20,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Title size",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtitle size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "name_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Customer name size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "date_size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "label": "Date size",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "review_text_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Review text size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "star_size",
+      "min": 12,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Star size",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card border",
+      "default": "#e0e0e0"
+    },
+    {
+      "type": "color",
+      "id": "name_color",
+      "label": "Customer name",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "date_color",
+      "label": "Date",
+      "default": "#999999"
+    },
+    {
+      "type": "color",
+      "id": "review_text_color",
+      "label": "Review text",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star",
+      "default": "#ffd700"
+    },
+    {
+      "type": "color",
+      "id": "star_empty_color",
+      "label": "Empty star",
+      "default": "#e0e0e0"
+    },
+    {
+      "type": "color",
+      "id": "read_more_color",
+      "label": "Read more link",
+      "default": "#0066cc"
+    },
+    {
+      "type": "color",
+      "id": "nav_button_bg",
+      "label": "Navigation background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "nav_button_border",
+      "label": "Navigation border",
+      "default": "#e0e0e0"
+    },
+    {
+      "type": "color",
+      "id": "nav_button_color",
+      "label": "Navigation icon",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "nav_button_hover_bg",
+      "label": "Navigation hover background",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "color",
+      "id": "nav_button_hover_color",
+      "label": "Navigation hover icon",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Review1"
+    },
+    {
+      "type": "text",
+      "id": "review_1_name",
+      "label": "Customer name",
+      "default": "Sarah Johnson"
+    },
+    {
+      "type": "image_picker",
+      "id": "review_1_photo",
+      "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "review_1_date",
+      "label": "Review date",
+      "default": "March 15, 2024"
+    },
+    {
+      "type": "range",
+      "id": "review_1_rating",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "label": "Rating",
+      "default": 5
+    },
+    {
+      "type": "textarea",
+      "id": "review_1_text",
+      "label": "Review text",
+      "default": "Absolutely love this product! The quality exceeded my expectations and the customer service was fantastic. I've already recommended it to all my friends and family. Will definitely be purchasing again soon."
+    },
+    {
+      "type": "header",
+      "content": "Review 2"
+    },
+    {
+      "type": "text",
+      "id": "review_2_name",
+      "label": "Customer name",
+      "default": "Michael Chen"
+    },
+    {
+      "type": "image_picker",
+      "id": "review_2_photo",
+      "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "review_2_date",
+      "label": "Review date",
+      "default": "March 12, 2024"
+    },
+    {
+      "type": "range",
+      "id": "review_2_rating",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "label": "Rating",
+      "default": 5
+    },
+    {
+      "type": "textarea",
+      "id": "review_2_text",
+      "label": "Review text",
+      "default": "Great value for money. Fast shipping and excellent packaging. The product works exactly as described and I'm very satisfied with my purchase."
+    },
+    {
+      "type": "header",
+      "content": "Review 3"
+    },
+    {
+      "type": "text",
+      "id": "review_3_name",
+      "label": "Customer name",
+      "default": "Emma Rodriguez"
+    },
+    {
+      "type": "image_picker",
+      "id": "review_3_photo",
+      "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "review_3_date",
+      "label": "Review date",
+      "default": "March 10, 2024"
+    },
+    {
+      "type": "range",
+      "id": "review_3_rating",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "label": "Rating",
+      "default": 4
+    },
+    {
+      "type": "textarea",
+      "id": "review_3_text",
+      "label": "Review text",
+      "default": "Really impressed with the quality and design. It's exactly what I was looking for and arrived much faster than expected."
+    },
+    {
+      "type": "header",
+      "content": "Review 4"
+    },
+    {
+      "type": "text",
+      "id": "review_4_name",
+      "label": "Customer name"
+    },
+    {
+      "type": "image_picker",
+      "id": "review_4_photo",
+      "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "review_4_date",
+      "label": "Review date"
+    },
+    {
+      "type": "range",
+      "id": "review_4_rating",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "label": "Rating",
+      "default": 5
+    },
+    {
+      "type": "textarea",
+      "id": "review_4_text",
+      "label": "Review text"
+    },
+    {
+      "type": "header",
+      "content": "Review 5"
+    },
+    {
+      "type": "text",
+      "id": "review_5_name",
+      "label": "Customer name"
+    },
+    {
+      "type": "image_picker",
+      "id": "review_5_photo",
+      "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "review_5_date",
+      "label": "Review date"
+    },
+    {
+      "type": "range",
+      "id": "review_5_rating",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "label": "Rating",
+      "default": 5
+    },
+    {
+      "type": "textarea",
+      "id": "review_5_text",
+      "label": "Review text"
+    },
+    {
+      "type": "header",
+      "content": "Review 6"
+    },
+    {
+      "type": "text",
+      "id": "review_6_name",
+      "label": "Customer name"
+    },
+    {
+      "type": "image_picker",
+      "id": "review_6_photo",
+      "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "review_6_date",
+      "label": "Review date"
+    },
+    {
+      "type": "range",
+      "id": "review_6_rating",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "label": "Rating",
+      "default": 5
+    },
+    {
+      "type": "textarea",
+      "id": "review_6_text",
+      "label": "Review text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Customer reviews scroller"
+    }
+  ]
+}
+{% endschema %}

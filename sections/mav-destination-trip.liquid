@@ -1,0 +1,199 @@
+{%- comment -%}
+  Destination trip + reading: guided trip card (Destination -> trip_summary, trip_facts, trip_link, brochure),
+  articles from a blog with the Destination's tag (blog, article_tag), and the Destination's video (video_url).
+  The YouTube player only loads when the visitor presses play.
+{%- endcomment -%}
+{%- liquid
+  assign destination = page.metafields.custom.destination.value
+  assign destination_name = destination.name.value | default: page.title
+
+  assign card_heading = section.settings.card_heading | replace: '[destination]', destination_name
+  assign reads_heading = section.settings.reads_heading | replace: '[destination]', destination_name
+  assign video_heading = section.settings.video_heading | replace: '[destination]', destination_name
+
+  assign summary = destination.trip_summary.value
+  assign trip_facts = destination.trip_facts.value
+  assign trip_link = destination.trip_link.value | default: section.settings.fallback_link
+  assign brochure = destination.brochure.value
+
+  assign blog_handle = destination.blog.value | default: section.settings.blog.handle | strip
+  assign tag = destination.article_tag.value | strip | handleize
+  assign articles_shown = 0
+
+  assign video_url = destination.video_url.value | strip
+  assign video_id = ''
+  if video_url contains 'youtu.be/'
+    assign video_id = video_url | split: 'youtu.be/' | last | split: '?' | first
+  elsif video_url contains 'v='
+    assign video_id = video_url | split: 'v=' | last | split: '&' | first
+  elsif video_url contains '/embed/'
+    assign video_id = video_url | split: '/embed/' | last | split: '?' | first
+  endif
+
+  assign has_card = false
+  if summary != blank or trip_facts != blank
+    assign has_card = true
+  endif
+-%}
+
+{%- capture reads -%}
+  {%- if blog_handle != blank and tag != blank -%}
+    {%- for article in blogs[blog_handle].articles -%}
+      {%- assign tagged = false -%}
+      {%- for t in article.tags -%}
+        {%- assign t_handle = t | handleize -%}
+        {%- if t_handle == tag -%}{%- assign tagged = true -%}{%- endif -%}
+      {%- endfor -%}
+      {%- unless tagged -%}{%- continue -%}{%- endunless -%}
+      {%- assign articles_shown = articles_shown | plus: 1 -%}
+      {%- assign words = article.content | strip_html | split: ' ' | size -%}
+      {%- assign minutes = words | divided_by: 200 | at_least: 1 -%}
+      <li>
+        <a class="mav-read" href="{{ article.url }}">
+          <span class="mav-read__tag">{{ article.published_at | date: '%Y' }}</span>
+          <span>
+            <b class="mav-read__title">{{ article.title | escape }}</b>
+            <span class="mav-read__meta">{{ article.published_at | date: '%-d %b %Y' }} · {{ section.settings.read_time | replace: '[minutes]', minutes | escape }}</span>
+          </span>
+        </a>
+      </li>
+      {%- if articles_shown >= section.settings.articles_limit -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- if has_card or articles_shown > 0 or video_id != blank or request.design_mode -%}
+  {{ 'mav-destination.css' | asset_url | stylesheet_tag }}
+
+  <div
+    class="mav mav--{{ section.settings.style }} mav-section mav-trip"
+    style="--mav-pad-top: {{ section.settings.padding_top }}px; --mav-pad-bottom: {{ section.settings.padding_bottom }}px;"
+  >
+    <div class="mav-wrap">
+      <div class="mav-trip__grid{% unless has_card and articles_shown > 0 %} mav-trip__grid--single{% endunless %}">
+        {%- if has_card -%}
+          <div class="mav-trip__card mav--river">
+            {%- if section.settings.card_eyebrow != blank -%}<p class="mav-eyebrow">{{ section.settings.card_eyebrow | escape }}</p>{%- endif -%}
+            <h2 class="mav-trip__title">{{ card_heading | escape }}</h2>
+            {%- if summary != blank -%}<p class="mav-trip__summary">{{ summary | escape | newline_to_br }}</p>{%- endif -%}
+            {%- if trip_facts != blank -%}
+              <dl class="mav-trip__facts">
+                {%- for fact in trip_facts -%}
+                  <div><dt>{{ fact.label.value | escape }}</dt><dd>{{ fact.value.value | escape }}</dd></div>
+                {%- endfor -%}
+              </dl>
+            {%- endif -%}
+            <div class="mav-trip__actions">
+              {%- if trip_link != blank and section.settings.button_label != blank -%}
+                <a class="mav-btn" href="{{ trip_link }}">{{ section.settings.button_label | escape }}</a>
+              {%- endif -%}
+              {%- if brochure and section.settings.brochure_label != blank -%}
+                <a class="mav-trip__brochure" href="{{ brochure.url }}" target="_blank" rel="noopener">{{ section.settings.brochure_label | escape }}</a>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if articles_shown > 0 -%}
+          <div class="mav-reads">
+            {%- if reads_heading != blank -%}<h2 class="mav-eyebrow mav-reads__heading">{{ reads_heading | escape }}</h2>{%- endif -%}
+            <ul class="mav-reads__list" role="list">{{ reads }}</ul>
+            {%- if section.settings.all_label != blank -%}
+              <a class="mav-card__view" href="{{ blogs[blog_handle].url }}/tagged/{{ tag }}">{{ section.settings.all_label | escape }} →</a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_video and video_id != blank -%}
+        <div class="mav-video">
+          {%- if video_heading != blank -%}<h2 class="mav-heading mav-heading--md mav-heading--upper">{{ video_heading | escape }}</h2>{%- endif -%}
+          <div class="mav-video__frame" data-mav-video="{{ video_id | escape }}">
+            <a class="mav-video__poster" href="https://www.youtube.com/watch?v={{ video_id | escape }}" target="_blank" rel="noopener">
+              {%- # theme-check-disable RemoteAsset -%}
+              <img src="https://i.ytimg.com/vi/{{ video_id | escape }}/hqdefault.jpg" alt="{{ video_heading | default: section.settings.play_label | escape }}" loading="lazy" width="480" height="360">
+              {%- # theme-check-enable RemoteAsset -%}
+              <span class="mav-video__play"><span class="mav-visually-hidden">{{ section.settings.play_label | escape }}</span></span>
+            </a>
+          </div>
+        </div>
+        <script>
+          document.querySelectorAll('[data-mav-video]').forEach((frame) => {
+            if (frame.dataset.ready) return;
+            frame.dataset.ready = 'true';
+            frame.querySelector('a').addEventListener('click', (event) => {
+              event.preventDefault();
+              const iframe = document.createElement('iframe');
+              iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(frame.dataset.mavVideo)}?autoplay=1&rel=0`;
+              iframe.title = {{ video_heading | default: section.settings.play_label | json }};
+              iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+              iframe.allowFullscreen = true;
+              frame.replaceChildren(iframe);
+            });
+          });
+        </script>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Mav destination trip",
+  "tag": "section",
+  "class": "shopify-section--mav-destination-trip",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Uses the page's Destination: trip_summary, trip_facts, trip_link, brochure, blog, article_tag and video_url. [destination] is replaced by the Destination name."
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Background",
+      "options": [
+        { "value": "surface", "label": "Light" },
+        { "value": "muted", "label": "Muted" }
+      ],
+      "default": "muted"
+    },
+    {
+      "type": "header",
+      "content": "Trip card"
+    },
+    { "type": "text", "id": "card_eyebrow", "label": "Label", "default": "Mavungana guided trip" },
+    { "type": "text", "id": "card_heading", "label": "Heading", "default": "[destination] guided trip" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Enquire now" },
+    { "type": "url", "id": "fallback_link", "label": "Button link when the Destination has no trip_link" },
+    { "type": "text", "id": "brochure_label", "label": "Brochure link", "default": "Download the trip brochure (PDF)" },
+    {
+      "type": "header",
+      "content": "Reading"
+    },
+    { "type": "text", "id": "reads_heading", "label": "Heading", "default": "From Guides Corner" },
+    { "type": "blog", "id": "blog", "label": "Blog when the Destination has none" },
+    { "type": "range", "id": "articles_limit", "label": "Articles shown", "min": 1, "max": 8, "step": 1, "default": 4 },
+    { "type": "text", "id": "read_time", "label": "Reading time", "info": "[minutes] is replaced by the estimate.", "default": "[minutes] min read" },
+    { "type": "text", "id": "all_label", "label": "All articles link", "default": "All reports" },
+    {
+      "type": "header",
+      "content": "Video"
+    },
+    { "type": "checkbox", "id": "show_video", "label": "Show video", "default": true },
+    { "type": "text", "id": "video_heading", "label": "Heading", "default": "Watch: fishing [destination]" },
+    { "type": "text", "id": "play_label", "label": "Play button for screen readers", "default": "Play video" },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 }
+  ],
+  "presets": [
+    {
+      "name": "Mav destination trip",
+      "category": "Mavungana"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,19 @@
+{%- comment -%}Sale label and image of a rod or reel card, in Warehouse's product-item markup. Accepts: product.{%- endcomment -%}
+{%- if settings.show_discount and product.price < product.compare_at_price -%}
+  <div class="product-item__label-list">
+    {%- if settings.discount_mode == 'percentage' -%}
+      {%- assign savings = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round | append: '%' -%}
+    {%- else -%}
+      {%- capture savings -%}<span>{{ product.compare_at_price | minus: product.price | money }}</span>{%- endcapture -%}
+    {%- endif -%}
+    <span class="product-label product-label--on-sale">{{ 'collection.product.discount_html' | t: savings: savings }}</span>
+  </div>
+{%- endif -%}
+
+{%- if product.featured_media -%}
+  <a href="{{ product.url }}" class="product-item__image-wrapper">
+    <div class="aspect-ratio {% if settings.product_image_size != 'natural' %}aspect-ratio--{{ settings.product_image_size }}{% endif %}" style="padding-bottom: {{ 100.0 | divided_by: product.featured_media.preview_image.aspect_ratio }}%">
+      {{- product.featured_media | image_url: width: product.featured_media.width | image_tag: loading: 'lazy', sizes: '(max-width: 699px) 50vw, 300px', widths: '200,300,400,600,800', class: 'product-item__primary-image' -}}
+    </div>
+  </a>
+{%- endif -%}

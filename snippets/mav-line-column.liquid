@@ -1,0 +1,30 @@
+{%- comment -%}
+  Water column in the guide's note: three bands, lit where the answer's densities reach.
+  Accepts: column (text, one band per line as "Top|0 to 1 m · Dries"), densities (array, may be blank).
+{%- endcomment -%}
+{%- liquid
+  assign on = '|'
+  for density in densities
+    case density
+      when 'Floating'
+        assign on = on | append: 'Top|'
+      when 'Hover', 'Intermediate'
+        assign on = on | append: 'Middle|'
+      when 'Sink tip'
+        assign on = on | append: 'Middle|Deep|'
+      when 'Sinking'
+        assign on = on | append: 'Deep|'
+    endcase
+  endfor
+  assign rows = column | newline_to_br | split: '<br />'
+-%}
+<div class="mav-rf-column" aria-hidden="true">
+  {%- for row in rows -%}
+    {%- assign band = row | split: '|' | first | strip -%}
+    {%- assign needle = '|' | append: band | append: '|' -%}
+    <div class="mav-rf-column__band mav-rf-column__band--{{ forloop.index }}{% if on contains needle %} is-on{% endif %}">
+      <span class="mav-rf-column__name">{{ band | escape }}</span>
+      <span>{{ row | split: '|' | last | strip | escape }}</span>
+    </div>
+  {%- endfor -%}
+</div>

@@ -1,0 +1,316 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intro": {
+      "type": "mav-rod-intro",
+      "blocks": {
+        "title": {
+          "type": "mav-rod-title",
+          "settings": {
+            "count_text": "[count] lines"
+          }
+        },
+        "heading": {
+          "type": "mav-heading",
+          "settings": {
+            "text": "The line puts the fly where the fish are",
+            "fallback": "none",
+            "highlight": "where the fish are",
+            "tag": "h2",
+            "size": "xl",
+            "uppercase": false
+          }
+        },
+        "lede": {
+          "type": "mav-text",
+          "settings": {
+            "text": "<p>The rod casts the line, not the fly. Pick the right one and your fly lands softly on a trout's nose, hangs in the middle of a dam, or gets down to a tigerfish holding deep in a Zambezi channel. Three questions narrow a wall of boxes down to the few that suit you.</p>",
+            "fallback": "none",
+            "style": "lede"
+          }
+        },
+        "pillars": {
+          "type": "mav-rod-pillars",
+          "settings": {},
+          "blocks": {
+            "rod": {
+              "type": "mav-rod-pillar",
+              "settings": {
+                "title": "Your rod's weight",
+                "text": "<p>Line weight is the one number that has to match. A 6 wt rod wants a 6 wt line. Go a size heavier only if you know you like a slower, shorter-range feel.</p>",
+                "sets": "Sets: Line weight"
+              }
+            },
+            "water": {
+              "type": "mav-rod-pillar",
+              "settings": {
+                "title": "Fresh or salt, warm or cool",
+                "text": "<p>Water temperature matters as much as salt. A trout line goes limp and sticky on the Zambezi in summer; a tropical line coils like a phone cord on a cold Highveld morning.</p>",
+                "sets": "Sets: Water · Coating"
+              }
+            },
+            "depth": {
+              "type": "mav-rod-pillar",
+              "settings": {
+                "title": "Where and how deep",
+                "text": "<p>Top, middle or deep. Tell us if it's a river, a dam, a deep lake or the sea and how you fish it, and we'll pick floating, intermediate or a sinking line.</p>",
+                "sets": "Sets: Depth · Taper"
+              }
+            }
+          },
+          "block_order": [
+            "rod",
+            "water",
+            "depth"
+          ]
+        },
+        "cta": {
+          "type": "mav-rod-cta",
+          "settings": {
+            "finder": "line_finder_option",
+            "finder_label": "Start the 3-step line finder",
+            "results_label": "I know what I want, show all lines"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "heading",
+        "lede",
+        "pillars",
+        "cta"
+      ],
+      "settings": {
+        "show_breadcrumb": true,
+        "alignment": "left",
+        "padding_top": 0,
+        "padding_bottom": 24
+      }
+    },
+    "finder": {
+      "type": "mav-rod-finder",
+      "blocks": {
+        "eyebrow": {
+          "type": "mav-eyebrow",
+          "settings": {
+            "text": "Line finder · 3 steps · skip any step",
+            "use_destination": false
+          }
+        },
+        "heading": {
+          "type": "mav-heading",
+          "settings": {
+            "text": "Let's match your line",
+            "fallback": "none",
+            "tag": "h2",
+            "size": "lg",
+            "uppercase": false
+          }
+        },
+        "steps": {
+          "type": "mav-rod-steps",
+          "settings": {},
+          "blocks": {
+            "rod": {
+              "type": "mav-rod-step",
+              "settings": {
+                "questions": "line:weight",
+                "label": "Your rod",
+                "not_answered": "Not answered",
+                "eyebrow": "Step 1 of 3",
+                "question": "What line weight is your rod?",
+                "subtext": "It's printed on the rod just above the handle, e.g. \"9' #5\" or \"5 wt\". Match the line to it.",
+                "advice_eyebrow": "Guide's note",
+                "advice_title": "Match the number",
+                "advice_text": "<p>Line weight is a weight in grains over the first 9 m of line. It has to match the rod or the rod won't load. If your rod says 5/6, either works; take the heavier for short casts and wind.</p>",
+                "sets_label": "Sets these store filters",
+                "matching_label": "Matching lines:",
+                "back_label": "Back",
+                "skip_label": "Skip this step",
+                "next_label": "Next step",
+                "answer_style": "tiles",
+                "footnote": "<p>No rod yet? <a href=\"/collections/fly-rods\">Start with the rod finder</a> and come back.</p>"
+              }
+            },
+            "water": {
+              "type": "mav-rod-step",
+              "settings": {
+                "questions": "line:water",
+                "label": "Fresh or salt",
+                "not_answered": "Not answered",
+                "eyebrow": "Step 2 of 3",
+                "question": "What kind of water is it?",
+                "subtext": "Salt decides the core and coating; temperature decides how stiff the line is. A line made for the wrong temperature tangles or goes limp.",
+                "advice_eyebrow": "Guide's note",
+                "advice_title": "Feel the temperature",
+                "advice_text": "<p>Think about the hottest and coldest day you'll fish this line. Salt needs a salt line; heat needs a tropical coating, even on fresh water.</p>",
+                "sets_label": "Sets these store filters",
+                "matching_label": "Matching lines:",
+                "back_label": "Back",
+                "skip_label": "Skip this step",
+                "next_label": "Next step"
+              }
+            },
+            "depth": {
+              "type": "mav-rod-step",
+              "settings": {
+                "questions": "line:depth",
+                "label": "Where & how deep",
+                "not_answered": "Not answered",
+                "eyebrow": "Step 3 of 3",
+                "question": "Where will you fish it, and how deep are the fish?",
+                "subtext": "Pick the closest match. Each one sets the depth, from a floating line on top to a sinking line for the bottom of a deep lake.",
+                "advice_eyebrow": "Guide's note",
+                "advice_title": "Find the fish first",
+                "advice_text": "<p>Most anglers own one floating line and fish everything with it. Fish spend most of their day in the middle and the deep. Pick where the fish are, not where it's easiest to cast.</p>",
+                "sets_label": "Sets these store filters",
+                "matching_label": "Matching lines:",
+                "back_label": "Back",
+                "skip_label": "Skip this step",
+                "next_label": "See my lines",
+                "lead_group": true,
+                "depth_column": "Top|0 to 1 m · Dries, emergers, poppers\nMiddle|1 to 3 m · Buzzers, cruisers, weed edges\nDeep|3 m and below · Drop-offs, channels, winter fish"
+              }
+            }
+          },
+          "block_order": [
+            "rod",
+            "water",
+            "depth"
+          ]
+        }
+      },
+      "block_order": [
+        "eyebrow",
+        "heading",
+        "steps"
+      ],
+      "settings": {
+        "finder": "line_finder_option",
+        "reset_label": "Start over",
+        "conflict_note": "[answer] needs a different [filter] to your earlier answer, so we've gone with [answer].",
+        "light_rod_note": "A [weight] wt rod is light for [fish]. We've matched the line to your rod, but have a look at the rod finder too.",
+        "brief_eyebrow": "Your line brief",
+        "brief_button": "See matching lines ([count])",
+        "brief_backing": "[backing]",
+        "padding_top": 16,
+        "padding_bottom": 24
+      }
+    },
+    "results": {
+      "type": "mav-rod-results",
+      "settings": {
+        "hidden_filters": "Product type, Size, Weight",
+        "guide_legend": "set by the line finder",
+        "count_text": "[count] of [total] lines",
+        "card_style": "line",
+        "card_button": "Choose weight",
+        "card_button_fit": "Choose this line",
+        "salt_label": "Salt",
+        "fresh_label": "Fresh",
+        "empty_title": "No line ticks every box",
+        "empty_text": "That combination isn't in stock right now. Loosen one filter, or ask a guide and we'll find or order the right line.",
+        "ask_link": "/pages/contact",
+        "products_per_page": 48
+      }
+    },
+    "setup": {
+      "type": "mav-rod-setup",
+      "blocks": {
+        "leaders": {
+          "type": "mav-rod-setup-item",
+          "settings": {
+            "title": "Leaders & tippet",
+            "text": "<p>Tapered mono leaders turn over a dry fly and float with the line; short fluorocarbon leaders sink with it and keep the fly at depth.</p>",
+            "eyebrow": "Complete the setup",
+            "link_label": "Shop leaders",
+            "link": "/collections/leaders-and-tippet"
+          }
+        },
+        "backing": {
+          "type": "mav-rod-setup-item",
+          "settings": {
+            "title": "Backing",
+            "text": "<p>Every line sits on backing.</p>",
+            "link_label": "Shop backing",
+            "link": "/collections/backing-and-accessories"
+          }
+        },
+        "spools": {
+          "type": "mav-rod-setup-item",
+          "settings": {
+            "title": "Spare spools",
+            "text": "<p>Keep a floating and a sinking line ready on one reel and swap on the bank. Many reels list a spare spool as a size on the product page.</p>",
+            "link_label": "Shop reels",
+            "link": "/collections/reels-1"
+          }
+        }
+      },
+      "block_order": [
+        "leaders",
+        "backing",
+        "spools"
+      ],
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 32
+      }
+    },
+    "cta": {
+      "type": "mav-rod-cta",
+      "blocks": {
+        "heading": {
+          "type": "mav-heading",
+          "settings": {
+            "text": "Not sure which sink rate?",
+            "fallback": "none",
+            "tag": "h2",
+            "size": "md",
+            "uppercase": false
+          }
+        },
+        "text": {
+          "type": "mav-text",
+          "settings": {
+            "text": "<p>Tell us your rod, the water and what the fish are doing. A guide will tell you which line, which sink rate and whether a spare spool makes more sense than a second reel.</p>",
+            "fallback": "none",
+            "style": "small"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text"
+      ],
+      "settings": {
+        "button_label": "Ask a guide",
+        "button_link": "/pages/contact",
+        "padding_top": 0,
+        "padding_bottom": 40
+      }
+    },
+    "recently-viewed-products": {
+      "type": "recently-viewed-products",
+      "settings": {
+        "title": "Recently viewed",
+        "show_quick_buy": false
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "finder",
+    "results",
+    "setup",
+    "cta",
+    "recently-viewed-products"
+  ]
+}

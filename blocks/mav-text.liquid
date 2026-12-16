@@ -1,0 +1,59 @@
+{%- comment -%}
+  Text in the Mavungana serif. Blank text falls back to a Destination field.
+{%- endcomment -%}
+{%- liquid
+  assign text = block.settings.text
+  if text == blank and block.settings.fallback != 'none'
+    assign destination = page.metafields.custom.destination.value
+    if destination
+      assign fallback_text = destination[block.settings.fallback].value
+      if fallback_text != blank
+        assign text = fallback_text | escape | newline_to_br | prepend: '<p>' | append: '</p>'
+      endif
+    endif
+  endif
+-%}
+{%- if text != blank -%}
+  <div class="mav-text mav-text--{{ block.settings.style }}" {{ block.shopify_attributes }}>{{ text }}</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Mavungana text",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "info": "Leave blank to use the Destination field below."
+    },
+    {
+      "type": "select",
+      "id": "fallback",
+      "label": "When blank, use",
+      "options": [
+        { "value": "lede", "label": "Destination intro (lede)" },
+        { "value": "trip_summary", "label": "Destination trip summary" },
+        { "value": "none", "label": "Nothing (hide)" }
+      ],
+      "default": "lede"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "lede", "label": "Intro" },
+        { "value": "body", "label": "Body" },
+        { "value": "small", "label": "Small" }
+      ],
+      "default": "lede"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mavungana text"
+    }
+  ]
+}
+{% endschema %}

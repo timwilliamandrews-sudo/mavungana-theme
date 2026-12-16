@@ -1,0 +1,15 @@
+{%- comment -%}
+  One variant as JSON for mav-setups.js. Renders null when the variant is missing.
+  Usage: {% render 'mav-variant-json', variant: some_variant %}
+{%- endcomment -%}
+{%- if variant -%}
+  {%- liquid
+    assign title = variant.product.title
+    unless variant.product.has_only_default_variant
+      assign title = title | append: ' – ' | append: variant.title
+    endunless
+  -%}
+  {"id":{{ variant.id }},"title":{{ title | json }},"price":{{ variant.price }},"available":{{ variant.available | json }},"url":{{ variant.url | json }}}
+{%- else -%}
+  null
+{%- endif -%}

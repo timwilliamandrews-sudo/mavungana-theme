@@ -1,0 +1,307 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intro": {
+      "type": "mav-rod-intro",
+      "blocks": {
+        "title": {
+          "type": "mav-rod-title",
+          "settings": {
+            "count_text": "[count] reels"
+          }
+        },
+        "heading": {
+          "type": "mav-heading",
+          "settings": {
+            "text": "A reel's job is to stop the fish",
+            "fallback": "none",
+            "highlight": "stop the fish",
+            "tag": "h2",
+            "size": "xl",
+            "uppercase": false
+          }
+        },
+        "lede": {
+          "type": "mav-text",
+          "settings": {
+            "text": "<p>On a trout stream the reel mostly holds line. Hook a tigerfish on the Zambezi or a bonefish on the Seychelles flats and it becomes the most important thing you own: the drag has to be smooth, strong and survive the water. Three questions match the right reel to your rod and your fish.</p>",
+            "fallback": "none",
+            "style": "lede"
+          }
+        },
+        "pillars": {
+          "type": "mav-rod-pillars",
+          "settings": {},
+          "blocks": {
+            "rod": {
+              "type": "mav-rod-pillar",
+              "settings": {
+                "title": "Your rod's weight",
+                "text": "<p>A reel is sized to a line weight, usually as a range like 5/6 or 7/8. Match it to your rod so the outfit balances in the hand and the spool holds the line plus enough backing.</p>",
+                "sets": "Sets: Line weight"
+              }
+            },
+            "water": {
+              "type": "mav-rod-pillar",
+              "settings": {
+                "title": "Fresh or salt",
+                "text": "<p>Salt water, sand and estuary mud destroy a drag that isn't built for them. Saltwater and brackish fishing needs a salt-safe drag and anodised, corrosion-proof parts. In fresh water you have the whole range to choose from.</p>",
+                "sets": "Sets: Water"
+              }
+            },
+            "power": {
+              "type": "mav-rod-pillar",
+              "settings": {
+                "title": "Stopping power",
+                "text": "<p>The fish decides how much drag and backing you need. A click-and-pawl reel is perfect for a 30 cm brown; a 15 kg GT needs 10 kg of smooth, sealed drag and 250 m of backing.</p>",
+                "sets": "Sets: Stopping power · backing advice"
+              }
+            }
+          },
+          "block_order": [
+            "rod",
+            "water",
+            "power"
+          ]
+        },
+        "cta": {
+          "type": "mav-rod-cta",
+          "settings": {
+            "finder": "reel_finder_option",
+            "finder_label": "Start the 3-step reel finder",
+            "results_label": "I know what I want, show all reels"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "heading",
+        "lede",
+        "pillars",
+        "cta"
+      ],
+      "settings": {
+        "show_breadcrumb": true,
+        "alignment": "left",
+        "padding_top": 0,
+        "padding_bottom": 24
+      }
+    },
+    "finder": {
+      "type": "mav-rod-finder",
+      "blocks": {
+        "eyebrow": {
+          "type": "mav-eyebrow",
+          "settings": {
+            "text": "Reel finder · 3 steps · skip any step",
+            "use_destination": false
+          }
+        },
+        "heading": {
+          "type": "mav-heading",
+          "settings": {
+            "text": "Let's match your reel",
+            "fallback": "none",
+            "tag": "h2",
+            "size": "lg",
+            "uppercase": false
+          }
+        },
+        "steps": {
+          "type": "mav-rod-steps",
+          "settings": {},
+          "blocks": {
+            "rod": {
+              "type": "mav-rod-step",
+              "settings": {
+                "questions": "weight",
+                "label": "Your rod",
+                "not_answered": "Not answered",
+                "eyebrow": "Step 1 of 3",
+                "question": "What line weight is your rod?",
+                "subtext": "It's printed on the rod just above the handle, e.g. \"9' #5\" or \"5 wt\". Reels come in size ranges, and we'll show the size of each reel that fits.",
+                "advice_eyebrow": "Guide's note",
+                "advice_title": "Balance first",
+                "advice_text": "<p>Hold the rod with the reel on it at the cork. If the tip dives or the butt drops, the outfit is out of balance and you'll feel it by lunchtime. Matching the reel size to the line weight gets you most of the way.</p>",
+                "sets_label": "Sets these store filters",
+                "matching_label": "Matching reels:",
+                "back_label": "Back",
+                "skip_label": "Skip this step",
+                "next_label": "Next step",
+                "answer_style": "tiles",
+                "footnote": "<p>No rod yet? <a href=\"/collections/fly-rods\">Start with the rod finder</a> and come back.</p>"
+              }
+            },
+            "water": {
+              "type": "mav-rod-step",
+              "settings": {
+                "questions": "water",
+                "label": "Fresh or salt",
+                "not_answered": "Not answered",
+                "eyebrow": "Step 2 of 3",
+                "question": "Where will the reel be used?",
+                "subtext": "This decides whether you need a salt-safe reel. Salt, sand and even brackish estuary water ruin the wrong drag within a season.",
+                "advice_eyebrow": "Guide's note",
+                "advice_title": "Salt changes everything",
+                "advice_text": "<p>Ask yourself if this reel will ever see salt or an estuary, even once a year. If it will, buy salt-safe now.</p>",
+                "sets_label": "Sets these store filters",
+                "matching_label": "Matching reels:",
+                "back_label": "Back",
+                "skip_label": "Skip this step",
+                "next_label": "Next step"
+              }
+            },
+            "power": {
+              "type": "mav-rod-step",
+              "settings": {
+                "questions": "power",
+                "label": "Stopping power",
+                "not_answered": "Not answered",
+                "eyebrow": "Step 3 of 3",
+                "question": "What do you need to stop?",
+                "subtext": "Pick the hardest-fighting fish you'll target with this reel. Drag and backing follow the fish's size and how far it runs.",
+                "advice_eyebrow": "Guide's note",
+                "advice_title": "The fish sets the drag",
+                "advice_text": "<p>Choose the hardest fish you'll realistically hook on this rod. More drag than you need costs weight and money; too little costs fish.</p>",
+                "sets_label": "Sets these store filters",
+                "matching_label": "Matching reels:",
+                "back_label": "Back",
+                "skip_label": "Skip this step",
+                "next_label": "See my reels"
+              }
+            }
+          },
+          "block_order": [
+            "rod",
+            "water",
+            "power"
+          ]
+        }
+      },
+      "block_order": [
+        "eyebrow",
+        "heading",
+        "steps"
+      ],
+      "settings": {
+        "finder": "reel_finder_option",
+        "reset_label": "Start over",
+        "conflict_note": "[answer] needs a different [filter] to your earlier answer, so we've gone with [answer].",
+        "light_rod_note": "A [weight] wt rod is light for [fish]. We've matched the reel to your rod, but have a look at the rod finder too.",
+        "brief_eyebrow": "Your reel brief",
+        "brief_button": "See matching reels ([count])",
+        "brief_backing": "Backing: spool [backing] under the fly line.",
+        "padding_top": 16,
+        "padding_bottom": 24
+      }
+    },
+    "results": {
+      "type": "mav-rod-results",
+      "settings": {
+        "hidden_filters": "Product type, Size, Weight",
+        "guide_legend": "set by the reel finder",
+        "count_text": "[count] of [total] reels",
+        "card_style": "reel",
+        "empty_title": "No reel ticks every box",
+        "empty_text": "That combination isn't in stock right now. Loosen one filter, or ask a guide and we'll find or order the right reel.",
+        "ask_link": "/pages/contact"
+      }
+    },
+    "setup": {
+      "type": "mav-rod-setup",
+      "blocks": {
+        "backing": {
+          "type": "mav-rod-setup-item",
+          "settings": {
+            "title": "Backing",
+            "text": "<p>Every reel needs backing under the fly line.</p>",
+            "eyebrow": "Complete the setup",
+            "link_label": "Shop backing",
+            "link": "/collections/backing-and-accessories"
+          }
+        },
+        "lines": {
+          "type": "mav-rod-setup-item",
+          "settings": {
+            "title": "Fly lines",
+            "text": "<p>Floating, intermediate and sinking lines for your rod.</p>",
+            "link_label": "Shop fly lines",
+            "link": "/collections/fly-lines"
+          }
+        },
+        "spools": {
+          "type": "mav-rod-setup-item",
+          "settings": {
+            "title": "Spare spools",
+            "text": "<p>Carry a sinking line and swap in a minute instead of buying a second reel. Many reels list a spare spool as a size on the product page.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "backing",
+        "lines",
+        "spools"
+      ],
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 32
+      }
+    },
+    "cta": {
+      "type": "mav-rod-cta",
+      "blocks": {
+        "heading": {
+          "type": "mav-heading",
+          "settings": {
+            "text": "Not sure your reel will balance your rod?",
+            "fallback": "none",
+            "tag": "h2",
+            "size": "md",
+            "uppercase": false
+          }
+        },
+        "text": {
+          "type": "mav-text",
+          "settings": {
+            "text": "<p>Send us your rod model and where you're fishing. A guide will tell you which reel, which size and how much backing, usually the same day.</p>",
+            "fallback": "none",
+            "style": "small"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text"
+      ],
+      "settings": {
+        "button_label": "Ask a guide",
+        "button_link": "/pages/contact",
+        "padding_top": 0,
+        "padding_bottom": 40
+      }
+    },
+    "recently-viewed-products": {
+      "type": "recently-viewed-products",
+      "settings": {
+        "title": "Recently viewed",
+        "show_quick_buy": false
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "finder",
+    "results",
+    "setup",
+    "cta",
+    "recently-viewed-products"
+  ]
+}

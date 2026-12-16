@@ -1,0 +1,264 @@
+{%- comment -%}
+  One step of a finder: tab, question, answer choices and the advice panel.
+  Answers are Rod, Reel or Line finder option metaobjects (see notes/data-model-*-finder.md), listed in sort_order and grouped by their `group` field. Entries are
+  matched by looping over .values: looking them up with rod_finder_option[handle] returned the wrong entry
+  after the 19th lookup on a page.
+{%- endcomment -%}
+{%- liquid
+  assign questions = block.settings.questions | remove: 'line:' | split: ','
+  assign tiles = false
+  if block.settings.answer_style == 'tiles'
+    assign tiles = true
+  endif
+
+  case block.settings.questions
+    when 'line:weight', 'line:water', 'line:depth'
+      assign finder_options = shop.metaobjects.line_finder_option.values
+    when 'weight', 'water', 'power'
+      assign finder_options = shop.metaobjects.reel_finder_option.values
+    else
+      assign finder_options = shop.metaobjects.rod_finder_option.values
+  endcase
+
+  assign sort_keys = ''
+  for option in finder_options
+    assign option_step = option.step.value | append: ''
+    if questions contains option_step
+      assign order = option.sort_order.value | default: 0 | prepend: '00000' | slice: -5, 5
+      assign sort_keys = sort_keys | append: order | append: '~' | append: option.system.handle | append: '^'
+    endif
+  endfor
+  assign sort_keys = sort_keys | split: '^' | sort
+-%}
+{%- if sort_keys.size > 0 -%}
+  {%- capture value_orders -%}
+    {%- for filter in collection.filters -%}
+      {{- filter.param_name -}}={%- render 'mav-rod-values', filter: filter -%}^
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  <button type="button" class="mav-rf-tab" data-step-tab {{ block.shopify_attributes }}>
+    <span class="mav-rf-tab__num" aria-hidden="true"></span>
+    <span class="mav-rf-tab__text">
+      <span class="mav-rf-tab__label">{{ block.settings.label | escape }}</span>
+      <span class="mav-rf-tab__answer" data-step-answer data-empty="{{ block.settings.not_answered | escape }}">{{ block.settings.not_answered | escape }}</span>
+    </span>
+  </button>
+
+  <div class="mav-rf-panel" data-step-panel{% if block.settings.lead_group %} data-lead-group{% endif %}>
+    <div class="mav-rf-panel__main">
+      {%- if block.settings.eyebrow != blank -%}
+        <p class="mav-rf-panel__eyebrow">{{ block.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h3 class="mav-rf-panel__question">{{ block.settings.question | escape }}</h3>
+      {%- if block.settings.subtext != blank -%}
+        <p class="mav-rf-panel__sub">{{ block.settings.subtext | escape }}</p>
+      {%- endif -%}
+
+      {%- assign groups = '' -%}
+      {%- for key in sort_keys -%}
+        {%- assign handle = key | split: '~' | last -%}
+        {%- for candidate in finder_options -%}
+          {%- if candidate.system.handle == handle -%}
+            {%- assign group = candidate.group.value | append: '' -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- assign groups = groups | append: group | append: '^' -%}
+      {%- endfor -%}
+      {%- assign groups = groups | split: '^' | uniq -%}
+
+      {%- for group in groups -%}
+        <div class="mav-rf-group" data-group="{{ group | escape }}">
+          {%- if group != blank -%}<p class="mav-rf-group__label">{{ group | escape }}</p>{%- endif -%}
+          <div class="mav-rf-choices{% if tiles %} mav-rf-choices--tiles{% endif %}">
+            {%- for key in sort_keys -%}
+              {%- assign handle = key | split: '~' | last -%}
+              {%- for candidate in finder_options -%}
+                {%- if candidate.system.handle == handle -%}
+                  {%- assign option = candidate -%}
+                  {%- break -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- assign option_group = option.group.value | append: '' -%}
+              {%- if option_group == group -%}
+                {%- capture option_set -%}{%- render 'mav-rod-option-set', option: option, value_orders: value_orders -%}{%- endcapture -%}
+                {%- assign answer_label = option.label.value -%}
+                {%- if tiles and option.subtitle.value != blank -%}
+                  {%- assign answer_label = answer_label | append: ' ' | append: option.subtitle.value -%}
+                {%- endif -%}
+                <button
+                  type="button"
+                  class="mav-rf-choice"
+                  data-option="{{ handle | escape }}"
+                  data-key="{{ option.step.value | escape }}"
+                  data-label="{{ answer_label | escape }}"
+                  {% if option.backing.value != blank or option.brief_note.value != blank %}data-backing="{{ option.backing.value | default: option.brief_note.value | escape }}"{% endif %}
+                  {% if option.min_rod_weight.value != blank %}data-min-weight="{{ option.min_rod_weight.value }}"{% endif %}
+                  data-set="{{ option_set | strip | escape }}"
+                  aria-pressed="false"
+                >
+                  <span class="mav-rf-choice__label">{{ option.label.value | escape }}</span>
+                  {%- if option.subtitle.value != blank -%}
+                    <span class="mav-rf-choice__sub">{{ option.subtitle.value | escape }}</span>
+                  {%- endif -%}
+                  {%- if option.depth_band.value != blank -%}
+                    <span class="mav-rf-choice__tag">{{ option.depth_band.value | escape }} · {{ option.density.value | join: ' / ' | escape }}</span>
+                  {%- endif -%}
+                </button>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endfor -%}
+
+      {%- if block.settings.footnote != blank -%}
+        <div class="mav-rf-panel__footnote">{{ block.settings.footnote }}</div>
+      {%- endif -%}
+
+      <div class="mav-rf-panel__nav">
+        <button type="button" class="mav-rf-link" data-step-back>{{ block.settings.back_label | escape }}</button>
+        <span class="mav-rf-panel__navcount">{{ block.settings.matching_label | escape }} <strong data-match-count>{{ collection.products_count }}</strong></span>
+        <span class="mav-rf-panel__spacer"></span>
+        <button type="button" class="mav-rf-link" data-step-next data-step-skip>{{ block.settings.skip_label | escape }}</button>
+        <button type="button" class="button button--primary" data-step-next data-step-continue>{{ block.settings.next_label | escape }}</button>
+      </div>
+    </div>
+
+    <aside class="mav-rf-advice" aria-live="polite">
+      <div data-advice="">
+        <p class="mav-rf-advice__eyebrow">{{ block.settings.advice_eyebrow | escape }}</p>
+        <h4 class="mav-rf-advice__title">{{ block.settings.advice_title | escape }}</h4>
+        <div class="mav-rf-advice__text">{{ block.settings.advice_text }}</div>
+        {%- if block.settings.depth_column != blank -%}
+          {%- render 'mav-line-column', column: block.settings.depth_column -%}
+        {%- endif -%}
+      </div>
+
+      {%- for key in sort_keys -%}
+        {%- assign handle = key | split: '~' | last -%}
+        {%- for candidate in finder_options -%}
+          {%- if candidate.system.handle == handle -%}
+            {%- assign option = candidate -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+        <div data-advice="{{ handle | escape }}" hidden>
+          <p class="mav-rf-advice__eyebrow">{{ block.settings.advice_eyebrow | escape }}</p>
+          {%- assign answer_label = option.label.value -%}
+          {%- if tiles and option.subtitle.value != blank -%}
+            {%- assign answer_label = answer_label | append: ' ' | append: option.subtitle.value -%}
+          {%- endif -%}
+          <h4 class="mav-rf-advice__title">{{ answer_label | escape }}</h4>
+          <div class="mav-rf-advice__text" data-advice-text>{{ option.advice.value | escape | newline_to_br }}</div>
+          {%- if option.density.value != blank and block.settings.depth_column != blank -%}
+            {%- render 'mav-line-column', column: block.settings.depth_column, densities: option.density.value -%}
+          {%- endif -%}
+          {%- if option.stopping_power.value != blank and block.settings.power_scale != blank -%}
+            {%- assign scale = block.settings.power_scale | split: ',' -%}
+            <div class="mav-rf-scale" aria-hidden="true">
+              {%- for tier in scale -%}
+                {%- assign tier_name = tier | strip -%}
+                <span{% if option.stopping_power.value contains tier_name %} class="is-on"{% endif %}>{{ tier_name | escape }}</span>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+          {%- if option.conditions.value != blank -%}
+            <dl class="mav-rf-advice__conditions">
+              {%- for condition in option.conditions.value -%}
+                {%- assign condition_label = condition | split: ':' | first -%}
+                <dt>{{ condition_label | escape }}</dt>
+                <dd>{{ condition | remove_first: condition_label | remove_first: ':' | strip | escape }}</dd>
+              {%- endfor -%}
+            </dl>
+          {%- endif -%}
+          <div class="mav-rf-advice__sets" data-advice-sets data-sets-label="{{ block.settings.sets_label | escape }}"></div>
+        </div>
+      {%- endfor -%}
+
+      <div class="mav-rf-advice__notes" data-notes></div>
+      <div class="mav-rf-advice__count">
+        <p>{{ block.settings.matching_label | escape }} <strong data-match-count>{{ collection.products_count }}</strong></p>
+        <div class="mav-rf-meter" aria-hidden="true"><span data-match-bar data-total="{{ collection.all_products_count }}"></span></div>
+      </div>
+    </aside>
+  </div>
+{%- elsif request.design_mode -%}
+  <p class="mav-rf-editor-note" {{ block.shopify_attributes }}>This step has no answers yet. Add finder option entries in Content &gt; Metaobjects.</p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Finder step",
+  "settings": [
+    {
+      "type": "select",
+      "id": "questions",
+      "label": "Answers shown in this step",
+      "info": "Answers are Rod, Reel or Line finder option entries in Content > Metaobjects.",
+      "options": [
+        { "value": "tempo,application", "label": "Casting tempo and fishing style" },
+        { "value": "species", "label": "Target species" },
+        { "value": "destination", "label": "Destination" },
+        { "value": "weight", "label": "Reel: rod line weight" },
+        { "value": "water", "label": "Reel: fresh or salt" },
+        { "value": "power", "label": "Reel: stopping power" },
+        { "value": "line:weight", "label": "Line: rod line weight" },
+        { "value": "line:water", "label": "Line: water" },
+        { "value": "line:depth", "label": "Line: where and how deep" }
+      ],
+      "default": "tempo,application"
+    },
+    {
+      "type": "select",
+      "id": "answer_style",
+      "label": "Answer layout",
+      "info": "Tiles suit short answers such as line weights.",
+      "options": [
+        { "value": "choices", "label": "Choices" },
+        { "value": "tiles", "label": "Tiles" }
+      ],
+      "default": "choices"
+    },
+    { "type": "text", "id": "label", "label": "Tab label", "default": "How you cast" },
+    { "type": "text", "id": "not_answered", "label": "Tab text before answering", "default": "Not answered" },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Step 1 of 3" },
+    { "type": "text", "id": "question", "label": "Question", "default": "How do you cast, and what will you mostly do?" },
+    { "type": "textarea", "id": "subtext", "label": "Text under the question" },
+    { "type": "richtext", "id": "footnote", "label": "Text under the answers" },
+    {
+      "type": "checkbox",
+      "id": "lead_group",
+      "label": "Put the group matching an earlier answer first",
+      "info": "For example Saltwater after a saltwater answer.",
+      "default": false
+    },
+    { "type": "header", "content": "Advice panel" },
+    { "type": "text", "id": "advice_eyebrow", "label": "Small label", "default": "Guide's note" },
+    { "type": "text", "id": "advice_title", "label": "Heading before answering", "default": "Feel decides the action" },
+    { "type": "richtext", "id": "advice_text", "label": "Text before answering" },
+    {
+      "type": "text",
+      "id": "power_scale",
+      "label": "Stopping power scale",
+      "info": "Reel answers only. Must match the Reel finder option's stopping power values, separated by commas.",
+      "default": "Light, Medium, Strong, Big game"
+    },
+    {
+      "type": "textarea",
+      "id": "depth_column",
+      "label": "Water column",
+      "info": "Line answers only. One band per line as Top|0 to 1 m · Dries. Keep the names Top, Middle and Deep. Leave blank to hide."
+    },
+    { "type": "text", "id": "sets_label", "label": "Label above the filters an answer sets", "default": "Sets these store filters" },
+    { "type": "text", "id": "matching_label", "label": "Label beside the product count", "default": "Matching rods:" },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "back_label", "label": "Back", "default": "Back" },
+    { "type": "text", "id": "skip_label", "label": "Skip", "default": "Skip this step" },
+    { "type": "text", "id": "next_label", "label": "Next", "default": "Next step" }
+  ],
+  "presets": [
+    { "name": "Finder step" }
+  ]
+}
+{% endschema %}

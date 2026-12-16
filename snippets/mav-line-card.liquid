@@ -1,0 +1,169 @@
+{%- comment -%}
+  Fly line card: Warehouse's product-item markup, the depth graphic, tags, specs and the weights strip. With a
+  weight or depth filter active, the button and price go to the first in-stock variant that matches.
+  Accepts: product, grid_classes, weight_filter, weight_order, active_density ("|Sinking|"), depth_labels (array),
+  labels (salt_label, fresh_label, tropical_label, depth_label, taper_label, weights_label, depth_title),
+  button_label, fit_button_label, show_note, show_photo.
+{%- endcomment -%}
+{%- liquid
+  assign densities = product.metafields.custom.line_density.value
+  assign water = product.metafields.custom.line_water.value
+  assign coating = product.metafields.custom.line_coating.value
+  assign taper = product.metafields.custom.line_taper.value
+  assign note = product.metafields.custom.guide_note.value
+
+  assign product_weights = '|'
+  for item in product.metafields.custom.custom_line_weight.value
+    assign id = item.system.id | split: '/' | last
+    assign product_weights = product_weights | append: id | append: '|'
+  endfor
+  assign weight_indexes = weight_order | split: ','
+
+  assign active_weights = '|'
+  for value in weight_filter.active_values
+    assign number = value.label | downcase | remove: 'wt' | strip
+    assign active_weights = active_weights | append: number | append: '|'
+  endfor
+
+  assign weight_position = nil
+  for option in product.options_with_values
+    assign option_name = option.name | downcase
+    if option_name contains 'wei'
+      assign weight_position = forloop.index0
+      break
+    endif
+  endfor
+
+  assign fit_variant = nil
+  if active_weights != '|' or active_density != blank
+    for variant in product.variants
+      unless variant.available
+        continue
+      endunless
+
+      assign weight_ok = true
+      if active_weights != '|' and weight_position != nil
+        assign weight_ok = false
+        assign tokens = variant.options[weight_position] | upcase | remove: 'WF' | remove: 'DT' | split: '/'
+        for token in tokens
+          assign number = token | plus: 0 | append: ''
+          assign needle = '|' | append: number | append: '|'
+          if active_weights contains needle
+            assign weight_ok = true
+          endif
+        endfor
+      endif
+
+      assign density_ok = true
+      if active_density != blank
+        capture kinds
+          render 'mav-line-variant-density', product: product, variant: variant
+        endcapture
+        if kinds != blank
+          assign density_ok = false
+          assign wanted = active_density | split: '|'
+          for kind in wanted
+            if kind != blank
+              assign needle = '|' | append: kind | append: '|'
+              if kinds contains needle
+                assign density_ok = true
+              endif
+            endif
+          endfor
+        endif
+      endif
+
+      if weight_ok and density_ok
+        assign fit_variant = variant
+        break
+      endif
+    endfor
+  endif
+-%}
+<div class="product-item product-item--vertical mav-rf-card {{ grid_classes }}">
+  {%- if show_photo -%}
+    {%- render 'mav-rod-card-image', product: product -%}
+  {%- endif -%}
+
+  <div class="product-item__info">
+    <div class="product-item__info-inner mav-rf-card__inner">
+      {%- if settings.show_vendor -%}
+        <a class="product-item__vendor link" href="{{ product.vendor | url_for_vendor }}">{{ product.vendor }}</a>
+      {%- endif -%}
+      <a href="{{ product.url }}" class="product-item__title text--strong link">{{ product.title }}</a>
+
+      {%- if densities != blank -%}
+        {%- capture graphic_title -%}{{ depth_title | escape }} {{ densities | join: ', ' | escape }}{%- endcapture -%}
+        {%- render 'mav-line-depth', densities: densities, active: active_density, labels: depth_labels, title: graphic_title -%}
+      {%- endif -%}
+
+      {%- if water != blank or coating != blank -%}
+        <ul class="mav-rf-tags" role="list">
+          {%- if water contains 'Saltwater' -%}<li class="mav-rf-tag mav-rf-tag--salt">{{ salt_label | escape }}</li>{%- endif -%}
+          {%- if water contains 'Freshwater' -%}<li class="mav-rf-tag">{{ fresh_label | escape }}</li>{%- endif -%}
+          {%- if coating contains 'Tropical' -%}<li class="mav-rf-tag mav-rf-tag--tropical">{{ tropical_label | escape }}</li>{%- endif -%}
+        </ul>
+      {%- endif -%}
+
+      <dl class="mav-rf-specs">
+        {%- if densities != blank -%}
+          <dt>{{ depth_label | escape }}</dt>
+          <dd>
+            {%- for density in densities -%}
+              {%- assign needle = '|' | append: density | append: '|' -%}
+              {%- unless forloop.first %}, {% endunless -%}
+              <span{% if active_density contains needle %} class="is-hit"{% endif %}>{{ density | escape }}</span>
+            {%- endfor -%}
+          </dd>
+        {%- endif -%}
+        {%- if taper != blank -%}
+          <dt>{{ taper_label | escape }}</dt>
+          <dd>{{ taper | escape }}</dd>
+        {%- endif -%}
+      </dl>
+
+      {%- if product_weights != '|' -%}
+        <ul class="mav-rf-weights" role="list" aria-label="{{ weights_label | escape }}">
+          {%- for index in weight_indexes -%}
+            {%- assign position = index | plus: 0 -%}
+            {%- assign value = weight_filter.values[position] -%}
+            {%- assign token = value.value | split: '/' | last -%}
+            {%- assign needle = '|' | append: token | append: '|' -%}
+            {%- if product_weights contains needle -%}
+              <li class="mav-rf-weight{% if value.active %} is-hit{% endif %}">{{ value.label | remove: 'wt' | remove: 'WT' | strip }}</li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if show_note and note != blank -%}
+        <p class="mav-rf-card__note">{{ note | escape }}</p>
+      {%- endif -%}
+
+      <div class="mav-rf-card__buy">
+        {%- if fit_variant -%}
+          <div class="product-item__price-list price-list">
+            <span class="price{% if fit_variant.compare_at_price > fit_variant.price %} price--highlight{% endif %}">
+              <span class="visually-hidden">{{ 'product.general.sale_price' | t }}</span>
+              {{- fit_variant.price | money -}}
+            </span>
+            {%- if fit_variant.compare_at_price > fit_variant.price -%}
+              <span class="price price--compare">
+                <span class="visually-hidden">{{ 'product.general.regular_price' | t }}</span>
+                {{- fit_variant.compare_at_price | money -}}
+              </span>
+            {%- endif -%}
+          </div>
+          {%- if fit_button_label != blank -%}
+            <a class="button button--primary button--small" href="{{ fit_variant.url }}">{{ fit_button_label | escape }}</a>
+          {%- endif -%}
+        {%- else -%}
+          {%- render 'mav-rod-card-price', product: product -%}
+          {%- if button_label != blank -%}
+            <a class="button button--primary button--small" href="{{ product.url }}">{{ button_label | escape }}</a>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+{%- comment -%}"Complete the setup" strip: links to what else the product needs. Content is in the blocks.{%- endcomment -%}
+{{ 'mav-rod-finder.css' | asset_url | stylesheet_tag }}
+
+<div class="mav mav-rf" style="--mav-pad-top: {{ section.settings.padding_top }}px; --mav-pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="container">
+    <div class="mav-rf-setup">
+      {% content_for 'blocks' %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Mav complete the setup",
+  "tag": "section",
+  "class": "shopify-section--mav-rod-setup",
+  "blocks": [
+    { "type": "mav-rod-setup-item" }
+  ],
+  "settings": [
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 32 }
+  ],
+  "presets": [
+    {
+      "name": "Mav complete the setup",
+      "blocks": [
+        { "type": "mav-rod-setup-item" },
+        { "type": "mav-rod-setup-item" },
+        { "type": "mav-rod-setup-item" }
+      ]
+    }
+  ]
+}
+{% endschema %}

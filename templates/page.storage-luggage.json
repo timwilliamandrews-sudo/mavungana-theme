@@ -1,0 +1,87 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "6cfbf5bc-db55-4305-b68a-a9fef345be5e": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_ddAXk3": {
+          "type": "collection",
+          "settings": {
+            "collection": "leather-goods",
+            "image": "{{ block.settings.collection.image }}",
+            "link": ""
+          }
+        },
+        "template--16290284568734__6cfbf5bc-db55-4305-b68a-a9fef345be5e-collection-1": {
+          "type": "collection",
+          "settings": {
+            "collection": "tackle-and-boat-bags",
+            "link": ""
+          }
+        },
+        "template--16290284568734__6cfbf5bc-db55-4305-b68a-a9fef345be5e-collection-5": {
+          "type": "collection",
+          "settings": {
+            "collection": "fly-vest",
+            "link": ""
+          }
+        },
+        "template--16290284568734__6cfbf5bc-db55-4305-b68a-a9fef345be5e-collection-6": {
+          "type": "collection",
+          "settings": {
+            "collection": "travel-luggage",
+            "link": ""
+          }
+        },
+        "ffb74854-fc9f-4b6e-a534-c2179fe0698d": {
+          "type": "collection",
+          "settings": {
+            "collection": "rod-and-reel-cases-1",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_ddAXk3",
+        "template--16290284568734__6cfbf5bc-db55-4305-b68a-a9fef345be5e-collection-1",
+        "template--16290284568734__6cfbf5bc-db55-4305-b68a-a9fef345be5e-collection-5",
+        "template--16290284568734__6cfbf5bc-db55-4305-b68a-a9fef345be5e-collection-6",
+        "ffb74854-fc9f-4b6e-a534-c2179fe0698d"
+      ],
+      "settings": {
+        "title": "STORAGE & LUGGAGE",
+        "link_title": "View all",
+        "link": "shopify://collections",
+        "round_images": true,
+        "show_collection_title": true
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "title": "Newsletter",
+        "content": "<p>Get a heads-up on exciting trips, in-store specials and other fishy news.</p>",
+        "background": "#e7e2de",
+        "text": "#000000"
+      }
+    }
+  },
+  "order": [
+    "6cfbf5bc-db55-4305-b68a-a9fef345be5e",
+    "main",
+    "newsletter"
+  ]
+}

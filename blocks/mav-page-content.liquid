@@ -1,0 +1,126 @@
+{%- comment -%}
+  The page's own body text (edited in Online Store > Pages). Keeps the existing, indexed copy on the page.
+  Optional "Read more": the full text stays in the HTML; with JavaScript it is clipped to a set height
+  with a fade and a toggle button. Without JavaScript it shows in full.
+{%- endcomment -%}
+{%- liquid
+  comment
+    Drop empty paragraphs the page editor leaves at the top (e.g. <p>&nbsp;</p>), which would add a gap.
+  endcomment
+  assign body = page.content | strip
+  for i in (1..5)
+    assign first_paragraph = body | split: '</p>' | first | append: '</p>'
+    assign first_text = first_paragraph | replace: '&nbsp;', '' | replace: ' ', '' | remove: '<br>' | remove: ' ' | strip
+    if first_text == '<p></p>'
+      assign body = body | remove_first: first_paragraph | strip
+    else
+      break
+    endif
+  endfor
+-%}
+{%- if body != blank -%}
+  {%- if block.settings.collapse -%}
+    <div
+      class="mav-readmore"
+      style="--mav-readmore-height: {{ block.settings.collapsed_height }}px;"
+      data-mav-readmore
+      {{ block.shopify_attributes }}
+    >
+      <div class="mav-readmore__body mav-prose{% if block.settings.dropcap %} mav-prose--dropcap{% endif %}" id="MavReadmore-{{ block.id }}">
+        {{ body }}
+      </div>
+      <button
+        type="button"
+        class="mav-readmore__toggle"
+        aria-controls="MavReadmore-{{ block.id }}"
+        aria-expanded="false"
+        data-more="{{ block.settings.more_label | escape }}"
+        data-less="{{ block.settings.less_label | escape }}"
+        hidden
+      >
+        {{- block.settings.more_label | escape -}}
+      </button>
+    </div>
+    <script>
+      (() => {
+        const init = (root) => {
+          if (root.dataset.ready) return;
+          root.dataset.ready = 'true';
+          const body = root.querySelector('.mav-readmore__body');
+          const button = root.querySelector('.mav-readmore__toggle');
+          const limit = parseFloat(getComputedStyle(root).getPropertyValue('--mav-readmore-height')) || 0;
+          if (body.scrollHeight <= limit + 40) return;
+          root.classList.add('is-collapsed');
+          button.hidden = false;
+          button.addEventListener('click', () => {
+            const open = root.classList.toggle('is-collapsed') === false;
+            button.setAttribute('aria-expanded', open);
+            button.textContent = open ? button.dataset.less : button.dataset.more;
+            if (!open) root.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          });
+        };
+        document.querySelectorAll('[data-mav-readmore]').forEach(init);
+      })();
+    </script>
+  {%- else -%}
+    <div class="mav-prose{% if block.settings.dropcap %} mav-prose--dropcap{% endif %}" {{ block.shopify_attributes }}>
+      {{ body }}
+    </div>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Mavungana page content",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows the page's body text, edited in Online Store > Pages."
+    },
+    {
+      "type": "checkbox",
+      "id": "dropcap",
+      "label": "Large first letter",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Read more"
+    },
+    {
+      "type": "checkbox",
+      "id": "collapse",
+      "label": "Shorten with \"Read more\"",
+      "info": "The full text stays on the page for search engines.",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "collapsed_height",
+      "label": "Height shown before \"Read more\"",
+      "min": 120,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "default": 260
+    },
+    {
+      "type": "text",
+      "id": "more_label",
+      "label": "Read more button",
+      "default": "Read more"
+    },
+    {
+      "type": "text",
+      "id": "less_label",
+      "label": "Show less button",
+      "default": "Show less"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mavungana page content"
+    }
+  ]
+}
+{% endschema %}

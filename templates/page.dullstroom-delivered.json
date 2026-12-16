@@ -1,0 +1,134 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "promotion_list_RDkPjX": {
+      "type": "promotion-list",
+      "blocks": {
+        "item_HLkTLb": {
+          "type": "item",
+          "settings": {
+            "stretch_image": false,
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#222021",
+            "text_color": "#ffffff",
+            "title": "How to enter the lucky draw - it’s super easy :",
+            "content": "<ol><li>Spend R1000 or more on our online shop via the link below.</li><li>At check-out use MISSION50 as code and click on subscribe to our mailing list.  </li><li>Automatically get entered into the lucky draw by completing step 1 & 2.</li><li>Entries end 15 April 2025.</li></ol>",
+            "content_position": "top_left",
+            "button_background": "#ffffff",
+            "button_text_color": "#105bfc",
+            "button_text": "SHOP & ENTER HERE",
+            "button_link": "https://www.flyfishing.co.za/pages/online-shop"
+          }
+        },
+        "item_6p66YA": {
+          "type": "item",
+          "settings": {
+            "stretch_image": false,
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#222021",
+            "text_color": "#ffffff",
+            "title": "What’s the prize?",
+            "content": "<p>A spot on our spectacular Remote Richtersveld Drift on the Orange River in Namibia worth R30 000…!<br/></p><ul><li>Included in the prize: 5 days guided flyfishing, 6 nights lodging, all meals and drinks while on the drift. </li><li>Excludes: Travel to and from venue, gear and flies, fishing license, drinks while at base camp, gratuities, and items of a personal nature.<br/></li></ul>",
+            "content_position": "top_left",
+            "button_background": "#ffffff",
+            "button_text_color": "#fc2a68",
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_HLkTLb",
+        "item_6p66YA"
+      ],
+      "settings": {
+        "expand_items": true,
+        "section_size": "large",
+        "stack_mobile": true
+      }
+    },
+    "promotion_list_6Nht3k": {
+      "type": "promotion-list",
+      "blocks": {
+        "item_4c9VAy": {
+          "type": "item",
+          "settings": {
+            "stretch_image": false,
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#222021",
+            "text_color": "#ffffff",
+            "title": "The Fine print",
+            "content": "<ul><li>Only subscribers (old or new) to our mailing list using the MISSION50 code will be eligible for the draw.</li><li>You must be a subscriber on the day of the live draw.</li><li>Every R1000 spent gives you 1 entry into the draw, so R5000 spent = 5 entries.</li><li>Draw will take place on 15 April 2025, live video will be shared on our <a href=\"http://facebook.com/mavunganaflyfishing\" title=\"http://facebook.com/mavunganaflyfishing\"><strong>Facebook page</strong></a> make sure to follow us </li><li>Prize is none refundable and only valid for our 2025 season (Oct – Nov).</li></ul>",
+            "content_position": "top_left",
+            "button_background": "#ffffff",
+            "button_text_color": "#6f42ef",
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_4c9VAy"
+      ],
+      "settings": {
+        "expand_items": true,
+        "section_size": "medium",
+        "stack_mobile": true
+      }
+    },
+    "image_with_text_overlay_VpKhzP": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "image": "shopify://shop_images/orange_river_tent_camp_flyfishing.jpg",
+        "title": "",
+        "content": "",
+        "show_image_overlay": false,
+        "color": "#ffffff"
+      }
+    },
+    "image_with_text_overlay_URJUyt": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "image": "shopify://shop_images/orange_river_nambia_yellowfish.jpg",
+        "title": "",
+        "content": "",
+        "show_image_overlay": false,
+        "color": "#ffffff"
+      }
+    },
+    "image_with_text_overlay_Aam6g3": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "image": "shopify://shop_images/orange_river_namibia_flyfishing.jpg",
+        "title": "",
+        "content": "",
+        "show_image_overlay": false,
+        "color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "promotion_list_RDkPjX",
+    "promotion_list_6Nht3k",
+    "image_with_text_overlay_VpKhzP",
+    "image_with_text_overlay_URJUyt",
+    "image_with_text_overlay_Aam6g3"
+  ]
+}

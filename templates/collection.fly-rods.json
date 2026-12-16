@@ -1,0 +1,254 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intro": {
+      "type": "mav-rod-intro",
+      "blocks": {
+        "title": {
+          "type": "mav-rod-title",
+          "settings": {
+            "count_text": "[count] rods"
+          }
+        },
+        "heading": {
+          "type": "mav-heading",
+          "settings": {
+            "text": "The right rod fits you, the fish and the water",
+            "fallback": "none",
+            "highlight": "fits you",
+            "tag": "h2",
+            "size": "xl",
+            "uppercase": false
+          }
+        },
+        "lede": {
+          "type": "mav-text",
+          "settings": {
+            "text": "<p>A great rod in the wrong spec is still the wrong rod. A 3 wt that sings on a Cape stream is helpless against a Zambezi tiger in a headwind, and a stiff 9 wt will bounce a dry fly off a trout's nose. Three questions get you to the right shortlist, and we've done the matching for you.</p>",
+            "fallback": "none",
+            "style": "lede"
+          }
+        },
+        "pillars": {
+          "type": "mav-rod-pillars",
+          "settings": {},
+          "blocks": {
+            "cast": {
+              "type": "mav-rod-pillar",
+              "settings": {
+                "title": "How you cast & fish",
+                "text": "<p>Your casting tempo decides the action: a smooth, unhurried stroke loads a moderate rod; a quick, powerful one needs a fast tip to keep up. What you mostly do, from dries on tiny streams to euro nymphing or punching streamers, sets the length.</p>",
+                "sets": "Sets: Rod action · Rod length"
+              }
+            },
+            "fish": {
+              "type": "mav-rod-pillar",
+              "settings": {
+                "title": "What you're chasing",
+                "text": "<p>The fish decides the line weight. Line weight is about the flies you need to turn over and the fish you need to stop: a 4 wt for a wild brown, an 8 to 10 wt to move a tiger's bony jaw and big flies.</p>",
+                "sets": "Sets: Line weight · sometimes action"
+              }
+            },
+            "where": {
+              "type": "mav-rod-pillar",
+              "settings": {
+                "title": "Where you're going",
+                "text": "<p>The water fine-tunes it all. Wind on a Highveld dam, tight brush on a Western Cape stream, or a light-aircraft hop to the Seychelles flats each push you towards a different length, weight and travel-friendly piece count.</p>",
+                "sets": "Sets: Length · Line weight · Pieces"
+              }
+            }
+          },
+          "block_order": [
+            "cast",
+            "fish",
+            "where"
+          ]
+        },
+        "cta": {
+          "type": "mav-rod-cta",
+          "settings": {
+            "finder_label": "Start the 3-step rod finder",
+            "results_label": "I know what I want, show all rods"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "heading",
+        "lede",
+        "pillars",
+        "cta"
+      ],
+      "settings": {
+        "show_breadcrumb": true,
+        "alignment": "left",
+        "padding_top": 0,
+        "padding_bottom": 24
+      }
+    },
+    "finder": {
+      "type": "mav-rod-finder",
+      "blocks": {
+        "eyebrow": {
+          "type": "mav-eyebrow",
+          "settings": {
+            "text": "Rod finder · 3 steps · skip any step",
+            "use_destination": false
+          }
+        },
+        "heading": {
+          "type": "mav-heading",
+          "settings": {
+            "text": "Let's narrow it down",
+            "fallback": "none",
+            "tag": "h2",
+            "size": "lg",
+            "uppercase": false
+          }
+        },
+        "steps": {
+          "type": "mav-rod-steps",
+          "settings": {},
+          "blocks": {
+            "cast": {
+              "type": "mav-rod-step",
+              "settings": {
+                "questions": "tempo,application",
+                "label": "How you cast",
+                "not_answered": "Not answered",
+                "eyebrow": "Step 1 of 3",
+                "question": "How do you cast, and what will you mostly do?",
+                "subtext": "Your casting tempo sets the rod action. Your main style of fishing sets the length and a starting line weight.",
+                "advice_eyebrow": "Guide's note",
+                "advice_title": "Feel decides the action",
+                "advice_text": "<p>Pick the tempo that sounds like you. Not sure? Choose \"somewhere in between\"; medium-fast suits most anglers.</p>",
+                "sets_label": "Sets these store filters",
+                "matching_label": "Matching rods:",
+                "back_label": "Back",
+                "skip_label": "Skip this step",
+                "next_label": "Next step"
+              }
+            },
+            "fish": {
+              "type": "mav-rod-step",
+              "settings": {
+                "questions": "species",
+                "label": "What you're chasing",
+                "not_answered": "Not answered",
+                "eyebrow": "Step 2 of 3",
+                "question": "What's your main target?",
+                "subtext": "Line weight follows the fish: the size of fly it eats and how hard it fights. Pick the one you'll target most.",
+                "advice_eyebrow": "Guide's note",
+                "advice_title": "The fish sets the weight",
+                "advice_text": "<p>Choose the fish you'll target most often, not the dream trip. You can always add a second rod later.</p>",
+                "sets_label": "Sets these store filters",
+                "matching_label": "Matching rods:",
+                "back_label": "Back",
+                "skip_label": "Skip this step",
+                "next_label": "Next step"
+              }
+            },
+            "where": {
+              "type": "mav-rod-step",
+              "settings": {
+                "questions": "destination",
+                "label": "Where you're going",
+                "not_answered": "Not answered",
+                "eyebrow": "Step 3 of 3",
+                "question": "Where will you fish it first?",
+                "subtext": "Conditions on the water fine-tune the spec. Travel destinations also push you to a 4-piece rod that fits in a carry-on.",
+                "advice_eyebrow": "Guide's note",
+                "advice_title": "The water fine-tunes it",
+                "advice_text": "<p>Where will this rod spend its first season? Travel destinations favour 4-piece rods that fit in a carry-on.</p>",
+                "sets_label": "Sets these store filters",
+                "matching_label": "Matching rods:",
+                "back_label": "Back",
+                "skip_label": "Skip this step",
+                "next_label": "See my rods"
+              }
+            }
+          },
+          "block_order": [
+            "cast",
+            "fish",
+            "where"
+          ]
+        }
+      },
+      "block_order": [
+        "eyebrow",
+        "heading",
+        "steps"
+      ],
+      "settings": {
+        "reset_label": "Start over",
+        "conflict_note": "[answer] needs a different [filter] to your earlier answer, so we've gone with [answer].",
+        "brief_eyebrow": "Your rod brief",
+        "brief_button": "See matching rods ([count])",
+        "padding_top": 16,
+        "padding_bottom": 24
+      }
+    },
+    "results": {
+      "type": "mav-rod-results",
+      "settings": {
+        "ask_link": "/pages/contact"
+      }
+    },
+    "cta": {
+      "type": "mav-rod-cta",
+      "blocks": {
+        "heading": {
+          "type": "mav-heading",
+          "settings": {
+            "text": "Still torn between two rods?",
+            "fallback": "none",
+            "tag": "h2",
+            "size": "md",
+            "uppercase": false
+          }
+        },
+        "text": {
+          "type": "mav-text",
+          "settings": {
+            "text": "<p>Tell us where you're heading and what you cast now. One of our guides will come back with a straight answer, usually the same day.</p>",
+            "fallback": "none",
+            "style": "small"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text"
+      ],
+      "settings": {
+        "button_label": "Ask a guide",
+        "button_link": "/pages/contact",
+        "padding_top": 0,
+        "padding_bottom": 40
+      }
+    },
+    "recently-viewed-products": {
+      "type": "recently-viewed-products",
+      "settings": {
+        "title": "Recently viewed",
+        "show_quick_buy": false
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "finder",
+    "results",
+    "cta",
+    "recently-viewed-products"
+  ]
+}

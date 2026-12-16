@@ -1,0 +1,196 @@
+{%- comment -%}
+  Destination hero: breadcrumb, text blocks, image and a strip of key facts.
+  Image and facts come from the page's Destination (page.metafields.custom.destination) unless overridden.
+{%- endcomment -%}
+{%- liquid
+  assign destination = page.metafields.custom.destination.value
+
+  assign image = section.settings.image
+  if image == blank and destination
+    assign image = destination.hero_image.value
+  endif
+
+  assign facts = destination.facts.value
+  assign facts_count = facts | size
+  if facts_count > 5
+    assign facts_cols = 5
+  else
+    assign facts_cols = facts_count
+  endif
+
+  assign region = section.settings.region | strip
+  if region == blank and destination
+    assign region = destination.region.value
+  endif
+-%}
+
+<div class="mav mav-hero">
+  {%- if section.settings.show_breadcrumb -%}
+    <nav class="mav-wrap mav-crumbs" aria-label="{{ section.settings.breadcrumb_label | escape }}">
+      <ol>
+        {%- if section.settings.parent_label != blank -%}
+          <li>
+            {%- if section.settings.parent_url != blank -%}
+              <a href="{{ section.settings.parent_url }}">{{ section.settings.parent_label | escape }}</a>
+            {%- else -%}
+              {{ section.settings.parent_label | escape }}
+            {%- endif -%}
+          </li>
+        {%- endif -%}
+        {%- if region != blank -%}<li>{{ region | escape }}</li>{%- endif -%}
+        <li aria-current="page">{{ page.title | default: section.settings.parent_label | escape }}</li>
+      </ol>
+    </nav>
+  {%- endif -%}
+
+  <div class="mav--{{ section.settings.style }}" style="--mav-pad-top: {{ section.settings.padding_top }}px; --mav-pad-bottom: {{ section.settings.padding_bottom }}px;">
+    <div class="mav-wrap mav-hero__grid{% if image == blank %} mav-hero__grid--text-only{% endif %}">
+      <div class="mav-stack">
+        {% content_for 'blocks' %}
+      </div>
+      {%- if image != blank -%}
+        <div class="mav-hero__media">
+          {%- liquid
+            assign alt = section.settings.image_alt | default: image.alt | default: page.title
+            echo image | image_url: width: 1200 | image_tag: alt: alt, loading: 'eager', fetchpriority: 'high', sizes: '(max-width: 820px) 100vw, 45vw', widths: '480, 720, 960, 1200'
+          -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.show_facts and facts_count > 0 -%}
+      <div class="mav-wrap">
+        <dl class="mav-facts" style="--mav-facts-cols: {{ facts_cols }};">
+          {%- for fact in facts -%}
+            <div>
+              <dt>{{ fact.label.value | escape }}</dt>
+              <dd>
+                {{- fact.value.value | escape -}}
+                {%- if fact.note.value != blank -%}<small>{{ fact.note.value | escape }}</small>{%- endif -%}
+              </dd>
+            </div>
+          {%- endfor -%}
+        </dl>
+      </div>
+    {%- elsif section.settings.padding_bottom > 0 -%}
+      <div style="height: {{ section.settings.padding_bottom }}px;"></div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Mav destination hero",
+  "tag": "section",
+  "class": "shopify-section--mav-destination-hero",
+  "blocks": [
+    { "type": "mav-eyebrow" },
+    { "type": "mav-heading" },
+    { "type": "mav-text" }
+  ],
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Reads the page's Destination (page metafield custom.destination) for the image, region and key facts. Settings below override it."
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Background",
+      "options": [
+        { "value": "river", "label": "River (dark)" },
+        { "value": "surface", "label": "Light" },
+        { "value": "muted", "label": "Muted" }
+      ],
+      "default": "river"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Leave blank to use the Destination's hero image."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text",
+      "info": "Describe the photo for search engines and screen readers. Blank uses the image's own alt text."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_facts",
+      "label": "Show key facts",
+      "info": "From the Destination's facts.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Breadcrumb"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "Show breadcrumb",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_label",
+      "label": "Breadcrumb name for screen readers",
+      "default": "Breadcrumb"
+    },
+    {
+      "type": "text",
+      "id": "parent_label",
+      "label": "Parent label",
+      "default": "Destinations"
+    },
+    {
+      "type": "url",
+      "id": "parent_url",
+      "label": "Parent link"
+    },
+    {
+      "type": "text",
+      "id": "region",
+      "label": "Region",
+      "info": "Leave blank to use the Destination's region."
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mav destination hero",
+      "category": "Mavungana",
+      "blocks": [
+        { "type": "mav-eyebrow" },
+        { "type": "mav-heading", "settings": { "tag": "h1", "size": "xl" } },
+        { "type": "mav-text", "settings": { "style": "lede", "fallback": "lede" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

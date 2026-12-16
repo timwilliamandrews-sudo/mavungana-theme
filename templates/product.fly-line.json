@@ -1,0 +1,113 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "product_meta": {
+          "type": "product_meta",
+          "settings": {
+            "show_vendor": true,
+            "show_sku": false,
+            "show_reviews_badge": false,
+            "show_share_buttons": false
+          }
+        },
+        "variant_selector": {
+          "type": "variant_selector",
+          "settings": {
+            "selector_mode": "dropdown",
+            "color_mode": "none",
+            "variant_image_options": "",
+            "show_quantity_selector": true,
+            "show_taxes_included": true,
+            "show_inventory_quantity": false,
+            "low_inventory_threshold": 0,
+            "progress_bar_max_value": 5
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_payment_button": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "display_mode": "view_more"
+          }
+        },
+        "complementary_products_rnmw8j": {
+          "type": "complementary_products",
+          "settings": {
+            "title": "Pairs well with",
+            "products_count": 4,
+            "show_quick_buy": true
+          }
+        },
+        "shipping_estimator_939WdR": {
+          "type": "shipping_estimator",
+          "disabled": true,
+          "settings": {
+            "shipping_estimator_default_country": "United States",
+            "show_refunds_policy": true
+          }
+        },
+        "line_depth": {
+          "type": "liquid",
+          "settings": {
+            "title": "Depth in the water",
+            "liquid": "{% render 'mav-line-depth-panel', labels: 'Top, Middle, Deep', title: 'Depth in the water:', captions: 'Floating=Top · 0 to 1 m|Hover=Middle · just under the surface|Intermediate=Middle · 1 to 3 m|Sink tip=Floating line, sinking tip · middle to deep|Sinking=Deep · 3 m and below' %}",
+            "display_mode": "show_all"
+          }
+        }
+      },
+      "block_order": [
+        "product_meta",
+        "variant_selector",
+        "line_depth",
+        "buy_buttons",
+        "description",
+        "complementary_products_rnmw8j",
+        "shipping_estimator_939WdR"
+      ],
+      "settings": {
+        "image_size": "small",
+        "enable_video_looping": true,
+        "enable_image_zoom": false,
+        "zoom_effect": "outside",
+        "carousel_effect": "fade"
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "SIMILAR RECOMMENDED PRODUCTS",
+        "show_quick_buy": false
+      }
+    },
+    "recently-viewed-products": {
+      "type": "recently-viewed-products",
+      "disabled": true,
+      "settings": {
+        "title": "Recently viewed",
+        "show_quick_buy": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "product-recommendations",
+    "recently-viewed-products"
+  ]
+}

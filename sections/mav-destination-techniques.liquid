@@ -1,0 +1,145 @@
+{%- comment -%}
+  Destination techniques: how the guides fish it (Destination -> techniques) and a guide quote
+  (Destination -> guide_quote, guide). A technique's kit_hint links it to the chosen setup's line or reel
+  via the "mav:kit:change" event from mav-setups.js.
+{%- endcomment -%}
+{%- liquid
+  assign destination = page.metafields.custom.destination.value
+  assign techniques = destination.techniques.value
+  assign techniques_count = techniques | size
+  assign quote = destination.guide_quote.value
+  assign guide = destination.guide.value
+-%}
+
+{%- if techniques_count > 0 or quote != blank or request.design_mode -%}
+  {{ 'mav-destination.css' | asset_url | stylesheet_tag }}
+
+  <div
+    class="mav mav--{{ section.settings.style }} mav-section mav-tech"
+    style="--mav-pad-top: {{ section.settings.padding_top }}px; --mav-pad-bottom: {{ section.settings.padding_bottom }}px;"
+    data-mav-tech
+  >
+    <div class="mav-wrap">
+      <div class="mav-sec-head mav-stack">
+        {% content_for 'blocks' %}
+      </div>
+
+      {%- if techniques_count > 0 -%}
+        <div class="mav-tech__grid" style="--mav-tech-cols: {{ techniques_count | at_most: 3 }};">
+          {%- for technique in techniques -%}
+            {%- assign hint = technique.kit_hint.value | downcase | strip -%}
+            <article class="mav-tech__item">
+              {%- if technique.zone.value != blank -%}<p class="mav-eyebrow">{{ technique.zone.value | escape }}</p>{%- endif -%}
+              <h3 class="mav-tech__title">{{ technique.heading.value | escape }}</h3>
+              {%- if technique.body.value != blank -%}
+                <p class="mav-tech__body">{{ technique.body.value | escape | newline_to_br }}</p>
+              {%- endif -%}
+              {%- case hint -%}
+                {%- when 'line' -%}
+                  <p class="mav-tech__kit" data-tech-hint="line" hidden>{{ section.settings.label_line | escape }} <b data-tech-hint-value></b></p>
+                {%- when 'reel' -%}
+                  <p class="mav-tech__kit" data-tech-hint="reel" hidden>{{ section.settings.label_reel | escape }} <b data-tech-hint-value></b></p>
+                {%- when 'spare spool' -%}
+                  {%- if section.settings.label_spool != blank -%}
+                    <p class="mav-tech__kit">{{ section.settings.label_spool | escape }}</p>
+                  {%- endif -%}
+              {%- endcase -%}
+            </article>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.show_quote and quote != blank -%}
+        <figure class="mav-quote">
+          <div class="mav-quote__mark" aria-hidden="true">“</div>
+          <div>
+            <blockquote class="mav-quote__text"><p>{{ quote | escape | newline_to_br }}</p></blockquote>
+            {%- if guide -%}
+              <figcaption class="mav-quote__by">
+                {%- assign photo = guide.photo.value -%}
+                {%- if photo -%}
+                  {{ photo | image_url: width: 120 | image_tag: loading: 'lazy', width: 48, height: 48, alt: guide.name.value, class: 'mav-quote__photo' }}
+                {%- endif -%}
+                <span><b>{{ guide.name.value | escape }}</b>{% if guide.role.value != blank %}<br>{{ guide.role.value | escape }}{% endif %}</span>
+              </figcaption>
+            {%- endif -%}
+          </div>
+        </figure>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const apply = (kit) => {
+        if (!kit) return;
+        document.querySelectorAll('[data-mav-tech] [data-tech-hint]').forEach((el) => {
+          const variant = kit[el.dataset.techHint];
+          el.hidden = !variant;
+          if (variant) el.querySelector('[data-tech-hint-value]').textContent = variant.title;
+        });
+      };
+      document.addEventListener('mav:kit:change', (event) => apply(event.detail));
+      const init = () => { if (window.MavKit) apply(window.MavKit.get()); };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+      else init();
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Mav techniques",
+  "tag": "section",
+  "class": "shopify-section--mav-destination-techniques",
+  "blocks": [
+    { "type": "mav-eyebrow" },
+    { "type": "mav-heading" },
+    { "type": "mav-text" }
+  ],
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows the Techniques and guide quote from the page's Destination (techniques, guide, guide_quote)."
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Background",
+      "options": [
+        { "value": "surface", "label": "Light" },
+        { "value": "muted", "label": "Muted" }
+      ],
+      "default": "surface"
+    },
+    { "type": "checkbox", "id": "show_quote", "label": "Show guide quote", "default": true },
+    {
+      "type": "header",
+      "content": "Kit hints"
+    },
+    {
+      "type": "paragraph",
+      "content": "Set on each Technique (kit_hint). Line and reel follow the setup chosen in the setups section."
+    },
+    { "type": "text", "id": "label_line", "label": "Line hint", "default": "Your line:" },
+    { "type": "text", "id": "label_reel", "label": "Reel hint", "default": "Your reel:" },
+    { "type": "text", "id": "label_spool", "label": "Spare spool hint", "default": "Add a spare spool below to carry a second line." },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 }
+  ],
+  "presets": [
+    {
+      "name": "Mav techniques",
+      "category": "Mavungana",
+      "blocks": [
+        { "type": "mav-eyebrow", "settings": { "text": "How our guides fish it", "use_destination": false } },
+        { "type": "mav-heading", "settings": { "text": "How to fish [destination]", "tag": "h2", "size": "lg" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,31 @@
+{%- comment -%}
+  The collection title as the page's H1 (keeps the existing SEO heading), styled as a small label,
+  with the number of products beside it.
+{%- endcomment -%}
+{%- assign count_text = block.settings.count_text | escape | replace: '[count]', collection.all_products_count -%}
+<div class="mav-rf-title" {{ block.shopify_attributes }}>
+  <h1 class="mav-rf-title__h1">{{ collection.title }}</h1>
+  {%- if count_text != blank -%}
+    <span class="mav-rf-title__count">{{ count_text }}</span>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Collection title (H1)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "count_text",
+      "label": "Text beside the title",
+      "info": "[count] is replaced by the number of products in the collection. Leave blank to hide.",
+      "default": "[count] rods"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection title (H1)"
+    }
+  ]
+}
+{% endschema %}

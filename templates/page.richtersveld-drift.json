@@ -1,0 +1,321 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1653645060a295758f": {
+      "type": "slideshow",
+      "blocks": {
+        "1653645060284e772e-0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/dt_slide_4.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 22,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "1653645060284e772e-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/dt_slide.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 31,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "66d05790-d4b9-4d3e-aa71-fb60d39d2291": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/dt_slide3.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 26,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "26d81728-a4c1-44ad-a302-4909600de12b": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/drift_slides.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 30,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "1653645060284e772e-0",
+        "1653645060284e772e-1",
+        "66d05790-d4b9-4d3e-aa71-fb60d39d2291",
+        "26d81728-a4c1-44ad-a302-4909600de12b"
+      ],
+      "settings": {
+        "edge_to_edge": true,
+        "section_size": "preserve_ratio",
+        "carousel_effect": "slide",
+        "autoplay": true,
+        "cycle_speed": 3
+      }
+    },
+    "blocks_XaKt3b": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_e8b0c2f_P89T4F": {
+          "type": "ai_gen_block_e8b0c2f",
+          "settings": {
+            "banner_text": "ON HOLD  - HAVE YOU SEEN THE RAIN ?!",
+            "background_color": "#105bfc",
+            "text_color": "#ffffff",
+            "font_size": 16,
+            "font_weight": "600",
+            "text_alignment": "center",
+            "padding": 16
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_e8b0c2f_P89T4F"
+      ],
+      "name": "Announcement banner",
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "16536462930e72aeed": {
+      "type": "mosaic",
+      "blocks": {
+        "165364629362a876b7-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/DT1_2024-37.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Photo_2019-10-26_19_20_22.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Orange_River_Yellowfish.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_center",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "ENQUIRE NOW",
+            "link": "shopify://pages/contact"
+          }
+        },
+        "165364629362a876b7-3": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/DT_17_2021-0724.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-4": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Drift_Trip_6-0341_2e430e98-d57d-4d15-b526-f9d528570f0e.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "165364629362a876b7-0",
+        "165364629362a876b7-1",
+        "165364629362a876b7-2",
+        "165364629362a876b7-3",
+        "165364629362a876b7-4"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    },
+    "80df7146-d50b-44bc-bad2-2a4ff0c901dd": {
+      "type": "promotion-list",
+      "blocks": {
+        "template--15684607213726__80df7146-d50b-44bc-bad2-2a4ff0c901dd-item-2": {
+          "type": "item",
+          "settings": {
+            "stretch_image": false,
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#231e20",
+            "text_color": "#ffffff",
+            "title": "TESTIMONIAL",
+            "content": "<p>I was looking forward to this trip for 9 months, and after the long wait the trip certainly didn't disappoint. The stark and unusual landscape combined with some great fishing makes for a truly memorable experience, which I can highly recommend. If it's not on your bucket list already then add it quickly!<br/><br/>The success of the trip is virtually guaranteed given the combination of experts in their respective fields - Felix Unite & Mavungana Flyfishing. Felix Unite have been operating river cruises since my student days in the 80's, and Mavungana Flyfishing provide real expert guidance and equipment proven to be well suited to the task. Thanks to the expert guides for putting us in the right places and giving us the right amount of guidance.<br/><br/>The Richtersveld is truly an amazing part of the world - with it's rugged and remote Mars-like environment combined with a great outdoors experience being worth it on it's own. Add in some of the best fishing for yellows and the result is an unforgettable, unique experience.<br/><br/>- Dr Nick vd Merwe -</p>",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#fc2a68",
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--15684607213726__80df7146-d50b-44bc-bad2-2a4ff0c901dd-item-2"
+      ],
+      "settings": {
+        "expand_items": true,
+        "section_size": "medium",
+        "stack_mobile": true
+      }
+    },
+    "1653647112fc1d5227": {
+      "type": "video",
+      "settings": {
+        "title": "VIDEOS",
+        "video_url": "https://www.youtube.com/watch?v=A_7gJyby6Vk&t=60s",
+        "image": "shopify://shop_images/CAMP_DRIFT_TRIP_57.jpg"
+      }
+    },
+    "1653735519ce76ec9e": {
+      "type": "collection-with-image",
+      "settings": {
+        "collection": "richtersveld-drifts",
+        "products_count": 20,
+        "show_quick_buy": true,
+        "background": "#ffffff",
+        "text_color": "#000000",
+        "title": "Drift Must Have's",
+        "content": "A selection of must have's hand picked by our guides...",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "button_text": "",
+        "button_link": ""
+      }
+    },
+    "1653645065fa02b43f": {
+      "type": "blog-posts",
+      "settings": {
+        "blog": "yellowfish",
+        "blog_posts_count": 3,
+        "title": "Blog posts",
+        "link_title": "View all",
+        "show_category": true,
+        "show_author": false,
+        "show_date": false,
+        "show_excerpt": false,
+        "stack_mobile": false
+      }
+    },
+    "custom_liquid_wqXzUB": {
+      "type": "custom-liquid",
+      "settings": {
+        "title": "READ OUR FEATURED ARTICLE IN -  The Complete Fly Fisherman",
+        "include_margins": true,
+        "liquid": "<p style=\"color: BLACK;\">To purchase the full TCFF Issue click <a href=\"https://www.completeflyfisherman.com/the-fly-fishing-gift-shoppe/single-digital-issues\" style=\"color: blue;\">here</a>.</p>\n<span style=\"color: BLACK\n;\">**OR** Download the PDF for offline reading: <a href=https://cdn.shopify.com/s/files/1/0601/2744/5150/files/orange_river.pdf?v=1718632947\" download=\"ash_river_article.pdf\" style=\"color: blue;\">here</a>.</span>\n<div style=\"position: relative; width: 100%; height: 0; padding-top: 56.25%; /* Aspect ratio for 16:9 videos */\">\n  <iframe src=\"https://cdn.shopify.com/s/files/1/0601/2744/5150/files/orange_river.pdf?v=1718632947\" style=\"position: absolute; top: 0; left: 0; width: 100%; height: 100%;\"></iframe>\n</div>"
+      }
+    },
+    "ed91ff40-57a2-476e-8b3f-38e1eae55922": {
+      "type": "newsletter",
+      "settings": {
+        "title": "Newsletter",
+        "content": "<p>Get a heads-up on exciting trips, in-store specials and other fishy news.</p>",
+        "background": "#e7e2de",
+        "text": "#000000"
+      }
+    }
+  },
+  "order": [
+    "1653645060a295758f",
+    "blocks_XaKt3b",
+    "main",
+    "16536462930e72aeed",
+    "80df7146-d50b-44bc-bad2-2a4ff0c901dd",
+    "1653647112fc1d5227",
+    "1653735519ce76ec9e",
+    "1653645065fa02b43f",
+    "custom_liquid_wqXzUB",
+    "ed91ff40-57a2-476e-8b3f-38e1eae55922"
+  ]
+}

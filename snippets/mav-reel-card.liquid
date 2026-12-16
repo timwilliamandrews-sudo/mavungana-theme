@@ -1,0 +1,171 @@
+{%- comment -%}
+  Reel card: Warehouse's product-item markup, plus water and drag tags, a stopping power meter and the reel's
+  sizes. Sizes come from the first variant option named Weight, Size, Model or Style, so they follow the product.
+  Spare spools are left out unless the product is only spools. When a line weight filter is active, sizes that
+  take it are highlighted and the button and price go to the first in stock.
+  Accepts: product, grid_classes, weight_filter, power_scale (array, lowest first), labels (salt_label,
+  fresh_label, power_label, sizes_label), button_label, fit_button_label, show_note.
+{%- endcomment -%}
+{%- liquid
+  assign size_position = nil
+  for option in product.options_with_values
+    assign option_name = option.name | downcase
+    if option_name contains 'weight' or option_name contains 'size' or option_name contains 'model' or option_name contains 'style'
+      assign size_position = forloop.index0
+      break
+    endif
+  endfor
+
+  assign active_weights = '|'
+  for value in weight_filter.active_values
+    assign number = value.label | downcase | remove: 'wt' | strip
+    assign active_weights = active_weights | append: number | append: '|'
+  endfor
+
+  assign water = product.metafields.custom.reel_water.value
+  assign drag = product.metafields.custom.reel_drag_type.value
+  assign powers = product.metafields.custom.reel_stopping_power.value
+  assign note = product.metafields.custom.guide_note.value
+
+  assign power_top = 0
+  for tier in power_scale
+    assign tier_name = tier | strip
+    if powers contains tier_name
+      assign power_top = forloop.index
+    endif
+  endfor
+
+  assign all_spools = true
+  for variant in product.variants
+    assign variant_title = variant.title | upcase
+    unless variant_title contains 'SPOOL'
+      assign all_spools = false
+      break
+    endunless
+  endfor
+
+  assign fit_variant = nil
+  assign seen = '|'
+-%}
+{%- capture sizes_html -%}
+  {%- for variant in product.variants -%}
+    {%- liquid
+      assign size = variant.options[size_position]
+      assign size_upper = size | upcase
+      assign size_key = '|' | append: size_upper | append: '|'
+      if seen contains size_key or size_position == nil
+        continue
+      endif
+      if size_upper contains 'SPOOL' and all_spools == false
+        continue
+      endif
+
+      assign any_in_stock = false
+      assign fit_in_stock = nil
+      for sibling in product.variants
+        assign sibling_title = sibling.title | upcase
+        if sibling_title contains 'SPOOL' and all_spools == false
+          continue
+        endif
+        if sibling.options[size_position] == size and sibling.available
+          assign any_in_stock = true
+          assign fit_in_stock = sibling
+          break
+        endif
+      endfor
+      assign seen = seen | append: size_upper | append: '|'
+
+      assign weights = size_upper
+      if weights contains '('
+        assign weights = weights | split: '(' | last
+      endif
+      assign weights = weights | split: 'WT' | first | strip | remove: '+' | replace: '/', '|' | prepend: '|' | append: '|'
+
+      assign hit = false
+      if active_weights != '|'
+        assign active_list = active_weights | split: '|'
+        for number in active_list
+          if number != blank
+            assign needle = '|' | append: number | append: '|'
+            if weights contains needle
+              assign hit = true
+            endif
+          endif
+        endfor
+      endif
+      if hit and fit_variant == nil and fit_in_stock
+        assign fit_variant = fit_in_stock
+      endif
+    -%}
+    <li class="mav-rf-size{% if hit %} is-hit{% endif %}{% unless any_in_stock %} is-out{% endunless %}">{{ size | remove: ' REEL' | remove: 'REEL ' | escape }}</li>
+  {%- endfor -%}
+{%- endcapture -%}
+<div class="product-item product-item--vertical mav-rf-card {{ grid_classes }}">
+  {%- render 'mav-rod-card-image', product: product -%}
+
+  <div class="product-item__info">
+    <div class="product-item__info-inner mav-rf-card__inner">
+      {%- if settings.show_vendor -%}
+        <a class="product-item__vendor link" href="{{ product.vendor | url_for_vendor }}">{{ product.vendor }}</a>
+      {%- endif -%}
+      <a href="{{ product.url }}" class="product-item__title text--strong link">{{ product.title }}</a>
+
+      {%- if water != blank or drag != blank -%}
+        <ul class="mav-rf-tags" role="list">
+          {%- if water contains 'Saltwater' -%}
+            <li class="mav-rf-tag mav-rf-tag--salt">{{ salt_label | escape }}</li>
+          {%- elsif water != blank -%}
+            <li class="mav-rf-tag">{{ fresh_label | escape }}</li>
+          {%- endif -%}
+          {%- if drag != blank -%}
+            <li class="mav-rf-tag">{{ drag | escape }}</li>
+          {%- endif -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if power_top > 0 -%}
+        <dl class="mav-rf-specs">
+          <dt>{{ power_label | escape }}</dt>
+          <dd>
+            <span class="mav-rf-power" role="img" aria-label="{{ power_top }} / {{ power_scale.size }}">
+              {%- for tier in power_scale -%}<i{% if forloop.index <= power_top %} class="is-on"{% endif %}></i>{%- endfor -%}
+            </span>
+          </dd>
+        </dl>
+      {%- endif -%}
+
+      {%- if sizes_html != blank -%}
+        <ul class="mav-rf-sizes" role="list" aria-label="{{ sizes_label | escape }}">{{ sizes_html }}</ul>
+      {%- endif -%}
+
+      {%- if show_note and note != blank -%}
+        <p class="mav-rf-card__note">{{ note | escape }}</p>
+      {%- endif -%}
+
+      <div class="mav-rf-card__buy">
+        {%- if fit_variant -%}
+          <div class="product-item__price-list price-list">
+            <span class="price{% if fit_variant.compare_at_price > fit_variant.price %} price--highlight{% endif %}">
+              <span class="visually-hidden">{{ 'product.general.sale_price' | t }}</span>
+              {{- fit_variant.price | money -}}
+            </span>
+            {%- if fit_variant.compare_at_price > fit_variant.price -%}
+              <span class="price price--compare">
+                <span class="visually-hidden">{{ 'product.general.regular_price' | t }}</span>
+                {{- fit_variant.compare_at_price | money -}}
+              </span>
+            {%- endif -%}
+          </div>
+          {%- if fit_button_label != blank -%}
+            <a class="button button--primary button--small" href="{{ fit_variant.url }}">{{ fit_button_label | escape }}</a>
+          {%- endif -%}
+        {%- else -%}
+          {%- render 'mav-rod-card-price', product: product -%}
+          {%- if button_label != blank -%}
+            <a class="button button--primary button--small" href="{{ product.url }}">{{ button_label | escape }}</a>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>

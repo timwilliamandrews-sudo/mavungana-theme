@@ -1,0 +1,227 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "8972095c-a034-4eef-a4dd-9dec4dc3f667": {
+      "type": "mosaic",
+      "blocks": {
+        "template--15491299803294__8972095c-a034-4eef-a4dd-9dec4dc3f667-item-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/trout_1.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 30,
+            "background": "#000000",
+            "text_color": "#ffffff",
+            "title": "TROUT",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_center",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "template--15491299803294__8972095c-a034-4eef-a4dd-9dec4dc3f667-item-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/tiger.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 43,
+            "background": "#000000",
+            "text_color": "#ffffff",
+            "title": "TIGERFISH",
+            "content": "",
+            "content_position": "top_center",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "template--15491299803294__8972095c-a034-4eef-a4dd-9dec4dc3f667-item-3": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/yellow_a59eca44-9c16-4b38-81a6-0fa1857c4259.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 35,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "YELLOWFISH",
+            "content": "",
+            "content_position": "top_center",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "template--15491299803294__8972095c-a034-4eef-a4dd-9dec4dc3f667-item-4": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "template--15491299803294__8972095c-a034-4eef-a4dd-9dec4dc3f667-item-5": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "Your heading",
+            "content": "Tell more about your product, collection...",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--15491299803294__8972095c-a034-4eef-a4dd-9dec4dc3f667-item-1",
+        "template--15491299803294__8972095c-a034-4eef-a4dd-9dec4dc3f667-item-2",
+        "template--15491299803294__8972095c-a034-4eef-a4dd-9dec4dc3f667-item-3",
+        "template--15491299803294__8972095c-a034-4eef-a4dd-9dec4dc3f667-item-4",
+        "template--15491299803294__8972095c-a034-4eef-a4dd-9dec4dc3f667-item-5"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    },
+    "8e530d17-2c89-4f32-ac43-209cec31a16b": {
+      "type": "promotion-list",
+      "blocks": {
+        "template--15491299803294__8e530d17-2c89-4f32-ac43-209cec31a16b-item-1": {
+          "type": "item",
+          "settings": {
+            "stretch_image": false,
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#e7e2de",
+            "text_color": "#231e20",
+            "title": "Rose Nguni",
+            "content_position": "top_left",
+            "button_background": "#ffffff",
+            "button_text_color": "#6f42ef",
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "template--15491299803294__8e530d17-2c89-4f32-ac43-209cec31a16b-item-2": {
+          "type": "item",
+          "settings": {
+            "stretch_image": false,
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#e7e2de",
+            "text_color": "#231e20",
+            "title": "Raymond Mutemeri",
+            "content_position": "top_left",
+            "button_background": "#ffffff",
+            "button_text_color": "#fc2a68",
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "template--15491299803294__8e530d17-2c89-4f32-ac43-209cec31a16b-item-3": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "stretch_image": false,
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#26c1ce",
+            "text_color": "#ffffff",
+            "title": "Your heading",
+            "content_position": "top_left",
+            "button_background": "#ffffff",
+            "button_text_color": "#26c1ce",
+            "button_text": "Learn more",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--15491299803294__8e530d17-2c89-4f32-ac43-209cec31a16b-item-1",
+        "template--15491299803294__8e530d17-2c89-4f32-ac43-209cec31a16b-item-2",
+        "template--15491299803294__8e530d17-2c89-4f32-ac43-209cec31a16b-item-3"
+      ],
+      "settings": {
+        "expand_items": false,
+        "section_size": "medium",
+        "stack_mobile": false
+      }
+    },
+    "team": {
+      "type": "team",
+      "blocks": {
+        "separator-1": {
+          "type": "separator",
+          "settings": {
+            "title": ""
+          }
+        },
+        "member-1": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/20230718_130456.jpg",
+            "title": "RAYMOND MUTEMERI",
+            "subheading": "Illovo",
+            "link": "",
+            "link_title": "Ray's Bio"
+          }
+        },
+        "member-2": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/86c96c6d-350e-45b7-ba5a-6ca5dc09c15a.jpg",
+            "title": "ROSE",
+            "subheading": "NGUNI",
+            "link": "mailto:emily@test.com",
+            "link_title": "Bio"
+          }
+        }
+      },
+      "block_order": [
+        "separator-1",
+        "member-1",
+        "member-2"
+      ],
+      "disabled": true,
+      "settings": {
+        "round_image": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "8972095c-a034-4eef-a4dd-9dec4dc3f667",
+    "8e530d17-2c89-4f32-ac43-209cec31a16b",
+    "team"
+  ]
+}

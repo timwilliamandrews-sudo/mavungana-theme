@@ -1,0 +1,228 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {}
+    },
+    "1653647112fc1d5227": {
+      "type": "video",
+      "disabled": true,
+      "settings": {
+        "title": "Videos",
+        "video_url": "https://www.youtube.com/watch?v=kmJo3QH2o20",
+        "image": "shopify://shop_images/DSCN1980.jpg"
+      }
+    },
+    "1653645065fa02b43f": {
+      "type": "blog-posts",
+      "disabled": true,
+      "settings": {
+        "blog": "fish-conservation-tagging",
+        "blog_posts_count": 3,
+        "title": "Blog posts",
+        "link_title": "View all",
+        "show_category": true,
+        "show_author": false,
+        "show_date": true,
+        "show_excerpt": false,
+        "stack_mobile": false
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "disabled": true,
+      "settings": {
+        "title": "Newsletter",
+        "content": "<p>Get a heads-up on exciting trips, in-store specials and other fishy news.</p>",
+        "background": "#e7e2de",
+        "text": "#3a2a2f"
+      }
+    },
+    "image_with_text_overlay_t9GaRx": {
+      "type": "image-with-text-overlay",
+      "disabled": true,
+      "settings": {
+        "image": "shopify://shop_images/RAFFLE_Number.png",
+        "title": "CONSERVATION RAFFLE",
+        "content": "",
+        "show_image_overlay": false,
+        "color": "#ffffff"
+      }
+    },
+    "slideshow_fWHbW8": {
+      "type": "slideshow",
+      "blocks": {
+        "image_c7gVCX": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/IMG_8221.png",
+            "mobile_image": "shopify://shop_images/IMG_8223.png",
+            "show_overlay": false,
+            "overlay_opacity": 30,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_c7gVCX"
+      ],
+      "settings": {
+        "edge_to_edge": false,
+        "section_size": "preserve_ratio",
+        "carousel_effect": "slide",
+        "autoplay": true,
+        "cycle_speed": 5
+      }
+    },
+    "image_with_text_NhqiVX": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/921b1bc2-997f-4ed8-9cc0-c72b8807cb93.jpg",
+        "image_position": "right",
+        "image_width": 55,
+        "title": "Stand a chance to WIN a 5 day 7 night full fishing package at Skimmer Island Lodge in remote Northern Angola valued at $4,000",
+        "content": "<p></p><ul><li><strong>R250 per ticket.</strong></li><li><strong>No limit to the number of entry tickets purchased.</strong></li><li><strong>Tickets purchased in our Jo'burg store on the evening of Wed. 14 January will get you 2 entries per ticket in the draw. </strong></li><li><strong>Entrants must be subscribers to our and  Skimmer Island social channels and receive our newsletter .</strong></li><li><strong>First come, first served.</strong></li></ul><p>Ticket sales end midnight  Wed. 21 January and we will do a live draw using Google’s random number generator, film it, and post it across our social channels, Fri. 23 January. <br/></p><p>Good luck — and thank you for helping us support the wildlife and waters we love.<br/></p>",
+        "button_text": "Enter Draw HERE",
+        "button_link": "shopify://products/raffle-ticket-skimmer-island-lodge"
+      }
+    },
+    "video_zfmA3x": {
+      "type": "video",
+      "disabled": true,
+      "settings": {
+        "title": "DRAW RESULTS",
+        "video_url": "https://youtu.be/xdwAoF6PukE",
+        "image": "shopify://shop_images/Cost_Per_Ticket_1.png"
+      }
+    },
+    "16536462930e72aeed": {
+      "type": "mosaic",
+      "blocks": {
+        "165364629362a876b7-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/3199e5a6-18b8-4c07-b308-f229013a33f1.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-3": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/7efcfb24-6aba-4e8c-b033-d84f699dd3cc.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/e3d33633-af88-429a-aa23-8fa71c98825d.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_center",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/da4710af-767f-4076-b655-4d3e773193ae.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-4": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/ed346a34-e7c9-4722-95d9-7baf0a81c88d.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "165364629362a876b7-1",
+        "165364629362a876b7-3",
+        "165364629362a876b7-2",
+        "165364629362a876b7-0",
+        "165364629362a876b7-4"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1653647112fc1d5227",
+    "1653645065fa02b43f",
+    "newsletter",
+    "image_with_text_overlay_t9GaRx",
+    "slideshow_fWHbW8",
+    "image_with_text_NhqiVX",
+    "video_zfmA3x",
+    "16536462930e72aeed"
+  ]
+}

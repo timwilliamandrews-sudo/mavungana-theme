@@ -1,0 +1,359 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "acfbcfee-d1ac-4915-9b0a-3651e3c763de": {
+      "type": "slideshow",
+      "blocks": {
+        "template--16175782396062__acfbcfee-d1ac-4915-9b0a-3651e3c763de-image-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Untitled-23.jpg",
+            "mobile_image": "shopify://shop_images/A_3.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 35,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16175782396062__acfbcfee-d1ac-4915-9b0a-3651e3c763de-image-1"
+      ],
+      "settings": {
+        "edge_to_edge": true,
+        "section_size": "medium",
+        "carousel_effect": "slide",
+        "autoplay": false,
+        "cycle_speed": 3
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "promotion_list_FNbTdz": {
+      "type": "promotion-list",
+      "blocks": {
+        "item_U67mfn": {
+          "type": "item",
+          "settings": {
+            "stretch_image": false,
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#054015",
+            "text_color": "#ffffff",
+            "title": "Explore our selection of fly-fishing essentials these holidays.",
+            "content": "<p>From quality flies to handy tools, we have everything to inspire anyone’s fishing adventures. From big ticket statement gifts to fun stocking fillers that will delight any angler.</p><p>All online orders over R5 000 this month will receive a signed copy of Jonathan Boulton’s book - Bitten Hard. </p><p>Suitably sized gifts over R3000 will receive a sheet of Sarah Boulton custom printed gift wrapping paper.</p>",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#6f42ef",
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_U67mfn"
+      ],
+      "settings": {
+        "expand_items": true,
+        "section_size": "small",
+        "stack_mobile": true
+      }
+    },
+    "1653739159b0e443a5": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "stocking-fillers",
+        "title": "GIFT IDEAS",
+        "products_count": 12,
+        "layout": "collage",
+        "stack_products": false,
+        "show_quick_buy": true,
+        "link_title": "View all",
+        "link_url": ""
+      }
+    },
+    "75c3d147-f608-46c1-bcad-274c5203505a": {
+      "type": "mosaic",
+      "blocks": {
+        "template--16175782396062__75c3d147-f608-46c1-bcad-274c5203505a-item-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/B.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#ffffff",
+            "text_color": "#ee0000",
+            "title": "",
+            "content": "",
+            "content_position": "bottom_left",
+            "button_background": "#d51b1b",
+            "button_text_color": "#ffffff",
+            "button_text": "ORVIS SLING + FREE CAP",
+            "link": "shopify://collections/xmas-orvis-sling"
+          }
+        },
+        "fd2782ab-a383-4476-afc3-913e11aa5795": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_X-1.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 58,
+            "background": "#ffffff",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "bottom_right",
+            "button_background": "#d51b1b",
+            "button_text_color": "#ffffff",
+            "button_text": "CHRIS BLADEN BUCKLE + BELT",
+            "link": "shopify://products/chris-bladen-trout"
+          }
+        }
+      },
+      "block_order": [
+        "template--16175782396062__75c3d147-f608-46c1-bcad-274c5203505a-item-1",
+        "fd2782ab-a383-4476-afc3-913e11aa5795"
+      ],
+      "disabled": true,
+      "settings": {
+        "section_size": "large"
+      }
+    },
+    "7c06ef2e-239d-499e-88f5-6196e17b5a1c": {
+      "type": "collection-with-image",
+      "settings": {
+        "collection": "beginners",
+        "products_count": 8,
+        "show_quick_buy": true,
+        "background": "#616161",
+        "text_color": "#ffffff",
+        "title": "GIFT IDEAS FOR BEGINNERS",
+        "content": "Getting into the world of flyfishing can be daunting with countless options of tackle to choose from. Our guides have removed the guesswork for you with a selection of equipment that will have you well underway to catching your first fish on fly this Christmas!",
+        "button_background": "#ffffff",
+        "button_text_color": "#231e20",
+        "button_text": "SHOP HERE",
+        "button_link": "shopify://collections/beginners"
+      }
+    },
+    "collection_with_image_i7ADMb": {
+      "type": "collection-with-image",
+      "settings": {
+        "collection": "casual-flyfisherman",
+        "products_count": 12,
+        "show_quick_buy": true,
+        "background": "#616161",
+        "text_color": "#ffffff",
+        "title": "GIFT IDEAS FOR THE CASUAL FLY FISHERMAN",
+        "content": "Whether your preferred December waters are the eastern highlands of Dullstroom, or further west in the Garden Route, make sure you're well prepared and make the most out of your time on the water these Christmas holidays. There's no better time to treat yourself to an equipment upgrade.",
+        "button_background": "#ffffff",
+        "button_text_color": "#231e20",
+        "button_text": "SHOP HERE",
+        "button_link": "shopify://collections/casual-flyfisherman"
+      }
+    },
+    "collection_with_image_UtzdRM": {
+      "type": "collection-with-image",
+      "settings": {
+        "collection": "gift-ideas-for-the-enthusiast",
+        "products_count": 12,
+        "show_quick_buy": true,
+        "background": "#616161",
+        "text_color": "#ffffff",
+        "title": "GIFT IDEAS FOR THE ENTHUSIAST",
+        "content": "Buying a gift for someone who seems to already have it all can be tricky! Another rod, another bag, or even another fly box - where do you begin? Have a look at some of our most used, tested, or preferred products by the Mavungana Flyfishing Guide Team. If testing is proven, then these gift ideas will prove to be spot-on this festive season!",
+        "button_background": "#ffffff",
+        "button_text_color": "#231e20",
+        "button_text": "SHOP HERE",
+        "button_link": ""
+      }
+    },
+    "ea2aa367-ad3e-4b1f-bfec-37171ec43398": {
+      "type": "promotion-list",
+      "blocks": {
+        "template--16175782396062__ea2aa367-ad3e-4b1f-bfec-37171ec43398-item-2": {
+          "type": "item",
+          "settings": {
+            "stretch_image": false,
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#054015",
+            "text_color": "#ffffff",
+            "title": "CHRISTMAS GIFT CARDS",
+            "content": "<p>Don’t forget, our digital Gift Cards are available 24/7, 365 days a year! So go ahead, procrastinate a little … it’s perfectly fine! This is the perfect gift for a fly fishermen of any level. They can be redeemed for cool gear, flytying lessons, casting instruction, guided fishing on our private waters or go towards any of our renowned trips within Southern Africa.</p>",
+            "content_position": "top_left",
+            "button_background": "#ffffff",
+            "button_text_color": "#231e20",
+            "button_text": "SHOP HERE",
+            "button_link": "shopify://products/gift-cards"
+          }
+        },
+        "template--16175782396062__ea2aa367-ad3e-4b1f-bfec-37171ec43398-item-1": {
+          "type": "item",
+          "settings": {
+            "stretch_image": false,
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#054015",
+            "text_color": "#ffffff",
+            "title": "HOLIDAY OPENING HOURS",
+            "content": "<p><strong>Dullstroom </strong>store open daily from 7 AM to 5 PM. Closed Only on Christmas Day.</p><p><strong>Illovo</strong> store open daily from 9 AM to 5 PM.    24 December from 9 AM to 2 PM. Closed from 25 December reopens 3 January 2026.</p><p></p>",
+            "content_position": "top_left",
+            "button_background": "#ffffff",
+            "button_text_color": "#f71b1b",
+            "button_text": "",
+            "button_link": "https://www.flyfishing.co.za/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "template--16175782396062__ea2aa367-ad3e-4b1f-bfec-37171ec43398-item-2",
+        "template--16175782396062__ea2aa367-ad3e-4b1f-bfec-37171ec43398-item-1"
+      ],
+      "settings": {
+        "expand_items": true,
+        "section_size": "small",
+        "stack_mobile": true
+      }
+    },
+    "ebd6ca4a-942c-4b9e-bc1f-af665d0fff38": {
+      "type": "featured-product",
+      "blocks": {
+        "template--16175782396062__ebd6ca4a-942c-4b9e-bc1f-af665d0fff38-product_meta-1": {
+          "type": "product_meta",
+          "settings": {
+            "show_vendor": true,
+            "show_sku": false,
+            "show_reviews_badge": false,
+            "show_share_buttons": false
+          }
+        },
+        "template--16175782396062__ebd6ca4a-942c-4b9e-bc1f-af665d0fff38-featured_description-1": {
+          "type": "featured_description",
+          "settings": {}
+        },
+        "template--16175782396062__ebd6ca4a-942c-4b9e-bc1f-af665d0fff38-variant_selector-1": {
+          "type": "variant_selector",
+          "disabled": true,
+          "settings": {
+            "selector_mode": "block",
+            "color_mode": "color",
+            "variant_image_options": "",
+            "show_quantity_selector": true,
+            "show_taxes_included": false,
+            "show_inventory_quantity": false,
+            "low_inventory_threshold": 0,
+            "progress_bar_max_value": 50
+          }
+        },
+        "template--16175782396062__ebd6ca4a-942c-4b9e-bc1f-af665d0fff38-buy_buttons-1": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_payment_button": true,
+            "show_gift_card_recipient": true
+          }
+        }
+      },
+      "block_order": [
+        "template--16175782396062__ebd6ca4a-942c-4b9e-bc1f-af665d0fff38-product_meta-1",
+        "template--16175782396062__ebd6ca4a-942c-4b9e-bc1f-af665d0fff38-featured_description-1",
+        "template--16175782396062__ebd6ca4a-942c-4b9e-bc1f-af665d0fff38-variant_selector-1",
+        "template--16175782396062__ebd6ca4a-942c-4b9e-bc1f-af665d0fff38-buy_buttons-1"
+      ],
+      "settings": {
+        "product": "orvis-fly-fishing-loaded-lanyard",
+        "title": "THE GIFT EVERY ANGLER WANTS",
+        "link_title": "View details",
+        "link_url": "shopify://products/orvis-fly-fishing-loaded-lanyard",
+        "image_size": "small",
+        "enable_image_zoom": true,
+        "enable_video_looping": false,
+        "zoom_effect": "outside",
+        "carousel_effect": "fade"
+      }
+    },
+    "6abe4d45-9acd-4671-aa97-22f203ee66e0": {
+      "type": "collection-list",
+      "blocks": {
+        "template--16175782396062__6abe4d45-9acd-4671-aa97-22f203ee66e0-collection-1": {
+          "type": "collection",
+          "settings": {
+            "collection": "caps",
+            "link": "https://www.flyfishing.co.za/collections/caps"
+          }
+        },
+        "template--16175782396062__6abe4d45-9acd-4671-aa97-22f203ee66e0-collection-2": {
+          "type": "collection",
+          "settings": {
+            "collection": "fly-packs",
+            "link": ""
+          }
+        },
+        "template--16175782396062__6abe4d45-9acd-4671-aa97-22f203ee66e0-collection-3": {
+          "type": "collection",
+          "settings": {
+            "collection": "fly-tying-kit",
+            "link": ""
+          }
+        },
+        "template--16175782396062__6abe4d45-9acd-4671-aa97-22f203ee66e0-collection-4": {
+          "type": "collection",
+          "settings": {
+            "collection": "fly-boxes",
+            "link": ""
+          }
+        },
+        "template--16175782396062__6abe4d45-9acd-4671-aa97-22f203ee66e0-collection-5": {
+          "type": "collection",
+          "settings": {
+            "collection": "shirts-and-t-shirts",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16175782396062__6abe4d45-9acd-4671-aa97-22f203ee66e0-collection-1",
+        "template--16175782396062__6abe4d45-9acd-4671-aa97-22f203ee66e0-collection-2",
+        "template--16175782396062__6abe4d45-9acd-4671-aa97-22f203ee66e0-collection-3",
+        "template--16175782396062__6abe4d45-9acd-4671-aa97-22f203ee66e0-collection-4",
+        "template--16175782396062__6abe4d45-9acd-4671-aa97-22f203ee66e0-collection-5"
+      ],
+      "settings": {
+        "title": "POPULAR CATEGORIES",
+        "link_title": "View all",
+        "link": "shopify://collections",
+        "round_images": true,
+        "show_collection_title": true
+      }
+    }
+  },
+  "order": [
+    "acfbcfee-d1ac-4915-9b0a-3651e3c763de",
+    "main",
+    "promotion_list_FNbTdz",
+    "1653739159b0e443a5",
+    "75c3d147-f608-46c1-bcad-274c5203505a",
+    "7c06ef2e-239d-499e-88f5-6196e17b5a1c",
+    "collection_with_image_i7ADMb",
+    "collection_with_image_UtzdRM",
+    "ea2aa367-ad3e-4b1f-bfec-37171ec43398",
+    "ebd6ca4a-942c-4b9e-bc1f-af665d0fff38",
+    "6abe4d45-9acd-4671-aa97-22f203ee66e0"
+  ]
+}

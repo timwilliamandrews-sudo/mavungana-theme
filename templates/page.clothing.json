@@ -1,0 +1,109 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "6cfbf5bc-db55-4305-b68a-a9fef345be5e": {
+      "type": "collection-list",
+      "blocks": {
+        "template--16290284568734__6cfbf5bc-db55-4305-b68a-a9fef345be5e-collection-1": {
+          "type": "collection",
+          "settings": {
+            "collection": "shirts-and-t-shirts",
+            "link": ""
+          }
+        },
+        "template--16290284568734__6cfbf5bc-db55-4305-b68a-a9fef345be5e-collection-5": {
+          "type": "collection",
+          "settings": {
+            "collection": "pants-and-shorts",
+            "link": ""
+          }
+        },
+        "template--16290284568734__6cfbf5bc-db55-4305-b68a-a9fef345be5e-collection-6": {
+          "type": "collection",
+          "settings": {
+            "collection": "hoodies-fleeces",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16290284568734__6cfbf5bc-db55-4305-b68a-a9fef345be5e-collection-1",
+        "template--16290284568734__6cfbf5bc-db55-4305-b68a-a9fef345be5e-collection-5",
+        "template--16290284568734__6cfbf5bc-db55-4305-b68a-a9fef345be5e-collection-6"
+      ],
+      "settings": {
+        "title": "CLOTHING",
+        "link_title": "View all",
+        "link": "shopify://collections",
+        "round_images": true,
+        "show_collection_title": true
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "7f54f9fc-1578-4ef3-8656-74033fe083d0": {
+      "type": "collection-list",
+      "blocks": {
+        "template--16290284568734__7f54f9fc-1578-4ef3-8656-74033fe083d0-collection-1": {
+          "type": "collection",
+          "settings": {
+            "collection": "caps",
+            "link": ""
+          }
+        },
+        "template--16290284568734__7f54f9fc-1578-4ef3-8656-74033fe083d0-collection-2": {
+          "type": "collection",
+          "settings": {
+            "collection": "buffs-and-sun-masks",
+            "link": ""
+          }
+        },
+        "template--16290284568734__7f54f9fc-1578-4ef3-8656-74033fe083d0-collection-3": {
+          "type": "collection",
+          "settings": {
+            "collection": "gloves-and-belts",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--16290284568734__7f54f9fc-1578-4ef3-8656-74033fe083d0-collection-1",
+        "template--16290284568734__7f54f9fc-1578-4ef3-8656-74033fe083d0-collection-2",
+        "template--16290284568734__7f54f9fc-1578-4ef3-8656-74033fe083d0-collection-3"
+      ],
+      "settings": {
+        "title": "",
+        "link_title": "View all",
+        "link": "shopify://collections",
+        "round_images": true,
+        "show_collection_title": true
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "title": "Newsletter",
+        "content": "<p>Get a heads-up on exciting trips, in-store specials and other fishy news.</p>",
+        "background": "#e7e2de",
+        "text": "#000000"
+      }
+    }
+  },
+  "order": [
+    "6cfbf5bc-db55-4305-b68a-a9fef345be5e",
+    "main",
+    "7f54f9fc-1578-4ef3-8656-74033fe083d0",
+    "newsletter"
+  ]
+}

@@ -1,0 +1,133 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "settings": {
+        "background": "#105BFC",
+        "text_color": "#eef3ef",
+        "text": "Fast delivery from R99 anywhere in South Africa",
+        "text_position": "left",
+        "link": "",
+        "show_newsletter": false,
+        "newsletter_button": "Subscribe & Save",
+        "newsletter_title": "Newsletter",
+        "newsletter_content": "<p>A short sentence describing what someone will receive by subscribing</p>"
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "7d58cebd-7396-49f1-9019-f2c5f1d0b97f": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Shop",
+            "image_1_heading": "Christmas Catalogue",
+            "image_1_text": "Shop now",
+            "image_1_link": "shopify://pages/festive-gifting-ideas",
+            "image_2_heading": "Best online fly selection",
+            "image_2_text": "Tell your story",
+            "image_2_link": ""
+          }
+        },
+        "8dd4b4a8-5fc6-4fcc-b97b-17ac8c5b6746": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Guided Trips",
+            "image_1": "shopify://shop_images/wild_trout_patagonia_1ddfcc32-db4d-4564-85b3-2b821fc7501d.jpg",
+            "image_1_heading": "Jurassic Lake",
+            "image_1_text": "Join us for a trip of a lifetime",
+            "image_1_link": "shopify://pages/argentina-jurassic-lake",
+            "image_2": "shopify://shop_images/tigerfish_south_africa.jpg",
+            "image_2_heading": "Pongola Tiger's",
+            "image_2_text": "The Southern most point to catch a Tiger",
+            "image_2_link": "shopify://pages/pongola"
+          }
+        },
+        "a9fba962-9af3-4bda-9c0b-44a5715ca337": {
+          "type": "mega_menu",
+          "disabled": true,
+          "settings": {
+            "menu_item": "dullstroom fishing",
+            "image_1": "shopify://shop_images/dullstroom_trout_d4b45a8e-e0aa-4451-b82c-688d89d15920.jpg",
+            "image_1_heading": "Private Guiding",
+            "image_1_text": "Book Now",
+            "image_1_link": "shopify://pages/enhance-your-skills-with-private-guiding-on-exclusive-waters-1",
+            "image_2_heading": "",
+            "image_2_text": "",
+            "image_2_link": ""
+          }
+        },
+        "c0250ae0-efaf-4f85-87fa-1acbfa414fcd": {
+          "type": "mega_menu",
+          "disabled": true,
+          "settings": {
+            "menu_item": "Other Services",
+            "image_1": "shopify://shop_images/Untitled-1_a2e190e0-a279-43ca-addc-7d4f1f80e699.jpg",
+            "image_1_heading": "Guided Fishing",
+            "image_1_text": "Join a guide",
+            "image_1_link": "shopify://pages/enhance-your-skills-with-private-guiding-on-exclusive-waters-1",
+            "image_2": "shopify://shop_images/Untitle2_f7102b16-644f-4d22-b60d-5cdf40098672.jpg",
+            "image_2_heading": "Self Guided",
+            "image_2_text": "Book one of our Dullstoom waters",
+            "image_2_link": "shopify://pages/dullstroom-day-waters"
+          }
+        },
+        "mega_menu_8rCkxV": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "",
+            "image_1_heading": "Your image",
+            "image_1_text": "Tell your story",
+            "image_1_link": "",
+            "image_2_heading": "Your image",
+            "image_2_text": "Tell your story",
+            "image_2_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "7d58cebd-7396-49f1-9019-f2c5f1d0b97f",
+        "8dd4b4a8-5fc6-4fcc-b97b-17ac8c5b6746",
+        "a9fba962-9af3-4bda-9c0b-44a5715ca337",
+        "c0250ae0-efaf-4f85-87fa-1acbfa414fcd",
+        "mega_menu_8rCkxV"
+      ],
+      "custom_css": [],
+      "settings": {
+        "enable_sticky_header": true,
+        "logo": "shopify://shop_images/Mavungana_Round_Logo_with_R.png",
+        "logo_max_width": 70,
+        "mobile_logo_max_width": 50,
+        "show_locale_selector": false,
+        "show_country_selector": false,
+        "navigation_menu": "main-menu",
+        "navigation_mobile_menu": "main-menu",
+        "customer_account_menu": "customer-account-main-menu",
+        "desktop_navigation_layout": "inline",
+        "desktop_navigation_open_trigger": "hover",
+        "show_navigation_social_media": true,
+        "navigation_phone_number": "+27 13 254 0270",
+        "navigation_email": "info@flyfishing.co.za",
+        "show_condensed_search": true,
+        "show_search_filter": true,
+        "search_menu": "",
+        "show_search_menu_title": true
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

@@ -1,0 +1,317 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1653645060a295758f": {
+      "type": "slideshow",
+      "blocks": {
+        "1653645060284e772e-0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/elv_slide.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 56,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "1653645060284e772e-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/stroble_slide.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 54,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "image_zPdwmd": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/jurassic_lake_banner_2.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 30,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "66d05790-d4b9-4d3e-aa71-fb60d39d2291": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/jurassic_lake_banner_1.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 32,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        },
+        "b1b45e93-0e54-4bf0-bf7c-73b72ffe4808": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/elv_slide_2.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 28,
+            "text_color": "#ffffff",
+            "title": "",
+            "content": "",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "button_text": "Button",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "1653645060284e772e-0",
+        "1653645060284e772e-1",
+        "image_zPdwmd",
+        "66d05790-d4b9-4d3e-aa71-fb60d39d2291",
+        "b1b45e93-0e54-4bf0-bf7c-73b72ffe4808"
+      ],
+      "settings": {
+        "edge_to_edge": true,
+        "section_size": "preserve_ratio",
+        "carousel_effect": "slide",
+        "autoplay": true,
+        "cycle_speed": 3
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "16536462930e72aeed": {
+      "type": "mosaic",
+      "blocks": {
+        "165364629362a876b7-0": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/PHOTO-2024-12-10-14-51-11_2.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-3": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/24312817_2175721309120149_8878792404991696241_n.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Mavungana_Flyfishing_Trout_Jurassic_Lake.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 0,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_center",
+            "button_background": "#000000",
+            "button_text_color": "#f3f4f4",
+            "button_text": "ENQUIRE NOW",
+            "link": "shopify://pages/contact"
+          }
+        },
+        "165364629362a876b7-1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/image00076.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        },
+        "165364629362a876b7-4": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Trout_on_Jurassic_Lake_Argentina.jpg",
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#f3f4f4",
+            "text_color": "#4f5558",
+            "title": "",
+            "content": "",
+            "content_position": "top_left",
+            "button_background": "#4f5558",
+            "button_text_color": "#f3f4f4",
+            "button_text": "Learn more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "165364629362a876b7-0",
+        "165364629362a876b7-3",
+        "165364629362a876b7-2",
+        "165364629362a876b7-1",
+        "165364629362a876b7-4"
+      ],
+      "settings": {
+        "section_size": "medium"
+      }
+    },
+    "promotion_list_9VdE4c": {
+      "type": "promotion-list",
+      "blocks": {
+        "item_4mpJDA": {
+          "type": "item",
+          "settings": {
+            "stretch_image": false,
+            "show_overlay": false,
+            "overlay_opacity": 50,
+            "background": "#231e20",
+            "text_color": "#ffffff",
+            "title": "TESTIMONIAL",
+            "content": "<p>Lejean thank you, it was a magic trip we appreciated all the efforts of juggling itineraries until we got it to work. Thank you for your part played. <br/><br/>On arrival staff were amazing and understanding with our missing baggage, Sylvia was exceptional in following up communicating  and getting it to us on day 2. <br/>Everyone rallied around to ensure we were able to fish – they are an exceptional, professional team who made the experience memorable for our family. Even to the last minute of  the last day the guides were willing to fish on. The lodge was just amazing, catching trout that would be a record catch by SA standards by all members of the family, and of course there were the ones that got away that will always be the fisherman’s reason to fish again…the Guides, the meals and hospitality was amazing. <br/><br/>Epic memories were made & a big thank you.<br/>- Mike Capon -</p>",
+            "content_position": "middle_center",
+            "button_background": "#ffffff",
+            "button_text_color": "#6f42ef",
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_4mpJDA"
+      ],
+      "settings": {
+        "expand_items": true,
+        "section_size": "medium",
+        "stack_mobile": true
+      }
+    },
+    "1653645065fa02b43f": {
+      "type": "blog-posts",
+      "settings": {
+        "blog": "trout",
+        "blog_posts_count": 3,
+        "title": "Blog posts",
+        "link_title": "View all",
+        "show_category": true,
+        "show_author": true,
+        "show_date": true,
+        "show_excerpt": false,
+        "stack_mobile": false
+      }
+    },
+    "1653647112fc1d5227": {
+      "type": "video",
+      "settings": {
+        "title": "VIDEO",
+        "video_url": "https://www.youtube.com/watch?v=w27T2Cd7WLU",
+        "image": "shopify://shop_images/image00093.jpg"
+      }
+    },
+    "custom_liquid_6ejWn9": {
+      "type": "custom-liquid",
+      "settings": {
+        "title": "READ OUR FEATURED ARTICLE IN  our featured article in The Complete Fly Fisherman here",
+        "include_margins": true,
+        "liquid": "<p style=\"color: black;\">To purchase the full TCFF Issue click <a href=\"https://www.completeflyfisherman.com/the-fly-fishing-gift-shoppe/single-digital-issues\" style=\"color: blue;\">here</a>.</p>\n<span style=\"color: black\n;\">**OR** Download the PDF for offline reading: <a href=\"https://cdn.shopify.com/s/files/1/0601/2744/5150/files/lake_strobel.pdf?v=1718632945\" download=\"ash_river_article.pdf\" style=\"color: blue;\">here</a>.</span>\n<div style=\"position: relative; width: 100%; height: 0; padding-top: 56.25%; /* Aspect ratio for 16:9 videos */\">\n  <iframe src=\"https://cdn.shopify.com/s/files/1/0601/2744/5150/files/lake_strobel.pdf?v=1718632945\" style=\"position: absolute; top: 0; left: 0; width: 100%; height: 100%;\"></iframe>\n</div>"
+      }
+    },
+    "165437247181be04fa": {
+      "type": "collection-with-image",
+      "settings": {
+        "collection": "jurrasic-lake-must-haves",
+        "products_count": 8,
+        "show_quick_buy": true,
+        "background": "#ffffff",
+        "text_color": "#000000",
+        "title": "Jurassic Lake Must Have's",
+        "content": "A selection of must have's hand picked by our guides ...",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "button_text": "",
+        "button_link": ""
+      }
+    },
+    "1653739159b0e443a5": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "collection": "",
+        "title": "Featured collection",
+        "products_count": 12,
+        "layout": "vertical",
+        "stack_products": false,
+        "show_quick_buy": false,
+        "link_title": "View all",
+        "link_url": ""
+      }
+    }
+  },
+  "order": [
+    "1653645060a295758f",
+    "main",
+    "16536462930e72aeed",
+    "promotion_list_9VdE4c",
+    "1653645065fa02b43f",
+    "1653647112fc1d5227",
+    "custom_liquid_6ejWn9",
+    "165437247181be04fa",
+    "1653739159b0e443a5"
+  ]
+}

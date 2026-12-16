@@ -1,0 +1,320 @@
+{%- comment -%}
+  Rod and reel results: pill filters rendered from collection.filters (Search & Discovery), active filter chips,
+  sort, count and the product grid. Filter values are plain links, so filtering works without JavaScript;
+  assets/mav-rod-finder.js upgrades them to update in place through the Section Rendering API.
+{%- endcomment -%}
+{%- liquid
+  assign hidden_labels = section.settings.hidden_filters | downcase | split: ','
+  assign hidden_list = '|'
+  for label in hidden_labels
+    assign hidden_list = hidden_list | append: label | strip | append: '|'
+  endfor
+  assign hidden_list = hidden_list | replace: ' |', '|' | replace: '| ', '|'
+
+  assign weight_filter = nil
+  assign length_filter = nil
+  assign weight_order = ''
+  assign length_order = ''
+  assign active_count = 0
+  for filter in collection.filters
+    if filter.type == 'list'
+      assign active_count = active_count | plus: filter.active_values.size
+    endif
+    if filter.param_name == 'filter.p.m.custom.custom_line_weight'
+      assign weight_filter = filter
+    elsif filter.param_name == 'filter.p.m.custom.custom_rod_length'
+      assign length_filter = filter
+    endif
+  endfor
+
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+  assign count_text = section.settings.count_text | escape | replace: '[count]', collection.products_count | replace: '[total]', collection.all_products_count
+  assign grid_classes = '1/3--tablet 1/' | append: section.settings.products_per_row | append: '--lap-and-up'
+  assign power_scale = section.settings.power_scale | split: ','
+  assign depth_labels = section.settings.depth_labels | split: ','
+  assign active_density = ''
+  for filter in collection.filters
+    if filter.param_name == 'filter.p.m.custom.line_density'
+      for value in filter.active_values
+        assign active_density = active_density | append: '|' | append: value.value | append: '|'
+      endfor
+    endif
+  endfor
+-%}
+{%- if weight_filter -%}{%- capture weight_order -%}{%- render 'mav-rod-values', filter: weight_filter -%}{%- endcapture -%}{%- endif -%}
+{%- if length_filter -%}{%- capture length_order -%}{%- render 'mav-rod-values', filter: length_filter -%}{%- endcapture -%}{%- endif -%}
+
+{{ 'mav-rod-finder.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.card_style == 'line' -%}{{ 'mav-line-depth.css' | asset_url | stylesheet_tag }}{%- endif -%}
+<script src="{{ 'mav-rod-finder.js' | asset_url }}" defer></script>
+
+<mav-rod-results id="mav-rod-results" class="mav-rf mav-rf-results" section-id="{{ section.id }}">
+  <div data-rod-dynamic data-count="{{ collection.products_count }}">
+    <div class="mav-rf-bar">
+      <div class="container mav-rf-bar__inner">
+        {%- if section.settings.filter_label != blank -%}
+          <span class="mav-rf-bar__label">{{ section.settings.filter_label | escape }}</span>
+        {%- endif -%}
+
+        {%- for filter in collection.filters -%}
+          {%- assign filter_label = filter.label | downcase | strip -%}
+          {%- assign hidden_needle = '|' | append: filter_label | append: '|' -%}
+          {%- if filter.type != 'list' or hidden_list contains hidden_needle -%}{%- continue -%}{%- endif -%}
+          {%- capture order -%}{%- render 'mav-rod-values', filter: filter -%}{%- endcapture -%}
+          {%- assign indexes = order | split: ',' -%}
+
+          <details class="mav-rf-pill" data-param="{{ filter.param_name | escape }}">
+            <summary class="mav-rf-pill__button{% if filter.active_values.size > 0 %} is-on{% endif %}">
+              {{- filter.label | escape -}}
+              {%- if filter.active_values.size > 0 -%}<span class="mav-rf-pill__count">{{ filter.active_values.size }}</span>{%- endif -%}
+              {%- render 'icon', icon: 'arrow-bottom' -%}
+            </summary>
+            <div class="mav-rf-pop">
+              <p class="mav-rf-pop__title">{{ filter.label | escape }}</p>
+              {%- if filter.param_name == 'filter.p.m.custom.reel_stopping_power' and section.settings.power_hint != blank -%}
+                <p class="mav-rf-pop__hint">{{ section.settings.power_hint | escape }}</p>
+              {%- elsif filter.param_name == 'filter.p.m.custom.line_density' and section.settings.depth_hint != blank -%}
+                <p class="mav-rf-pop__hint">{{ section.settings.depth_hint | escape }}</p>
+              {%- elsif filter.param_name == 'filter.p.m.custom.line_coating' and section.settings.coating_hint != blank -%}
+                <p class="mav-rf-pop__hint">{{ section.settings.coating_hint | escape }}</p>
+              {%- endif -%}
+              <div class="mav-rf-values">
+                {%- for index in indexes -%}
+                  {%- assign position = index | plus: 0 -%}
+                  {%- assign value = filter.values[position] -%}
+                  {%- if value.count == 0 and value.active == false -%}
+                    <span class="mav-rf-value is-disabled" aria-disabled="true">{{ value.label | escape }} <span class="mav-rf-value__count">0</span></span>
+                  {%- else -%}
+                    <a
+                      class="mav-rf-value{% if value.active %} is-active{% endif %}"
+                      href="{% if value.active %}{{ value.url_to_remove }}{% else %}{{ value.url_to_add }}{% endif %}"
+                      rel="nofollow"
+                      data-rod-link
+                      data-filter-value
+                      data-param="{{ filter.param_name | escape }}"
+                      data-value="{{ value.value | escape }}"
+                      {% if value.active %}aria-current="true"{% endif %}
+                    >
+                      {{- value.label | escape }} <span class="mav-rf-value__count">{{ value.count }}</span>
+                    </a>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+              <div class="mav-rf-pop__foot">
+                <button type="button" class="mav-rf-link" data-clear-param="{{ filter.param_name | escape }}">{{ section.settings.clear_label | escape }}</button>
+                <button type="button" class="mav-rf-link" data-pop-close>{{ section.settings.done_label | escape }}</button>
+              </div>
+            </div>
+          </details>
+        {%- endfor -%}
+
+        <label class="mav-rf-sort">
+          <span>{{ section.settings.sort_label | escape }}</span>
+          <select data-sort>
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+            {%- endfor -%}
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="container">
+      {%- if active_count > 0 -%}
+        <div class="mav-rf-active">
+          {%- for filter in collection.filters -%}
+            {%- if filter.type == 'list' -%}
+              {%- for value in filter.active_values -%}
+                <a class="mav-rf-chip" href="{{ value.url_to_remove }}" rel="nofollow" data-rod-link data-filter-value data-param="{{ filter.param_name | escape }}" data-value="{{ value.value | escape }}">
+                  <span class="mav-rf-chip__key">{{ filter.label | escape }}:</span> {{ value.label | escape }}
+                  {%- render 'icon', icon: 'close' -%}
+                </a>
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <span class="mav-rf-legend" data-guide-legend hidden>{{ section.settings.guide_legend | escape }}</span>
+          <a class="mav-rf-link" href="{{ collection.url }}?sort_by={{ sort_by }}" rel="nofollow" data-rod-link data-clear-all>{{ section.settings.clear_all_label | escape }}</a>
+        </div>
+      {%- endif -%}
+
+      <p class="mav-rf-count">{{ count_text }}</p>
+
+      {%- if collection.products_count == 0 -%}
+        <div class="mav-rf-box mav-rf-empty">
+          <h3 class="mav-rf-empty__title">{{ section.settings.empty_title | escape }}</h3>
+          <p>{{ section.settings.empty_text | escape }}</p>
+          <div class="mav-rf-empty__actions">
+            {%- for filter in collection.filters -%}
+              {%- if filter.type == 'list' and filter.active_values.size > 0 -%}
+                <button type="button" class="button button--secondary button--small" data-clear-param="{{ filter.param_name | escape }}">
+                  {{- section.settings.empty_remove_label | escape | replace: '[filter]', filter.label -}}
+                </button>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if section.settings.ask_label != blank and section.settings.ask_link != blank -%}
+              <a class="button button--primary button--small" href="{{ section.settings.ask_link }}">{{ section.settings.ask_label | escape }}</a>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- else -%}
+        {%- paginate collection.products by section.settings.products_per_page -%}
+          <div class="card mav-rf-grid">
+            <div class="product-list product-list--collection">
+              {%- for product in collection.products -%}
+                {%- if section.settings.card_style == 'line' -%}
+                  {%- render 'mav-line-card',
+                    product: product,
+                    grid_classes: grid_classes,
+                    weight_filter: weight_filter,
+                    weight_order: weight_order,
+                    active_density: active_density,
+                    depth_labels: depth_labels,
+                    salt_label: section.settings.salt_label,
+                    fresh_label: section.settings.fresh_label,
+                    tropical_label: section.settings.tropical_label,
+                    depth_label: section.settings.depth_label,
+                    depth_title: section.settings.depth_title,
+                    taper_label: section.settings.taper_label,
+                    weights_label: section.settings.weights_label,
+                    button_label: section.settings.card_button,
+                    fit_button_label: section.settings.card_button_fit,
+                    show_note: section.settings.show_note,
+                    show_photo: section.settings.show_line_photo
+                  -%}
+                  {%- continue -%}
+                {%- endif -%}
+                {%- if section.settings.card_style == 'reel' -%}
+                  {%- render 'mav-reel-card',
+                    product: product,
+                    grid_classes: grid_classes,
+                    weight_filter: weight_filter,
+                    power_scale: power_scale,
+                    salt_label: section.settings.salt_label,
+                    fresh_label: section.settings.fresh_label,
+                    power_label: section.settings.power_label,
+                    sizes_label: section.settings.sizes_label,
+                    button_label: section.settings.card_button,
+                    fit_button_label: section.settings.card_button_fit,
+                    show_note: section.settings.show_note
+                  -%}
+                  {%- continue -%}
+                {%- endif -%}
+                {%- render 'mav-rod-card',
+                  product: product,
+                  grid_classes: grid_classes,
+                  weight_filter: weight_filter,
+                  weight_order: weight_order,
+                  length_filter: length_filter,
+                  length_order: length_order,
+                  weights_label: section.settings.weights_label,
+                  lengths_label: section.settings.lengths_label,
+                  action_label: section.settings.action_label,
+                  pieces_label: section.settings.pieces_label,
+                  button_label: section.settings.card_button,
+                  show_note: section.settings.show_note
+                -%}
+              {%- endfor -%}
+            </div>
+            {%- render 'pagination', paginate: paginate -%}
+          </div>
+        {%- endpaginate -%}
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.settings.show_description and collection.description != blank -%}
+    <div class="container">
+      <div class="mav-rf-box mav-rf-description rte">{{ collection.description }}</div>
+    </div>
+  {%- endif -%}
+</mav-rod-results>
+
+{% schema %}
+{
+  "name": "Mav finder results",
+  "tag": "section",
+  "class": "shopify-section--mav-rod-results",
+  "enabled_on": { "templates": ["collection"] },
+  "settings": [
+    { "type": "header", "content": "Filters" },
+    { "type": "paragraph", "content": "Filters and their order come from Search & Discovery. Products with several weights match on each weight separately." },
+    { "type": "text", "id": "filter_label", "label": "Label before the filters", "default": "Filter" },
+    {
+      "type": "text",
+      "id": "hidden_filters",
+      "label": "Filters to hide",
+      "info": "Filter names, separated by commas.",
+      "default": "Product type, Size"
+    },
+    { "type": "text", "id": "clear_label", "label": "Clear one filter", "default": "Clear" },
+    { "type": "text", "id": "done_label", "label": "Close filter", "default": "Done" },
+    { "type": "text", "id": "clear_all_label", "label": "Clear all filters", "default": "Clear all" },
+    { "type": "text", "id": "guide_legend", "label": "Label for filters set by the finder", "default": "set by the rod finder" },
+    { "type": "text", "id": "sort_label", "label": "Sort label", "default": "Sort" },
+    {
+      "type": "text",
+      "id": "count_text",
+      "label": "Results count",
+      "info": "[count] is the matching rods, [total] all rods in the collection.",
+      "default": "[count] of [total] rods"
+    },
+    { "type": "header", "content": "Product cards" },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "Card",
+      "options": [
+        { "value": "rod", "label": "Rod" },
+        { "value": "reel", "label": "Reel" },
+        { "value": "line", "label": "Line" }
+      ],
+      "default": "rod"
+    },
+    { "type": "select", "id": "products_per_row", "label": "Products per row on desktop", "options": [ { "value": "3", "label": "3" }, { "value": "4", "label": "4" } ], "default": "4" },
+    { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 12, "max": 48, "step": 4, "default": 36 },
+    { "type": "text", "id": "weights_label", "label": "Line weights label (screen readers)", "default": "Line weights" },
+    { "type": "text", "id": "lengths_label", "label": "Rod: lengths label", "default": "Lengths" },
+    { "type": "text", "id": "action_label", "label": "Rod: action label", "default": "Action" },
+    { "type": "text", "id": "pieces_label", "label": "Rod: pieces label", "default": "Pieces" },
+    { "type": "text", "id": "card_button", "label": "Card button", "default": "Choose size" },
+    { "type": "text", "id": "card_button_fit", "label": "Reel and line: button when a variant fits the filters", "default": "Choose this size" },
+    { "type": "text", "id": "salt_label", "label": "Reel and line: saltwater tag", "default": "Salt-safe" },
+    { "type": "text", "id": "fresh_label", "label": "Reel and line: freshwater tag", "default": "Freshwater" },
+    { "type": "checkbox", "id": "show_line_photo", "label": "Line: show the product photo", "info": "The depth graphic always shows.", "default": true },
+    { "type": "text", "id": "tropical_label", "label": "Line: tropical tag", "default": "Tropical" },
+    { "type": "text", "id": "depth_label", "label": "Line: depth label", "default": "Depth" },
+    { "type": "text", "id": "depth_title", "label": "Line: depth graphic description (screen readers)", "default": "Depth in the water:" },
+    { "type": "text", "id": "depth_labels", "label": "Line: depth graphic bands", "info": "Top to bottom, separated by commas.", "default": "Top, Middle, Deep" },
+    { "type": "text", "id": "taper_label", "label": "Line: taper label", "default": "Taper" },
+    { "type": "textarea", "id": "depth_hint", "label": "Line: explanation in the Depth filter", "default": "Top: Floating. Middle: Hover, Intermediate. Deep: Sink tip, Sinking." },
+    { "type": "textarea", "id": "coating_hint", "label": "Line: explanation in the Coating filter", "default": "Tropical is for water above about 27 °C, fresh or salt." },
+    { "type": "text", "id": "sizes_label", "label": "Reel: sizes label (screen readers)", "default": "Sizes" },
+    { "type": "text", "id": "power_label", "label": "Reel: stopping power label", "default": "Stopping power" },
+    {
+      "type": "text",
+      "id": "power_scale",
+      "label": "Reel: stopping power scale",
+      "info": "Lowest first, separated by commas. Must match the values in the product metafield.",
+      "default": "Light, Medium, Strong, Big game"
+    },
+    {
+      "type": "textarea",
+      "id": "power_hint",
+      "label": "Reel: explanation in the Stopping Power filter",
+      "default": "Light: click & pawl or under 2 kg. Medium: 2 to 5 kg of drag. Strong: 5 to 8 kg. Big game: 8 kg and over."
+    },
+    { "type": "checkbox", "id": "show_note", "label": "Show guide note", "info": "From the product metafield custom.guide_note, when filled in.", "default": true },
+    { "type": "header", "content": "No results" },
+    { "type": "text", "id": "empty_title", "label": "Heading", "default": "No rod ticks every box" },
+    { "type": "textarea", "id": "empty_text", "label": "Text", "default": "That's a rare combination in stock right now. Loosen one filter, or ask a guide and we'll find or order the right rod." },
+    { "type": "text", "id": "empty_remove_label", "label": "Remove filter button", "info": "[filter] is replaced by the filter name.", "default": "Remove [filter]" },
+    { "type": "text", "id": "ask_label", "label": "Ask a guide button", "default": "Ask a guide" },
+    { "type": "url", "id": "ask_link", "label": "Ask a guide link" },
+    { "type": "header", "content": "Collection description" },
+    { "type": "checkbox", "id": "show_description", "label": "Show the collection description below the products", "default": true }
+  ],
+  "presets": [
+    { "name": "Mav finder results" }
+  ]
+}
+{% endschema %}
