@@ -208,10 +208,11 @@
         "tile_lines": {
           "type": "tile",
           "settings": {
+            "image": "shopify://shop_images/linha_de_fly_rio_elite_predator_warmwater_intermediate_tip_193863_1_5ccbbd9192584c2a0e02666901a278e9.webp",
             "art": "line",
             "title": "Fly lines",
             "text": "A fresh line every season",
-            "url": "/collections/fly-lines",
+            "url": "shopify://collections/fly-lines",
             "highlight": false
           }
         },
