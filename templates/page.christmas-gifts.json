@@ -186,10 +186,11 @@
         "tile_rods": {
           "type": "tile",
           "settings": {
+            "image": "shopify://shop_images/loop-7x-rod-4mf-1.jpg",
             "art": "rod",
             "title": "Fly rods",
             "text": "Every rod in stock",
-            "url": "/collections/fly-rods",
+            "url": "shopify://collections/fly-rods",
             "highlight": false
           }
         },
