@@ -1,0 +1,49 @@
+{%- comment -%}
+  Christmas delivery cut-off strip as its own section, for the home page (or any template).
+  Same look as the strip at the top of the gift hero (christmas-gifts.css), plus an optional link.
+{%- endcomment -%}
+{%- liquid
+  assign has_content = false
+  if section.settings.title != blank or section.settings.cutoff_1 != blank or section.settings.cutoff_2 != blank or section.settings.cutoff_3 != blank
+    assign has_content = true
+  endif
+-%}
+
+{%- if has_content -%}
+  {{ 'christmas-gifts.css' | asset_url | stylesheet_tag }}
+
+  <div class="mav xg" style="--xg-gold: {{ section.settings.colour }};">
+    <div class="xg-cutoff" role="note">
+      <div class="mav-wrap">
+        {%- if section.settings.title != blank -%}<b>{{ section.settings.title | escape }}</b>{%- endif -%}
+        {%- if section.settings.cutoff_1 != blank -%}<span>{{ section.settings.cutoff_1 | escape }}</span>{%- endif -%}
+        {%- if section.settings.cutoff_2 != blank -%}<span>{{ section.settings.cutoff_2 | escape }}</span>{%- endif -%}
+        {%- if section.settings.cutoff_3 != blank -%}<span>{{ section.settings.cutoff_3 | escape }}</span>{%- endif -%}
+        {%- if section.settings.link_label != blank and section.settings.link_url != blank -%}
+          <a class="xg-cutoff__link" href="{{ section.settings.link_url }}">{{ section.settings.link_label | escape }} <span aria-hidden="true">→</span></a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Gift cut-off strip",
+  "tag": "div",
+  "class": "shopify-section--gift-cutoffs",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Christmas delivery cut-offs" },
+    { "type": "text", "id": "cutoff_1", "label": "Cut-off 1", "default": "Main centres: order by Fri 18 Dec" },
+    { "type": "text", "id": "cutoff_2", "label": "Cut-off 2", "default": "Regional: order by Wed 16 Dec" },
+    { "type": "text", "id": "cutoff_3", "label": "Cut-off 3", "default": "Gift vouchers: instant, any time up to Christmas morning" },
+    { "type": "paragraph", "content": "Leave all four blank to hide the strip." },
+    { "type": "text", "id": "link_label", "label": "Link label (optional)" },
+    { "type": "url", "id": "link_url", "label": "Link" },
+    { "type": "color", "id": "colour", "label": "Background", "default": "#B8862A" }
+  ],
+  "presets": [
+    { "name": "Gift cut-off strip" }
+  ]
+}
+{% endschema %}

@@ -227,12 +227,68 @@
         "promise_ask"
       ],
       "settings": {}
+    },
+    "beginner": {
+      "type": "gift-beginner",
+      "blocks": {
+        "pack_1": {
+          "type": "pack",
+          "settings": {
+            "product": "standard-trout-pack",
+            "title": ""
+          }
+        },
+        "pack_2": {
+          "type": "pack",
+          "settings": {
+            "product": "river-selection-trout-fly-pack",
+            "title": ""
+          }
+        },
+        "pack_3": {
+          "type": "pack",
+          "settings": {
+            "product": "bass-fly-pack",
+            "title": ""
+          }
+        },
+        "pack_4": {
+          "type": "pack",
+          "settings": {
+            "product": "yellowfish-fly-pack",
+            "title": ""
+          }
+        },
+        "pack_5": {
+          "type": "pack",
+          "settings": {
+            "product": "west-coast-fly-pack",
+            "title": ""
+          }
+        }
+      },
+      "block_order": [
+        "pack_1",
+        "pack_2",
+        "pack_3",
+        "pack_4",
+        "pack_5"
+      ],
+      "settings": {
+        "eyebrow": "Brand new to fly fishing?",
+        "heading": "Give the gift of fly fishing",
+        "kits_title": "Complete fly rod kits",
+        "kits_url": "/collections/beginner-kits",
+        "all_label": "View all fly packs",
+        "all_url": "/collections/fly-packs"
+      }
     }
   },
   "order": [
     "hero",
     "series",
     "shop",
+    "beginner",
     "fillers",
     "vouchers",
     "promises"

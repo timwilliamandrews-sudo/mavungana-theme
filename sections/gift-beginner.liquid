@@ -1,0 +1,129 @@
+{%- comment -%}
+  Christmas gift page: thin "brand new to fly fishing" band. A link to the beginner kits collection,
+  up to 6 hand-picked fly packs with quick "Add" (christmas-gifts.js, same as stocking fillers), and a
+  "view all" link. Packs with more than one variant link to the product page instead.
+{%- endcomment -%}
+{{ 'christmas-gifts.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'christmas-gifts.js' | asset_url }}" defer></script>
+
+<section class="mav xg xg-beginner" id="beginner" aria-labelledby="xg-beginner-{{ section.id }}" data-xg-fillers>
+  <div class="mav-wrap xg-beginner__grid">
+    <div class="xg-beginner__intro">
+      {%- if section.settings.eyebrow != blank -%}<p class="mav-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="xg-beginner__h2" id="xg-beginner-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}<div class="xg-beginner__text">{{ section.settings.text }}</div>{%- endif -%}
+
+      {%- if section.settings.kits_title != blank -%}
+        <a class="xg-kits" href="{{ section.settings.kits_url | default: '#' }}">
+          <span>
+            <b>{{ section.settings.kits_title | escape }}</b>
+            {%- if section.settings.kits_text != blank -%}<small>{{ section.settings.kits_text | escape }}</small>{%- endif -%}
+          </span>
+          <span class="xg-kits__arrow" aria-hidden="true">→</span>
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="xg-beginner__packs">
+      {%- if section.settings.packs_label != blank -%}<p class="xg-label">{{ section.settings.packs_label | escape }}</p>{%- endif -%}
+      <ul class="xg-packs" role="list">
+        {%- for block in section.blocks -%}
+          {%- assign product = block.settings.product -%}
+          {%- if product == blank -%}
+            {%- if request.design_mode -%}
+              <li class="xg-pack" {{ block.shopify_attributes }}><span class="xg-pack__title">Pick a fly pack</span></li>
+            {%- endif -%}
+            {%- continue -%}
+          {%- endif -%}
+          {%- assign variant = product.first_available_variant -%}
+          <li class="xg-pack" {{ block.shopify_attributes }}>
+            <a class="xg-pack__img" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+              {%- if product.featured_media -%}
+                {{ product.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', sizes: '64px', widths: '80,120,160', alt: '' }}
+              {%- endif -%}
+            </a>
+            <div class="xg-pack__body">
+              <a class="xg-pack__title" href="{{ product.url }}">{{ block.settings.title | default: product.title | escape }}</a>
+              <div class="xg-pack__row">
+                <span class="xg-pack__price">
+                  {%- if product.price_varies -%}
+                    {%- assign price_min = product.price_min | money -%}
+                    {{ 'collection.product.from_price_html' | t: price_min: price_min }}
+                  {%- else -%}
+                    {{ product.price | money }}
+                  {%- endif -%}
+                </span>
+                {%- if product.variants.size > 1 -%}
+                  <a class="xg-add" href="{{ product.url }}">{{ section.settings.choose_label | escape }}<span class="mav-visually-hidden">: {{ product.title | escape }}</span></a>
+                {%- elsif variant and variant.available -%}
+                  <button type="button" class="xg-add" data-xg-quick-add="{{ variant.id }}">{{ section.settings.add_label | escape }}<span class="mav-visually-hidden">: {{ product.title | escape }}</span></button>
+                {%- else -%}
+                  <button type="button" class="xg-add" disabled>{{ section.settings.sold_out_label | escape }}</button>
+                {%- endif -%}
+              </div>
+            </div>
+          </li>
+        {%- endfor -%}
+
+        {%- if section.settings.all_label != blank -%}
+          <li class="xg-pack xg-pack--all">
+            <a href="{{ section.settings.all_url | default: '#' }}">{{ section.settings.all_label | escape }} <span aria-hidden="true">→</span></a>
+          </li>
+        {%- endif -%}
+      </ul>
+      <p class="xg-status" data-xg-status role="status" hidden></p>
+    </div>
+  </div>
+
+  <script type="application/json" data-xg-fillers-config>
+    {
+      "added": {{ section.settings.added_label | json }},
+      "error": {{ section.settings.error_label | json }}
+    }
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Gift beginner band",
+  "tag": "div",
+  "class": "shopify-section--gift-beginner",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Brand new to fly fishing?" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Give the gift of fly fishing" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Everything they need for day one: a complete rod kit and a box of proven flies.</p>" },
+    { "type": "header", "content": "Kits link" },
+    { "type": "text", "id": "kits_title", "label": "Title", "info": "Leave blank to hide the link.", "default": "Complete fly rod kits" },
+    { "type": "text", "id": "kits_text", "label": "Text", "default": "Rod, reel and line, matched and ready to fish" },
+    { "type": "url", "id": "kits_url", "label": "Link" },
+    { "type": "header", "content": "Fly packs" },
+    { "type": "text", "id": "packs_label", "label": "Label", "default": "Add a fly pack" },
+    { "type": "text", "id": "all_label", "label": "View all link", "info": "Leave blank to hide.", "default": "View all fly packs" },
+    { "type": "url", "id": "all_url", "label": "View all link URL" },
+    { "type": "text", "id": "add_label", "label": "Add button", "default": "Add" },
+    { "type": "text", "id": "added_label", "label": "Added button", "default": "Added" },
+    { "type": "text", "id": "choose_label", "label": "Link for packs with options", "default": "Choose" },
+    { "type": "text", "id": "sold_out_label", "label": "Sold out", "default": "Sold out" },
+    { "type": "text", "id": "error_label", "label": "Error message", "default": "Sorry, we couldn't add that. Please try again." }
+  ],
+  "blocks": [
+    {
+      "type": "pack",
+      "name": "Fly pack",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "title", "label": "Title (optional)", "info": "Shown instead of the product title." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gift beginner band",
+      "blocks": [
+        { "type": "pack" }, { "type": "pack" }, { "type": "pack" }, { "type": "pack" }, { "type": "pack" }
+      ]
+    }
+  ]
+}
+{% endschema %}
