@@ -68,6 +68,11 @@
   </section>
 </div>
 
+{%- if section.settings.show_snow -%}
+  {{ 'snow.css' | asset_url | stylesheet_tag }}
+  <div class="xg-snow-page">{%- render 'snow-overlay' -%}</div>
+{%- endif -%}
+
 {% schema %}
 {
   "name": "Gift hero",
@@ -93,6 +98,7 @@
     },
     { "type": "text", "id": "paths_label", "label": "Path tiles label (screen readers)", "default": "Gift ideas on this page" },
     { "type": "checkbox", "id": "show_art", "label": "Show gift-box line drawing", "default": true },
+    { "type": "checkbox", "id": "show_snow", "label": "Show Christmas snow", "info": "Snow falls over the whole page as visitors scroll.", "default": false },
     { "type": "header", "content": "Colours" },
     { "type": "color", "id": "hero_colour", "label": "Hero background", "default": "#1F3D2E" },
     { "type": "color", "id": "strip_colour", "label": "Cut-off strip", "default": "#B8862A" }

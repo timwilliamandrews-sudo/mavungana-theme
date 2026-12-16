@@ -82,7 +82,8 @@
         "paths_label": "Gift ideas on this page",
         "show_art": true,
         "hero_colour": "#1f3d2e",
-        "strip_colour": "#b8862a"
+        "strip_colour": "#b8862a",
+        "show_snow": true
       }
     },
     "beginner": {

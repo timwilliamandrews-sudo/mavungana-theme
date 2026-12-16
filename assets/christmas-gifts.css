@@ -150,6 +150,12 @@
 .xg .xg-cat--hot .xg-cat__body p { color: rgba(255, 255, 255, .85); }
 .xg .xg-cat--hot:hover { border-color: var(--mav-ink); }
 
+/* ---------- Page-wide snow (gift hero "Show Christmas snow") ---------- */
+/* Fixed to the screen so it falls over every section while scrolling; clicks pass through. */
+.xg-snow-page { position: fixed; inset: 0; pointer-events: none; z-index: 4; }
+/* A darker halo so flakes still show on the white and light grey sections. */
+.xg-snow-page .snow i { box-shadow: 0 0 3px rgba(0, 0, 0, .35); }
+
 /* ---------- Beginner band (thin) ---------- */
 .xg-beginner { background: var(--mav-surface); color: var(--mav-ink); padding-block: 32px 36px; }
 .xg-beginner .xg-pack:not(.xg-pack--all) { background: var(--mav-bg); }
