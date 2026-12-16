@@ -9,6 +9,18 @@
  */
 {
   "sections": {
+    "gift_cutoffs": {
+      "type": "gift-cutoffs",
+      "settings": {
+        "title": "Christmas delivery cut-offs",
+        "cutoff_1": "Main centres: order by Fri 18 Dec",
+        "cutoff_2": "Regional: order by Wed 16 Dec",
+        "cutoff_3": "Gift vouchers: instant, any time up to Christmas morning",
+        "link_label": "",
+        "link_url": "",
+        "colour": "#b8862a"
+      }
+    },
     "1647273419326fc825": {
       "type": "mosaic",
       "blocks": {
@@ -106,7 +118,8 @@
         "164727341843de7f38-2"
       ],
       "settings": {
-        "section_size": "medium"
+        "section_size": "medium",
+        "show_snow": true
       }
     },
     "1732635045ddd95745": {
@@ -737,18 +750,6 @@
       ],
       "settings": {
         "include_margins": true
-      }
-    },
-    "gift_cutoffs": {
-      "type": "gift-cutoffs",
-      "settings": {
-        "title": "Christmas delivery cut-offs",
-        "cutoff_1": "Main centres: order by Fri 18 Dec",
-        "cutoff_2": "Regional: order by Wed 16 Dec",
-        "cutoff_3": "Gift vouchers: instant, any time up to Christmas morning",
-        "link_label": "",
-        "link_url": "",
-        "colour": "#B8862A"
       }
     }
   },
