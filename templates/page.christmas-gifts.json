@@ -219,10 +219,11 @@
         "tile_under": {
           "type": "tile",
           "settings": {
+            "image": "shopify://shop_images/2_43c69e74-b1cd-4078-873a-1179a4990fdd.webp",
             "art": "kit",
             "title": "Under R1,000",
             "text": "Gifts across the shop",
-            "url": "/collections/all?filter.v.price.lte=1000",
+            "url": "shopify://collections/under-r1000",
             "highlight": true
           }
         }
