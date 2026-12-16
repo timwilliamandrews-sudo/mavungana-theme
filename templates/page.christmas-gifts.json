@@ -93,9 +93,9 @@
             "rod_2": "orvis-clearwater",
             "reel_2": "orvis-clearwater-large-arbor-iv-reel",
             "line_2": "airflo-sniper-4-season",
-            "rod_3": "scott-sector-9-9wt-4pc",
-            "reel_3": "",
-            "line_3": ""
+            "rod_3": "orvis-clearwater",
+            "reel_3": "orvis-clearwater-large-arbor-iv-reel",
+            "line_3": "orvis-pro-saltwater-tropic-smooth-7wt-float"
           }
         },
         "tier_5": {
@@ -153,9 +153,9 @@
         "setup_heading": "Their fishing",
         "setup_1_label": "Trout & yellows 5-weight",
         "setup_1_weight": 5,
-        "setup_2_label": "Tigers & bass 7-weight",
+        "setup_2_label": "Dams & bass 7-weight",
         "setup_2_weight": 7,
-        "setup_3_label": "Salt 9-weight",
+        "setup_3_label": "Tigers & salt 9-weight",
         "setup_3_weight": 9,
         "default_setup": "1",
         "package_heading": "What's in the box",
@@ -219,11 +219,10 @@
         "tile_under": {
           "type": "tile",
           "settings": {
-            "image": "shopify://shop_images/2_43c69e74-b1cd-4078-873a-1179a4990fdd.webp",
             "art": "kit",
             "title": "Under R1,000",
             "text": "Gifts across the shop",
-            "url": "shopify://collections/under-r1000",
+            "url": "/collections/all?filter.v.price.lte=1000",
             "highlight": true
           }
         }
