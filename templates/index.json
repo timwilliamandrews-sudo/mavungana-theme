@@ -13,8 +13,8 @@
       "type": "gift-cutoffs",
       "settings": {
         "title": "Christmas delivery cut-offs",
-        "cutoff_1": "Main centres: order by Fri 18 Dec",
-        "cutoff_2": "Regional: order by Wed 16 Dec",
+        "cutoff_1": "Deliveries: Fri 18 Dec",
+        "cutoff_2": "",
         "cutoff_3": "Gift vouchers: instant, any time up to Christmas morning",
         "link_label": "",
         "link_url": "",
@@ -69,7 +69,7 @@
             "title": "CHRISTMAS GIFTS FOR EVERYONE",
             "content": "Give the gift of fly fishing this Christmas with handpicked selections for all skillsets!",
             "content_position": "middle_center",
-            "button_background": "#B21C1C",
+            "button_background": "#b21c1c",
             "button_text_color": "#ffffff",
             "button_text": "CHRISTMAS GIFT IDEAS",
             "link": "shopify://pages/pages-christmas-gifts"
