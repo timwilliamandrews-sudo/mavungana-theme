@@ -12,6 +12,16 @@
     "hero": {
       "type": "gift-hero",
       "blocks": {
+        "path_beginner": {
+          "type": "path",
+          "settings": {
+            "number": "New",
+            "title": "New to fly fishing",
+            "text": "Complete rod kits and fly packs, ready for day one.",
+            "link_label": "Start here",
+            "link": "#beginner"
+          }
+        },
         "path_shop": {
           "type": "path",
           "settings": {
@@ -51,16 +61,6 @@
             "link_label": "Choose an amount",
             "link": "#vouchers"
           }
-        },
-        "path_beginner": {
-          "type": "path",
-          "settings": {
-            "number": "New",
-            "title": "New to fly fishing",
-            "text": "Complete rod kits and fly packs, ready for day one.",
-            "link_label": "Start here",
-            "link": "#beginner"
-          }
         }
       },
       "block_order": [
@@ -72,8 +72,8 @@
       ],
       "settings": {
         "cutoff_title": "Christmas delivery cut-offs",
-        "cutoff_1": "Main centres: order by Fri 18 Dec",
-        "cutoff_2": "Regional: order by Wed 16 Dec",
+        "cutoff_1": "Deliveries: order by Fri 18 Dec",
+        "cutoff_2": "",
         "cutoff_3": "Gift vouchers: instant, any time up to Christmas morning",
         "eyebrow": "Christmas 2026 · Gift guide",
         "heading": "Gifts for all types of fly enthusiasts",
@@ -88,6 +88,30 @@
     "beginner": {
       "type": "gift-beginner",
       "blocks": {
+        "kit_1": {
+          "type": "kit",
+          "settings": {
+            "label": "For kids",
+            "product": "xplorer-backcountry-7ft-5wt-kiddies-combo",
+            "title": ""
+          }
+        },
+        "kit_2": {
+          "type": "kit",
+          "settings": {
+            "label": "Great all-rounder",
+            "product": "orvis-encounter-905-outfit",
+            "title": ""
+          }
+        },
+        "kit_3": {
+          "type": "kit",
+          "settings": {
+            "label": "Quality complete kit",
+            "product": "orvis-clearwater-outfit",
+            "title": ""
+          }
+        },
         "pack_1": {
           "type": "pack",
           "settings": {
@@ -122,30 +146,6 @@
             "product": "west-coast-fly-pack",
             "title": ""
           }
-        },
-        "kit_1": {
-          "type": "kit",
-          "settings": {
-            "label": "For kids",
-            "product": "xplorer-backcountry-7ft-5wt-kiddies-combo",
-            "title": ""
-          }
-        },
-        "kit_2": {
-          "type": "kit",
-          "settings": {
-            "label": "Great all-rounder",
-            "product": "orvis-encounter-905-outfit",
-            "title": ""
-          }
-        },
-        "kit_3": {
-          "type": "kit",
-          "settings": {
-            "label": "Quality complete kit",
-            "product": "orvis-clearwater-outfit",
-            "title": ""
-          }
         }
       },
       "block_order": [
@@ -162,21 +162,21 @@
         "eyebrow": "Brand new to fly fishing?",
         "heading": "ready to fish complete sets",
         "text": "<p>Everything they need for day one: a complete rod kit and a box of proven flies.</p>",
+        "kits_step": "Step 1",
         "kits_title": "Choose your combo",
         "kits_text": "Complete fly rod kits: rod, reel and line, ready to fish",
+        "kits_all_label": "View all complete kits",
         "kits_url": "/collections/beginner-kits",
+        "packs_step": "Step 2",
         "packs_label": "Choose your fly kit and target",
+        "packs_text": "",
         "all_label": "View all fly packs",
         "all_url": "/collections/fly-packs",
         "add_label": "Add",
         "added_label": "Added",
         "choose_label": "Choose",
         "sold_out_label": "Sold out",
-        "error_label": "Sorry, we couldn't add that. Please try again.",
-        "kits_step": "Step 1",
-        "kits_all_label": "View all complete kits",
-        "packs_step": "Step 2",
-        "packs_text": ""
+        "error_label": "Sorry, we couldn't add that. Please try again."
       }
     },
     "series": {
