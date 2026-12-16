@@ -53,7 +53,7 @@
       {%- endif -%}
 
       {%- if section.blocks.size > 0 -%}
-        <nav class="xg-paths" aria-label="{{ section.settings.paths_label | escape }}">
+        <nav class="xg-paths" style="--xg-paths: {{ section.blocks.size }}" aria-label="{{ section.settings.paths_label | escape }}">
           {%- for block in section.blocks -%}
             <a class="xg-path" href="{{ block.settings.link | default: '#' | escape }}" {{ block.shopify_attributes }}>
               {%- if block.settings.number != blank -%}<div class="xg-path__n">{{ block.settings.number | escape }}</div>{%- endif -%}
@@ -73,7 +73,7 @@
   "name": "Gift hero",
   "tag": "section",
   "class": "shopify-section--gift-hero",
-  "max_blocks": 4,
+  "max_blocks": 5,
   "settings": [
     { "type": "header", "content": "Delivery cut-offs" },
     { "type": "text", "id": "cutoff_title", "label": "Strip heading", "default": "Christmas delivery cut-offs" },

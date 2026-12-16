@@ -1,0 +1,36 @@
+{%- comment -%}
+  One compact product card for the gift beginner band (kits and fly packs).
+  Params: product, title (optional override), label (optional, e.g. "For kids"), number (optional),
+  block (for theme editor attributes), s (section.settings, for button labels), size (image px, default 56).
+{%- endcomment -%}
+{%- assign variant = product.first_available_variant -%}
+<li class="xg-pack{% if label != blank %} xg-pack--kit{% endif %}" {{ block.shopify_attributes }}>
+  <a class="xg-pack__img" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 200 | image_tag: loading: 'lazy', sizes: '80px', widths: '100,160,200', alt: '' }}
+    {%- endif -%}
+  </a>
+  <div class="xg-pack__body">
+    {%- if label != blank -%}
+      <span class="xg-pack__label">{% if number != blank %}<b>{{ number }}</b>{% endif %}{{ label | escape }}</span>
+    {%- endif -%}
+    <a class="xg-pack__title" href="{{ product.url }}">{{ title | default: product.title | escape }}</a>
+    <div class="xg-pack__row">
+      <span class="xg-pack__price">
+        {%- if product.price_varies -%}
+          {%- assign price_min = product.price_min | money -%}
+          {{ 'collection.product.from_price_html' | t: price_min: price_min }}
+        {%- else -%}
+          {{ product.price | money }}
+        {%- endif -%}
+      </span>
+      {%- if product.variants.size > 1 -%}
+        <a class="xg-add" href="{{ product.url }}">{{ s.choose_label | escape }}<span class="mav-visually-hidden">: {{ product.title | escape }}</span></a>
+      {%- elsif variant and variant.available -%}
+        <button type="button" class="xg-add" data-xg-quick-add="{{ variant.id }}">{{ s.add_label | escape }}<span class="mav-visually-hidden">: {{ product.title | escape }}</span></button>
+      {%- else -%}
+        <button type="button" class="xg-add" disabled>{{ s.sold_out_label | escape }}</button>
+      {%- endif -%}
+    </div>
+  </div>
+</li>
