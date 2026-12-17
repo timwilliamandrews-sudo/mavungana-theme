@@ -120,6 +120,7 @@
         "highlight": "find",
         "text": "Everything we sell, not just what's on the shelf. Add things to your list, then pay at the counter or send it to your phone.",
         "show_trips": true,
+        "trips_image": "shopify://shop_images/Tigerfish_Pongola.jpg",
         "trips_heading": "Latest trips",
         "trips_text": "Guided weeks and weekends, with the kit list for each.",
         "trips_tag": "[count] trips open",
