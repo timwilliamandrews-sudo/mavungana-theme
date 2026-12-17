@@ -125,6 +125,14 @@
 .k-tile h2 { font-size: clamp(34px, 3.6vw, 52px); font-weight: 800; }
 .k-tile p { margin: 8px 0 0; font-size: 18px; opacity: .9; max-width: 22em; }
 .k-tile__art { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+/* Tile photos: full-bleed on the big tiles (with a shade for the text), top of the finder tiles. */
+.k-tile__photo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; display: block; }
+.k-tile--trips.has-img::before, .k-tile--kit.has-img::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(0, 0, 0, .72) 0, rgba(0, 0, 0, .25) 45%, rgba(0, 0, 0, 0) 70%);
+}
+.k-tile--finder.has-img { padding-top: 0; }
+.k-tile--finder.has-img .k-tile__photo { position: relative; z-index: 0; inset: auto; flex: none; height: clamp(160px, 15vw, 210px); margin: 0 -24px 18px auto; width: calc(100% + 48px); margin-left: -24px; }
+.k-tile--finder.has-img .k-tile__cta { z-index: 1; }
 .k-tile__cta { position: absolute; top: 20px; right: 20px; width: 64px; height: 64px; border-radius: 50%; background: var(--k-tiger); color: #fff; display: grid; place-items: center; box-shadow: 0 4px 0 var(--k-tiger-2); }
 .k-tile__cta svg { width: 30px; height: 30px; }
 .k-tile__tag { position: absolute; top: 22px; left: 24px; background: rgba(255, 255, 255, .18); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); padding: 6px 14px; border-radius: 999px; font-size: 15px; font-weight: 600; }
@@ -150,6 +158,8 @@
   .k-tile--finder, .k-tiles--f2 .k-tile--finder { grid-column: span 1; }
   .k-tiles--f3 .k-tile--line, .k-tiles--f1 .k-tile--finder { grid-column: span 2; min-height: 200px; }
   .k-tiles--f3 .k-tile--line .k-tile__art, .k-tiles--f1 .k-tile--finder .k-tile__art { width: 40%; inset: 0 0 0 auto; height: 100%; }
+  .k-tiles--f3 .k-tile--line.has-img, .k-tiles--f1 .k-tile--finder.has-img { padding: 24px 46% 24px 24px; }
+  .k-tiles--f3 .k-tile--line.has-img .k-tile__photo, .k-tiles--f1 .k-tile--finder.has-img .k-tile__photo { position: absolute; inset: 0 0 0 auto; width: 44%; height: 100%; margin: 0; min-height: 0; }
   .k-tile--fish { grid-column: span 2; }
 }
 
@@ -251,7 +261,26 @@
 }
 .k-attract[hidden] { display: none !important; }
 .k-scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
-.k-attract > *:not(.k-scene) { position: relative; z-index: 1; }
+.k-attract > *:not(.k-scene):not(.k-photos) { position: relative; z-index: 1; }
+/* Action photos sit between the river scene and the fly line, fading into the dark behind the text. */
+.k-photos { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.k-photo {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 68%; opacity: 0; transition: opacity .9s ease;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 42%); mask-image: linear-gradient(to right, transparent 0, #000 42%);
+}
+.k-photo.is-on { opacity: 1; }
+.k-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.k-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--k-river-2) 0, transparent 32%); }
+.k-scene--top { z-index: 0; }
+.k-sun, .k-fish { transition: opacity .6s ease; }
+.k-attract.has-photo .k-sun, .k-attract.has-photo .k-fish { opacity: 0; }
+.k-attract.has-photo .k-ripple { stroke: rgba(255, 255, 255, .7); }
+.k-attract.has-photo .k-flyline { stroke-width: 3.5; filter: drop-shadow(0 0 3px rgba(0, 0, 0, .7)); }
+.k-attract.has-photo .k-slide h1, .k-attract.has-photo .k-slide p { text-shadow: 0 2px 18px rgba(0, 0, 0, .55); }
+@media (orientation: portrait) {
+  .k-photo { width: 100%; -webkit-mask-image: none; mask-image: none; }
+  .k-photo::after { background: linear-gradient(to top, var(--k-river-2) 0, color-mix(in srgb, var(--k-river-2) 55%, transparent) 45%, color-mix(in srgb, var(--k-river-2) 25%, transparent) 100%); }
+}
 .k-attract .k-logo { font-size: clamp(32px, 3.6vw, 46px); }
 .k-sky-1 { stop-color: var(--k-river-2); }
 .k-sky-2 { stop-color: var(--k-river); }

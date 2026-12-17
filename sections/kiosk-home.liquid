@@ -119,8 +119,12 @@
 
       <div class="k-tiles k-tiles--f{{ finders.size }}{% if big_tiles == 1 %} k-tiles--solo{% endif %}">
         {%- if show_trips -%}
-          <button class="k-tile k-tile--trips k-press" data-go="trips" type="button">
-            {%- render 'kiosk-art', art: 'scene', class: 'k-tile__art', a: 'var(--k-river)', b: '#C9A24A', seed: 3 -%}
+          <button class="k-tile k-tile--trips k-press{% if s.trips_image != blank %} has-img{% endif %}" data-go="trips" type="button">
+            {%- if s.trips_image != blank -%}
+              {{ s.trips_image | image_url: width: 1800 | image_tag: class: 'k-tile__photo', widths: '900,1300,1800', sizes: '(orientation: portrait) 100vw, 50vw', alt: '', style: s.trips_image.presentation.focal_point }}
+            {%- else -%}
+              {%- render 'kiosk-art', art: 'scene', class: 'k-tile__art', a: 'var(--k-river)', b: '#C9A24A', seed: 3 -%}
+            {%- endif -%}
             {%- if s.trips_tag != blank -%}<span class="k-tile__tag">{{ s.trips_tag | replace: '[count]', trip_count | escape }}</span>{%- endif -%}
             <span class="k-tile__cta">{% render 'kiosk-icon', icon: 'arrow' %}</span>
             <h2>{{ s.trips_heading | escape }}</h2>
@@ -129,8 +133,12 @@
         {%- endif -%}
 
         {%- if show_kit -%}
-          <button class="k-tile k-tile--kit k-press" data-go="kit" type="button">
-            {%- render 'kiosk-art', art: 'kit', class: 'k-tile__art' -%}
+          <button class="k-tile k-tile--kit k-press{% if s.kit_image != blank %} has-img{% endif %}" data-go="kit" type="button">
+            {%- if s.kit_image != blank -%}
+              {{ s.kit_image | image_url: width: 1800 | image_tag: class: 'k-tile__photo', widths: '900,1300,1800', sizes: '(orientation: portrait) 100vw, 50vw', alt: '', style: s.kit_image.presentation.focal_point }}
+            {%- else -%}
+              {%- render 'kiosk-art', art: 'kit', class: 'k-tile__art' -%}
+            {%- endif -%}
             {%- if s.kit_tag != blank and kit_new > 0 -%}<span class="k-tile__tag">{{ s.kit_tag | replace: '[count]', kit_new | escape }}</span>{%- endif -%}
             <span class="k-tile__cta">{% render 'kiosk-icon', icon: 'arrow' %}</span>
             <h2>{{ s.kit_heading | escape }}</h2>
@@ -146,24 +154,31 @@
                 assign t_heading = s.rod_heading
                 assign t_text = s.rod_text
                 assign anchor = s.rod_anchor
+                assign photo = s.rod_image
               when 'reel'
                 assign col = reel_col
                 assign t_heading = s.reel_heading
                 assign t_text = s.reel_text
                 assign anchor = s.reel_anchor
+                assign photo = s.reel_image
               when 'line'
                 assign col = line_col
                 assign t_heading = s.line_heading
                 assign t_text = s.line_text
                 assign anchor = s.line_anchor
+                assign photo = s.line_image
             endcase
             assign href = col.url
             if anchor != blank
               assign href = href | append: '#' | append: anchor
             endif
           -%}
-          <a class="k-tile k-tile--finder k-tile--{{ f }} k-press" href="{{ href }}">
-            {%- render 'kiosk-art', art: f, class: 'k-tile__art' -%}
+          <a class="k-tile k-tile--finder k-tile--{{ f }} k-press{% if photo != blank %} has-img{% endif %}" href="{{ href }}">
+            {%- if photo != blank -%}
+              {{ photo | image_url: width: 1200 | image_tag: class: 'k-tile__photo', widths: '600,900,1200', sizes: '(orientation: portrait) 50vw, 33vw', alt: '', style: photo.presentation.focal_point }}
+            {%- else -%}
+              {%- render 'kiosk-art', art: f, class: 'k-tile__art' -%}
+            {%- endif -%}
             <span class="k-tile__cta">{% render 'kiosk-icon', icon: 'arrow' %}</span>
             <h2>{{ t_heading | escape }}</h2>
             {%- if t_text != blank -%}<p>{{ t_text | escape }}</p>{%- endif -%}
@@ -457,6 +472,7 @@
     { "type": "header", "content": "Latest trips tile" },
     { "type": "paragraph", "content": "Add trips as \"Trip\" blocks. The tile hides when there are none." },
     { "type": "checkbox", "id": "show_trips", "label": "Show", "default": true },
+    { "type": "image_picker", "id": "trips_image", "label": "Photo", "info": "Fills the tile. Leave empty for the drawn river." },
     { "type": "text", "id": "trips_heading", "label": "Heading", "default": "Latest trips" },
     { "type": "text", "id": "trips_text", "label": "Text", "default": "Guided weeks and weekends, with the kit list for each." },
     { "type": "text", "id": "trips_tag", "label": "Tag", "info": "[count] becomes the number of trips.", "default": "[count] trips open" },
@@ -467,6 +483,7 @@
     { "type": "collection", "id": "kit_collection", "label": "Collection", "info": "The tile hides when the collection is empty." },
     { "type": "range", "id": "kit_limit", "label": "Products to show", "min": 4, "max": 48, "step": 4, "default": 24 },
     { "type": "range", "id": "new_days", "label": "\"New\" badge for products added in the last", "min": 7, "max": 90, "step": 1, "unit": "d", "default": 30 },
+    { "type": "image_picker", "id": "kit_image", "label": "Photo", "info": "Fills the tile. Leave empty for the drawn reel." },
     { "type": "text", "id": "kit_heading", "label": "Heading", "default": "Latest kit" },
     { "type": "text", "id": "kit_text", "label": "Text", "default": "New rods, reels, lines and flies, in store in days." },
     { "type": "text", "id": "kit_tag", "label": "Tag", "info": "[count] becomes the number of new products. Hidden when there are none.", "default": "[count] new this month" },
@@ -477,6 +494,7 @@
 
     { "type": "header", "content": "Fly rod tile" },
     { "type": "checkbox", "id": "show_rod", "label": "Show", "default": true },
+    { "type": "image_picker", "id": "rod_image", "label": "Photo", "info": "Shown above the heading. Leave empty for the drawn fly rod." },
     { "type": "text", "id": "rod_heading", "label": "Heading", "default": "Choosing a fly rod" },
     { "type": "text", "id": "rod_text", "label": "Text", "default": "Three questions to the right rod." },
     { "type": "collection", "id": "rod_collection", "label": "Collection", "info": "Defaults to fly-rods." },
@@ -484,6 +502,7 @@
 
     { "type": "header", "content": "Fly reel tile" },
     { "type": "checkbox", "id": "show_reel", "label": "Show", "default": true },
+    { "type": "image_picker", "id": "reel_image", "label": "Photo", "info": "Shown above the heading. Leave empty for the drawn reel." },
     { "type": "text", "id": "reel_heading", "label": "Heading", "default": "Choosing a reel" },
     { "type": "text", "id": "reel_text", "label": "Text", "default": "Size, drag and backing, sorted." },
     { "type": "collection", "id": "reel_collection", "label": "Collection", "info": "Defaults to fly-reels." },
@@ -491,6 +510,7 @@
 
     { "type": "header", "content": "Fly line tile" },
     { "type": "checkbox", "id": "show_line", "label": "Show", "default": true },
+    { "type": "image_picker", "id": "line_image", "label": "Photo", "info": "Shown above the heading. Leave empty for the drawn line." },
     { "type": "text", "id": "line_heading", "label": "Heading", "default": "Choosing a line" },
     { "type": "text", "id": "line_text", "label": "Text", "default": "Weight, depth and coating, matched." },
     { "type": "collection", "id": "line_collection", "label": "Collection", "info": "Defaults to fly-lines." },

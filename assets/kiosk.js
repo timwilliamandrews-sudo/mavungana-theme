@@ -293,6 +293,8 @@
     function setSlide(i) {
       slideI = i;
       slides.forEach((s, n) => s.classList.toggle('is-on', n === i));
+      attract.querySelectorAll('.k-photo').forEach((ph, n) => ph.classList.toggle('is-on', n === i));
+      attract.classList.toggle('has-photo', slides[i]?.dataset.hasPhoto === '1');
       bars.forEach((b, n) => b.classList.toggle('is-on', n === i));
     }
     function showAttract() {
