@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "layout": "kiosk",
   "sections": {
@@ -35,8 +44,13 @@
           }
         }
       },
-      "block_order": ["slide_shop", "slide_trips", "slide_rod"],
+      "block_order": [
+        "slide_shop",
+        "slide_trips",
+        "slide_rod"
+      ],
       "settings": {
+        "logo": "shopify://shop_images/Mavungana_Round_Logo_with_R_63d1a777-13e7-42d9-ba4b-5619aec55bf0.png",
         "brand": "Flyfishing",
         "brand_accent": ".co.za",
         "start_label": "Touch to start",
@@ -49,22 +63,150 @@
       "blocks": {
         "trip_pongola": {
           "type": "trip",
-          "settings": { "page": "pongola", "badge_hot": true }
+          "settings": {
+            "page": "pongola",
+            "title": "",
+            "badge": "",
+            "badge_hot": true,
+            "location": "",
+            "dates": "",
+            "nights": "",
+            "price": "",
+            "species": "",
+            "blurb": "",
+            "kit_1_label": "",
+            "kit_1_url": "",
+            "kit_2_label": "",
+            "kit_2_url": "",
+            "kit_3_label": "",
+            "kit_3_url": ""
+          }
         },
         "trip_seychelles": {
           "type": "trip",
-          "settings": { "page": "seychelles-outer-atolls", "badge_hot": true }
+          "settings": {
+            "page": "seychelles-outer-atolls",
+            "title": "",
+            "badge": "",
+            "badge_hot": true,
+            "location": "",
+            "dates": "",
+            "nights": "",
+            "price": "",
+            "species": "",
+            "blurb": "",
+            "kit_1_label": "",
+            "kit_1_url": "",
+            "kit_2_label": "",
+            "kit_2_url": "",
+            "kit_3_label": "",
+            "kit_3_url": ""
+          }
         }
       },
-      "block_order": ["trip_pongola", "trip_seychelles"],
+      "block_order": [
+        "trip_pongola",
+        "trip_seychelles"
+      ],
       "settings": {
+        "brand": "Flyfishing",
+        "brand_accent": ".co.za",
+        "where": "Concept store",
+        "home_label": "Home",
+        "list_label": "My list",
+        "count_label": "Items on your list",
+        "heading": "What can we find for you?",
+        "highlight": "find",
+        "text": "Everything we sell, not just what's on the shelf. Add things to your list, then pay at the counter or send it to your phone.",
+        "show_trips": true,
+        "trips_heading": "Latest trips",
+        "trips_text": "Guided weeks and weekends, with the kit list for each.",
+        "trips_tag": "[count] trips open",
+        "trips_lede": "Guided by our own team. Tap a trip for dates, prices and the kit to take.",
+        "show_kit": true,
         "kit_collection": "latest-kit",
         "kit_limit": 24,
+        "new_days": 30,
+        "kit_heading": "Latest kit",
+        "kit_text": "New rods, reels, lines and flies, in store in days.",
+        "kit_tag": "[count] new this month",
+        "kit_lede": "Fresh in from our suppliers. Not on the shelf here, but at this counter in 2 to 3 days or at your door.",
+        "delivery_line": "Ready to collect in 2 to 3 days",
+        "all_label": "All",
+        "new_label": "New",
+        "show_rod": true,
+        "rod_heading": "Choosing a fly rod",
+        "rod_text": "Three questions to the right rod.",
         "rod_collection": "fly-rods",
+        "rod_anchor": "mav-rod-finder",
+        "show_reel": true,
+        "reel_heading": "Choosing a reel",
+        "reel_text": "Size, drag and backing, sorted.",
         "reel_collection": "reels-1",
-        "line_collection": "fly-lines"
+        "reel_anchor": "mav-rod-finder",
+        "show_line": true,
+        "line_heading": "Choosing a line",
+        "line_text": "Weight, depth and coating, matched.",
+        "line_collection": "fly-lines",
+        "line_anchor": "mav-rod-finder",
+        "show_fish": true,
+        "fish_heading": "Shop by fish",
+        "fish_text": "Start with the fish you want to catch, and we'll build the whole setup.",
+        "fish_sheet_text": "Pick your quarry and we'll show you the rods, reels, lines and flies for it.",
+        "from_label": "from",
+        "fact_where": "Where",
+        "fact_when": "When",
+        "fact_nights": "Nights",
+        "fact_price": "From, per angler",
+        "fact_target": "Target",
+        "kit_ready_label": "Get your kit ready",
+        "trip_qr_title": "Read the full trip",
+        "trip_qr_text": "Scan to open the trip page on your phone.",
+        "read_trip_label": "Read the full trip",
+        "back_label": "Back",
+        "keep_browsing_label": "Keep browsing",
+        "add_label": "Add to my list",
+        "choose_label": "Choose options",
+        "sold_out_label": "Sold out",
+        "added_label": "Added to your list",
+        "already_label": "Already on your list",
+        "add_error_label": "Sorry, we couldn't add that. Ask a guide for help.",
+        "close_label": "Close",
+        "guide_label": "Ask a guide in store",
+        "guide_heading": "Give us a wave",
+        "guide_text": "One of the team at the counter will come over to help. Keep browsing while you wait: they can pick up from your list.",
+        "guide_button": "Keep browsing",
+        "restart_label": "Start over",
+        "footer_note": "",
+        "list_title": "My list",
+        "list_lede": "Pay at the counter and collect here, or send the list to your phone to buy later.",
+        "empty_title": "Your list is empty",
+        "empty_text": "Tap the plus on anything you like.",
+        "empty_button": "Start browsing",
+        "total_label": "Total",
+        "less_label": "One less",
+        "more_label": "One more",
+        "pay_label": "Pay at the counter",
+        "phone_label": "Send to my phone",
+        "phone_heading": "Send to my phone",
+        "phone_text": "Scan with your camera. Your list opens on flyfishing.co.za, ready to check out whenever you like.",
+        "phone_qr_title": "Scan me",
+        "phone_qr_text": "Prices and stock stay live.",
+        "ticket_label": "Your list number",
+        "ticket_text": "Show this number at the counter. We'll take payment and order anything not in store.",
+        "ticket_done": "Done",
+        "idle_seconds": 75,
+        "warn_seconds": 15,
+        "idle_heading": "Still there?",
+        "idle_text": "We'll clear your list and start over in",
+        "idle_button": "I'm still here",
+        "back_to_kiosk_label": "Back to kiosk",
+        "blocked_label": "That link opens outside our shop. Ask a guide if you need it."
       }
     }
   },
-  "order": ["attract", "app"]
+  "order": [
+    "attract",
+    "app"
+  ]
 }
