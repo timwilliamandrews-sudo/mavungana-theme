@@ -1,0 +1,590 @@
+{%- comment -%}
+  Kiosk app (layout/kiosk.liquid): header, home tiles, Latest trips, Latest kit, Shop by fish, My list
+  (the real cart, drawn by kiosk.js from /cart.js), the counter ticket and the footer.
+  Screens are switched by kiosk.js; detail sheets are <template>s that kiosk.js opens over the app.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+
+  assign trip_count = 0
+  for block in section.blocks
+    if block.type == 'trip' and block.settings.page != blank
+      assign trip_count = trip_count | plus: 1
+    endif
+  endfor
+
+  assign kit_collection = s.kit_collection
+  assign kit_count = 0
+  assign kit_new = 0
+  assign new_after = 'now' | date: '%s' | minus: 0
+  assign new_window = s.new_days | times: 86400
+  assign new_after = new_after | minus: new_window
+  assign kit_types = ''
+  if kit_collection != blank
+    for product in kit_collection.products limit: s.kit_limit
+      assign kit_count = kit_count | plus: 1
+      assign created = product.created_at | date: '%s' | plus: 0
+      if created >= new_after
+        assign kit_new = kit_new | plus: 1
+      endif
+      if product.type != blank
+        assign kit_types = kit_types | append: product.type | append: '|~|'
+      endif
+    endfor
+  endif
+  assign kit_types = kit_types | split: '|~|' | uniq | sort_natural
+
+  assign fish_count = 0
+  for entry in shop.metaobjects.species.values
+    assign link = entry.system.url
+    if link == blank
+      assign link = entry.collection.value.url
+    endif
+    if link != blank
+      assign fish_count = fish_count | plus: 1
+    endif
+  endfor
+
+  assign rod_col = s.rod_collection | default: collections['fly-rods']
+  assign reel_col = s.reel_collection | default: collections['fly-reels']
+  assign line_col = s.line_collection | default: collections['fly-lines']
+
+  assign show_trips = false
+  if s.show_trips and trip_count > 0
+    assign show_trips = true
+  endif
+  assign show_kit = false
+  if s.show_kit and kit_count > 0
+    assign show_kit = true
+  endif
+  assign show_fish = false
+  if s.show_fish and fish_count > 0
+    assign show_fish = true
+  endif
+
+  assign big_tiles = 0
+  if show_trips
+    assign big_tiles = big_tiles | plus: 1
+  endif
+  if show_kit
+    assign big_tiles = big_tiles | plus: 1
+  endif
+
+  assign finders = ''
+  if s.show_rod and rod_col != blank
+    assign finders = finders | append: 'rod,'
+  endif
+  if s.show_reel and reel_col != blank
+    assign finders = finders | append: 'reel,'
+  endif
+  if s.show_line and line_col != blank
+    assign finders = finders | append: 'line,'
+  endif
+  assign finders = finders | split: ','
+
+  assign tones = '#24505A:#C9A24A,#2F6470:#D9481C,#4FA3A5:#F2E6C9,#5B6E4A:#C9A24A,#3E5A6B:#E8DCC0,#2C3A2F:#B8862A' | split: ','
+-%}
+
+<div class="k-app" id="k-app" data-kiosk-app>
+  <header class="k-top">
+    <div class="k-logo">{% render 'kiosk-logo', brand: s.brand, accent: s.brand_accent, logo: s.logo %}</div>
+    {%- if s.where != blank -%}<div class="k-where">{{ s.where | escape }}</div>{%- endif -%}
+    <div class="k-sp"></div>
+    <button class="k-hbtn" data-go="home" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span class="k-hbtn__t">{{ s.home_label | escape }}</span>
+    </button>
+    <button class="k-hbtn k-hbtn--list" data-go="list" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="k-hbtn__t">{{ s.list_label | escape }}</span>
+      <span class="k-badge" data-kiosk-count aria-label="{{ s.count_label | escape }}">{{ cart.item_count }}</span>
+    </button>
+  </header>
+
+  <main class="k-main" id="k-main">
+    {%- comment -%} ---------- HOME ---------- {%- endcomment -%}
+    <div class="k-screen" data-screen="home">
+      <div class="k-hello">
+        {%- liquid
+          assign heading = s.heading | escape
+          assign highlight = s.highlight | escape
+          if highlight != blank and heading contains highlight
+            assign em = '<em>' | append: highlight | append: '</em>'
+            assign heading = heading | replace_first: highlight, em
+          endif
+        -%}
+        <h1>{{ heading }}</h1>
+        {%- if s.text != blank -%}<p>{{ s.text | escape }}</p>{%- endif -%}
+      </div>
+
+      <div class="k-tiles k-tiles--f{{ finders.size }}{% if big_tiles == 1 %} k-tiles--solo{% endif %}">
+        {%- if show_trips -%}
+          <button class="k-tile k-tile--trips k-press" data-go="trips" type="button">
+            {%- render 'kiosk-art', art: 'scene', class: 'k-tile__art', a: 'var(--k-river)', b: '#C9A24A', seed: 3 -%}
+            {%- if s.trips_tag != blank -%}<span class="k-tile__tag">{{ s.trips_tag | replace: '[count]', trip_count | escape }}</span>{%- endif -%}
+            <span class="k-tile__cta">{% render 'kiosk-icon', icon: 'arrow' %}</span>
+            <h2>{{ s.trips_heading | escape }}</h2>
+            {%- if s.trips_text != blank -%}<p>{{ s.trips_text | escape }}</p>{%- endif -%}
+          </button>
+        {%- endif -%}
+
+        {%- if show_kit -%}
+          <button class="k-tile k-tile--kit k-press" data-go="kit" type="button">
+            {%- render 'kiosk-art', art: 'kit', class: 'k-tile__art' -%}
+            {%- if s.kit_tag != blank and kit_new > 0 -%}<span class="k-tile__tag">{{ s.kit_tag | replace: '[count]', kit_new | escape }}</span>{%- endif -%}
+            <span class="k-tile__cta">{% render 'kiosk-icon', icon: 'arrow' %}</span>
+            <h2>{{ s.kit_heading | escape }}</h2>
+            {%- if s.kit_text != blank -%}<p>{{ s.kit_text | escape }}</p>{%- endif -%}
+          </button>
+        {%- endif -%}
+
+        {%- for f in finders -%}
+          {%- liquid
+            case f
+              when 'rod'
+                assign col = rod_col
+                assign t_heading = s.rod_heading
+                assign t_text = s.rod_text
+                assign anchor = s.rod_anchor
+              when 'reel'
+                assign col = reel_col
+                assign t_heading = s.reel_heading
+                assign t_text = s.reel_text
+                assign anchor = s.reel_anchor
+              when 'line'
+                assign col = line_col
+                assign t_heading = s.line_heading
+                assign t_text = s.line_text
+                assign anchor = s.line_anchor
+            endcase
+            assign href = col.url
+            if anchor != blank
+              assign href = href | append: '#' | append: anchor
+            endif
+          -%}
+          <a class="k-tile k-tile--finder k-tile--{{ f }} k-press" href="{{ href }}">
+            {%- render 'kiosk-art', art: f, class: 'k-tile__art' -%}
+            <span class="k-tile__cta">{% render 'kiosk-icon', icon: 'arrow' %}</span>
+            <h2>{{ t_heading | escape }}</h2>
+            {%- if t_text != blank -%}<p>{{ t_text | escape }}</p>{%- endif -%}
+          </a>
+        {%- endfor -%}
+
+        {%- if show_fish -%}
+          <button class="k-tile k-tile--fish k-press" data-sheet="fish" type="button">
+            <span><h2>{{ s.fish_heading | escape }}</h2>{%- if s.fish_text != blank -%}<p>{{ s.fish_text | escape }}</p>{%- endif -%}</span>
+            <span class="k-tile__cta">{% render 'kiosk-icon', icon: 'arrow' %}</span>
+          </button>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- comment -%} ---------- LATEST TRIPS ---------- {%- endcomment -%}
+    {%- if show_trips -%}
+      <div class="k-screen" data-screen="trips" hidden>
+        {% render 'kiosk-back', label: s.back_label %}
+        <h1 class="k-title">{{ s.trips_heading | escape }}</h1>
+        {%- if s.trips_lede != blank -%}<p class="k-lede">{{ s.trips_lede | escape }}</p>{%- endif -%}
+        <div class="k-grid">
+          {%- for block in section.blocks -%}
+            {%- if block.type != 'trip' or block.settings.page == blank -%}{%- continue -%}{%- endif -%}
+            {%- liquid
+              assign b = block.settings
+              assign tone_i = forloop.index0 | modulo: tones.size
+              assign tone = tones[tone_i] | split: ':'
+              assign t_title = b.title | default: b.page.title
+              assign meta = b.location
+              if b.dates != blank
+                if meta != blank
+                  assign meta = meta | append: ' · '
+                endif
+                assign meta = meta | append: b.dates
+              endif
+            -%}
+            <button class="k-card k-press" data-sheet="trip-{{ block.id }}" type="button" {{ block.shopify_attributes }}>
+              <span class="k-card__pic">
+                {%- if b.image != blank -%}
+                  {{ b.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '450,700,900', sizes: '(orientation: portrait) 50vw, 33vw', alt: '' }}
+                {%- else -%}
+                  {%- render 'kiosk-art', art: 'scene', a: tone[0], b: tone[1], seed: forloop.index -%}
+                {%- endif -%}
+              </span>
+              <span class="k-card__body">
+                {%- if b.badge != blank -%}<span><span class="k-pill{% if b.badge_hot %} k-pill--few{% endif %}">{{ b.badge | escape }}</span></span>{%- endif -%}
+                <h3>{{ t_title | escape }}</h3>
+                {%- if meta != blank -%}<span class="k-meta">{{ meta | escape }}</span>{%- endif -%}
+                <span class="k-card__row">
+                  <span class="k-price">{%- if b.price != blank -%}<small>{{ s.from_label | escape }} </small>{{ b.price | escape }}{%- endif -%}</span>
+                  <span class="k-plus" aria-hidden="true">{% render 'kiosk-icon', icon: 'chev' %}</span>
+                </span>
+              </span>
+            </button>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} ---------- LATEST KIT ---------- {%- endcomment -%}
+    {%- if show_kit -%}
+      <div class="k-screen" data-screen="kit" hidden>
+        {% render 'kiosk-back', label: s.back_label %}
+        <h1 class="k-title">{{ s.kit_heading | escape }}</h1>
+        {%- if s.kit_lede != blank -%}<p class="k-lede">{{ s.kit_lede | escape }}</p>{%- endif -%}
+        {%- if kit_types.size > 1 -%}
+          <div class="k-chips" role="group" aria-label="{{ s.kit_heading | escape }}">
+            <button class="k-chip" data-cat="" aria-pressed="true" type="button">{{ s.all_label | escape }}</button>
+            {%- for t in kit_types -%}
+              <button class="k-chip" data-cat="{{ t | escape }}" aria-pressed="false" type="button">{{ t | escape }}</button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+        <div class="k-grid">
+          {%- for product in kit_collection.products limit: s.kit_limit -%}
+            {%- liquid
+              assign created = product.created_at | date: '%s' | plus: 0
+              assign variant = product.first_available_variant
+            -%}
+            <div class="k-card" data-type="{{ product.type | escape }}">
+              <a class="k-card__pic k-card__pic--product" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+                {%- if product.featured_media -%}
+                  {{ product.featured_media | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400,600,800', sizes: '(orientation: portrait) 50vw, 33vw', alt: '' }}
+                {%- endif -%}
+              </a>
+              <span class="k-card__body">
+                <span>
+                  {%- if created >= new_after -%}<span class="k-pill k-pill--new">{{ s.new_label | escape }}</span> {% endif -%}
+                  {%- if product.vendor != blank -%}<span class="k-pill">{{ product.vendor | escape }}</span>{%- endif -%}
+                </span>
+                <h3><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+                {%- if s.delivery_line != blank -%}<span class="k-stock">{{ s.delivery_line | escape }}</span>{%- endif -%}
+                <span class="k-card__row">
+                  <span class="k-price">
+                    {%- if product.price_varies -%}<small>{{ s.from_label | escape }} </small>{{ product.price_min | money }}{%- else -%}{{ product.price | money }}{%- endif -%}
+                  </span>
+                  {%- if product.variants.size > 1 -%}
+                    <a class="k-plus k-press" href="{{ product.url }}" aria-label="{{ s.choose_label | escape }}: {{ product.title | escape }}">{% render 'kiosk-icon', icon: 'chev' %}</a>
+                  {%- elsif variant and variant.available -%}
+                    <button class="k-plus k-press" data-add="{{ variant.id }}" aria-label="{{ s.add_label | escape }}: {{ product.title | escape }}" type="button">{% render 'kiosk-icon', icon: 'plus' %}</button>
+                  {%- else -%}
+                    <span class="k-sold">{{ s.sold_out_label | escape }}</span>
+                  {%- endif -%}
+                </span>
+              </span>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} ---------- MY LIST and TICKET (filled by kiosk.js from /cart.js) ---------- {%- endcomment -%}
+    <div class="k-screen" data-screen="list" hidden>
+      {% render 'kiosk-back', label: s.keep_browsing_label %}
+      <div data-kiosk-list></div>
+    </div>
+    <div class="k-screen" data-screen="ticket" hidden>
+      <div data-kiosk-ticket></div>
+    </div>
+  </main>
+
+  <footer class="k-bot">
+    <button class="k-fb k-fb--help" data-sheet="guide" type="button">{{ s.guide_label | escape }}</button>
+    {%- if s.footer_note != blank -%}<span class="k-note">{{ s.footer_note | escape }}</span>{%- endif -%}
+    <div class="k-sp"></div>
+    <button class="k-fb" data-kiosk-reset type="button">{{ s.restart_label | escape }}</button>
+  </footer>
+</div>
+
+{%- comment -%} ---------- SHEETS ---------- {%- endcomment -%}
+{%- if show_trips -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type != 'trip' or block.settings.page == blank -%}{%- continue -%}{%- endif -%}
+    {%- liquid
+      assign b = block.settings
+      assign tone_i = forloop.index0 | modulo: tones.size
+      assign tone = tones[tone_i] | split: ':'
+      assign t_title = b.title | default: b.page.title
+      assign blurb = b.blurb
+      if blurb == blank
+        assign blurb = b.page.content | strip_html | strip_newlines | replace: '&nbsp;', ' ' | replace: ' ', ' ' | strip | truncate: 200
+      endif
+      assign where = b.location | split: ',' | first
+      assign full_url = shop.url | append: b.page.url
+    -%}
+    <template id="k-sheet-trip-{{ block.id }}">
+      <div class="k-sheet__hero">
+        {%- if b.image != blank -%}
+          {{ b.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '800,1200,1600', sizes: '100vw', alt: '' }}
+        {%- else -%}
+          {%- render 'kiosk-art', art: 'scene', a: tone[0], b: tone[1], seed: forloop.index -%}
+        {%- endif -%}
+      </div>
+      <div class="k-sheet__in">
+        {%- if b.badge != blank -%}<span class="k-pill{% if b.badge_hot %} k-pill--few{% endif %}">{{ b.badge | escape }}</span>{%- endif -%}
+        <h2 class="k-sheet__h">{{ t_title | escape }}</h2>
+        <div class="k-facts">
+          {%- if where != blank -%}<div class="k-fact"><small>{{ s.fact_where | escape }}</small><b>{{ where | escape }}</b></div>{%- endif -%}
+          {%- if b.dates != blank -%}<div class="k-fact"><small>{{ s.fact_when | escape }}</small><b>{{ b.dates | escape }}</b></div>{%- endif -%}
+          {%- if b.nights != blank -%}<div class="k-fact"><small>{{ s.fact_nights | escape }}</small><b>{{ b.nights | escape }}</b></div>{%- endif -%}
+          {%- if b.price != blank -%}<div class="k-fact"><small>{{ s.fact_price | escape }}</small><b>{{ b.price | escape }}</b></div>{%- endif -%}
+          {%- if b.species != blank -%}<div class="k-fact"><small>{{ s.fact_target | escape }}</small><b>{{ b.species | escape }}</b></div>{%- endif -%}
+        </div>
+        <div class="k-two">
+          <div>
+            {%- if blurb != blank -%}<p class="k-lede k-lede--flush">{{ blurb | escape }}</p>{%- endif -%}
+            {%- liquid
+              assign has_kit = false
+              if b.kit_1_label != blank and b.kit_1_url != blank
+                assign has_kit = true
+              elsif b.kit_2_label != blank and b.kit_2_url != blank
+                assign has_kit = true
+              elsif b.kit_3_label != blank and b.kit_3_url != blank
+                assign has_kit = true
+              endif
+            -%}
+            {%- if has_kit -%}
+              <h3 class="k-sub">{{ s.kit_ready_label | escape }}</h3>
+              <div class="k-kitlist">
+                {%- if b.kit_1_label != blank and b.kit_1_url != blank -%}<a class="k-press" href="{{ b.kit_1_url }}">{{ b.kit_1_label | escape }}{% render 'kiosk-icon', icon: 'chev' %}</a>{%- endif -%}
+                {%- if b.kit_2_label != blank and b.kit_2_url != blank -%}<a class="k-press" href="{{ b.kit_2_url }}">{{ b.kit_2_label | escape }}{% render 'kiosk-icon', icon: 'chev' %}</a>{%- endif -%}
+                {%- if b.kit_3_label != blank and b.kit_3_url != blank -%}<a class="k-press" href="{{ b.kit_3_url }}">{{ b.kit_3_label | escape }}{% render 'kiosk-icon', icon: 'chev' %}</a>{%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+          <div>
+            <div class="k-qr">
+              <span class="k-qr__code" data-qr="{{ full_url | escape }}"></span>
+              <p><b>{{ s.trip_qr_title | escape }}</b>{{ s.trip_qr_text | escape }}</p>
+            </div>
+            <a class="k-go k-go--block" href="{{ b.page.url }}">{{ s.read_trip_label | escape }}</a>
+          </div>
+        </div>
+      </div>
+    </template>
+  {%- endfor -%}
+{%- endif -%}
+
+<template id="k-sheet-guide">
+  <div class="k-sheet__in k-sheet__in--top">
+    <h2 class="k-sheet__h">{{ s.guide_heading | escape }}</h2>
+    {%- if s.guide_text != blank -%}<p class="k-lede">{{ s.guide_text | escape }}</p>{%- endif -%}
+    <button class="k-go" data-close type="button">{{ s.guide_button | escape }}</button>
+  </div>
+</template>
+
+{%- if show_fish -%}
+  <template id="k-sheet-fish">
+    <div class="k-sheet__in k-sheet__in--top">
+      <h2 class="k-sheet__h">{{ s.fish_heading | escape }}</h2>
+      {%- if s.fish_sheet_text != blank -%}<p class="k-lede">{{ s.fish_sheet_text | escape }}</p>{%- endif -%}
+      <div class="k-opts">
+        {%- for entry in shop.metaobjects.species.values -%}
+          {%- liquid
+            assign link = entry.system.url
+            if link == blank
+              assign link = entry.collection.value.url
+            endif
+            assign name = entry.name.value | default: entry.title.value | default: entry.system.handle
+          -%}
+          {%- if link == blank -%}{%- continue -%}{%- endif -%}
+          <a class="k-opt k-press" href="{{ link }}">
+            {%- if entry.image.value != blank -%}
+              <span class="k-opt__img">{{ entry.image.value | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}</span>
+            {%- endif -%}
+            <b>{{ name | escape }}</b>
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+  </template>
+{%- endif -%}
+
+<script type="application/json" data-kiosk-config>
+  {
+    "idleSeconds": {{ s.idle_seconds | json }},
+    "warnSeconds": {{ s.warn_seconds | json }},
+    "labels": {
+      "idleHeading": {{ s.idle_heading | json }},
+      "idleText": {{ s.idle_text | json }},
+      "idleButton": {{ s.idle_button | json }},
+      "backToKiosk": {{ s.back_to_kiosk_label | json }},
+      "blocked": {{ s.blocked_label | json }},
+      "added": {{ s.added_label | json }},
+      "already": {{ s.already_label | json }},
+      "addError": {{ s.add_error_label | json }},
+      "listTitle": {{ s.list_title | json }},
+      "listLede": {{ s.list_lede | json }},
+      "emptyTitle": {{ s.empty_title | json }},
+      "emptyText": {{ s.empty_text | json }},
+      "emptyButton": {{ s.empty_button | json }},
+      "total": {{ s.total_label | json }},
+      "less": {{ s.less_label | json }},
+      "more": {{ s.more_label | json }},
+      "pay": {{ s.pay_label | json }},
+      "phone": {{ s.phone_label | json }},
+      "phoneHeading": {{ s.phone_heading | json }},
+      "phoneText": {{ s.phone_text | json }},
+      "phoneQrTitle": {{ s.phone_qr_title | json }},
+      "phoneQrText": {{ s.phone_qr_text | json }},
+      "ticketLabel": {{ s.ticket_label | json }},
+      "ticketText": {{ s.ticket_text | json }},
+      "ticketDone": {{ s.ticket_done | json }},
+      "close": {{ s.close_label | json }}
+    }
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Kiosk app",
+  "tag": "div",
+  "class": "k-section-app",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "header", "content": "Header" },
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Optional. Leave empty to show the brand text." },
+    { "type": "text", "id": "brand", "label": "Brand text", "default": "Flyfishing" },
+    { "type": "text", "id": "brand_accent", "label": "Brand text, coloured part", "default": ".co.za" },
+    { "type": "text", "id": "where", "label": "Store label", "default": "Concept store" },
+    { "type": "text", "id": "home_label", "label": "Home button", "default": "Home" },
+    { "type": "text", "id": "list_label", "label": "My list button", "default": "My list" },
+    { "type": "text", "id": "count_label", "label": "Item count (screen readers)", "default": "Items on your list" },
+
+    { "type": "header", "content": "Home screen" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What can we find for you?" },
+    { "type": "text", "id": "highlight", "label": "Highlighted words", "info": "Must appear in the heading exactly as typed.", "default": "find" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Everything we sell, not just what's on the shelf. Add things to your list, then pay at the counter or send it to your phone." },
+
+    { "type": "header", "content": "Latest trips tile" },
+    { "type": "paragraph", "content": "Add trips as \"Trip\" blocks. The tile hides when there are none." },
+    { "type": "checkbox", "id": "show_trips", "label": "Show", "default": true },
+    { "type": "text", "id": "trips_heading", "label": "Heading", "default": "Latest trips" },
+    { "type": "text", "id": "trips_text", "label": "Text", "default": "Guided weeks and weekends, with the kit list for each." },
+    { "type": "text", "id": "trips_tag", "label": "Tag", "info": "[count] becomes the number of trips.", "default": "[count] trips open" },
+    { "type": "textarea", "id": "trips_lede", "label": "Trips screen intro", "default": "Guided by our own team. Tap a trip for dates, prices and the kit to take." },
+
+    { "type": "header", "content": "Latest kit tile" },
+    { "type": "checkbox", "id": "show_kit", "label": "Show", "default": true },
+    { "type": "collection", "id": "kit_collection", "label": "Collection", "info": "The tile hides when the collection is empty." },
+    { "type": "range", "id": "kit_limit", "label": "Products to show", "min": 4, "max": 48, "step": 4, "default": 24 },
+    { "type": "range", "id": "new_days", "label": "\"New\" badge for products added in the last", "min": 7, "max": 90, "step": 1, "unit": "d", "default": 30 },
+    { "type": "text", "id": "kit_heading", "label": "Heading", "default": "Latest kit" },
+    { "type": "text", "id": "kit_text", "label": "Text", "default": "New rods, reels, lines and flies, in store in days." },
+    { "type": "text", "id": "kit_tag", "label": "Tag", "info": "[count] becomes the number of new products. Hidden when there are none.", "default": "[count] new this month" },
+    { "type": "textarea", "id": "kit_lede", "label": "Kit screen intro", "default": "Fresh in from our suppliers. Not on the shelf here, but at this counter in 2 to 3 days or at your door." },
+    { "type": "text", "id": "delivery_line", "label": "Delivery line", "default": "Ready to collect in 2 to 3 days" },
+    { "type": "text", "id": "all_label", "label": "\"All\" chip", "default": "All" },
+    { "type": "text", "id": "new_label", "label": "New badge", "default": "New" },
+
+    { "type": "header", "content": "Fly rod tile" },
+    { "type": "checkbox", "id": "show_rod", "label": "Show", "default": true },
+    { "type": "text", "id": "rod_heading", "label": "Heading", "default": "Choosing a fly rod" },
+    { "type": "text", "id": "rod_text", "label": "Text", "default": "Three questions to the right rod." },
+    { "type": "collection", "id": "rod_collection", "label": "Collection", "info": "Defaults to fly-rods." },
+    { "type": "text", "id": "rod_anchor", "label": "Finder anchor", "info": "The id of the finder on that page, without #.", "default": "mav-rod-finder" },
+
+    { "type": "header", "content": "Fly reel tile" },
+    { "type": "checkbox", "id": "show_reel", "label": "Show", "default": true },
+    { "type": "text", "id": "reel_heading", "label": "Heading", "default": "Choosing a reel" },
+    { "type": "text", "id": "reel_text", "label": "Text", "default": "Size, drag and backing, sorted." },
+    { "type": "collection", "id": "reel_collection", "label": "Collection", "info": "Defaults to fly-reels." },
+    { "type": "text", "id": "reel_anchor", "label": "Finder anchor", "info": "The id of the finder on that page, without #.", "default": "mav-rod-finder" },
+
+    { "type": "header", "content": "Fly line tile" },
+    { "type": "checkbox", "id": "show_line", "label": "Show", "default": true },
+    { "type": "text", "id": "line_heading", "label": "Heading", "default": "Choosing a line" },
+    { "type": "text", "id": "line_text", "label": "Text", "default": "Weight, depth and coating, matched." },
+    { "type": "collection", "id": "line_collection", "label": "Collection", "info": "Defaults to fly-lines." },
+    { "type": "text", "id": "line_anchor", "label": "Finder anchor", "info": "The id of the finder on that page, without #.", "default": "mav-rod-finder" },
+
+    { "type": "header", "content": "Shop by fish tile" },
+    { "type": "paragraph", "content": "Shows only when the store has \"species\" metaobject entries with a web page or a \"collection\" field." },
+    { "type": "checkbox", "id": "show_fish", "label": "Show", "default": true },
+    { "type": "text", "id": "fish_heading", "label": "Heading", "default": "Shop by fish" },
+    { "type": "text", "id": "fish_text", "label": "Text", "default": "Start with the fish you want to catch, and we'll build the whole setup." },
+    { "type": "textarea", "id": "fish_sheet_text", "label": "Picker text", "default": "Pick your quarry and we'll show you the rods, reels, lines and flies for it." },
+
+    { "type": "header", "content": "Trip details" },
+    { "type": "text", "id": "from_label", "label": "\"From\" before prices", "default": "from" },
+    { "type": "text", "id": "fact_where", "label": "Where", "default": "Where" },
+    { "type": "text", "id": "fact_when", "label": "When", "default": "When" },
+    { "type": "text", "id": "fact_nights", "label": "Nights", "default": "Nights" },
+    { "type": "text", "id": "fact_price", "label": "Price", "default": "From, per angler" },
+    { "type": "text", "id": "fact_target", "label": "Target", "default": "Target" },
+    { "type": "text", "id": "kit_ready_label", "label": "Kit links heading", "default": "Get your kit ready" },
+    { "type": "text", "id": "trip_qr_title", "label": "QR title", "default": "Read the full trip" },
+    { "type": "text", "id": "trip_qr_text", "label": "QR text", "default": "Scan to open the trip page on your phone." },
+    { "type": "text", "id": "read_trip_label", "label": "Trip page button", "default": "Read the full trip" },
+
+    { "type": "header", "content": "Buttons and messages" },
+    { "type": "text", "id": "back_label", "label": "Back", "default": "Back" },
+    { "type": "text", "id": "keep_browsing_label", "label": "Back from My list", "default": "Keep browsing" },
+    { "type": "text", "id": "add_label", "label": "Add (screen readers)", "default": "Add to my list" },
+    { "type": "text", "id": "choose_label", "label": "Choose options (screen readers)", "default": "Choose options" },
+    { "type": "text", "id": "sold_out_label", "label": "Sold out", "default": "Sold out" },
+    { "type": "text", "id": "added_label", "label": "Added message", "default": "Added to your list" },
+    { "type": "text", "id": "already_label", "label": "Already on list message", "default": "Already on your list" },
+    { "type": "text", "id": "add_error_label", "label": "Add error", "default": "Sorry, we couldn't add that. Ask a guide for help." },
+    { "type": "text", "id": "close_label", "label": "Close (screen readers)", "default": "Close" },
+    { "type": "text", "id": "guide_label", "label": "Ask a guide button", "default": "Ask a guide in store" },
+    { "type": "text", "id": "guide_heading", "label": "Ask a guide heading", "default": "Give us a wave" },
+    { "type": "textarea", "id": "guide_text", "label": "Ask a guide text", "default": "One of the team at the counter will come over to help. Keep browsing while you wait: they can pick up from your list." },
+    { "type": "text", "id": "guide_button", "label": "Ask a guide close button", "default": "Keep browsing" },
+    { "type": "text", "id": "restart_label", "label": "Start over", "default": "Start over" },
+    { "type": "text", "id": "footer_note", "label": "Footer note", "info": "Optional small text in the footer." },
+
+    { "type": "header", "content": "My list" },
+    { "type": "text", "id": "list_title", "label": "Heading", "default": "My list" },
+    { "type": "textarea", "id": "list_lede", "label": "Intro", "default": "Pay at the counter and collect here, or send the list to your phone to buy later." },
+    { "type": "text", "id": "empty_title", "label": "Empty heading", "default": "Your list is empty" },
+    { "type": "text", "id": "empty_text", "label": "Empty text", "default": "Tap the plus on anything you like." },
+    { "type": "text", "id": "empty_button", "label": "Empty button", "default": "Start browsing" },
+    { "type": "text", "id": "total_label", "label": "Total", "default": "Total" },
+    { "type": "text", "id": "less_label", "label": "Less (screen readers)", "default": "One less" },
+    { "type": "text", "id": "more_label", "label": "More (screen readers)", "default": "One more" },
+    { "type": "text", "id": "pay_label", "label": "Pay button", "default": "Pay at the counter" },
+    { "type": "text", "id": "phone_label", "label": "Phone button", "default": "Send to my phone" },
+    { "type": "text", "id": "phone_heading", "label": "Phone sheet heading", "default": "Send to my phone" },
+    { "type": "textarea", "id": "phone_text", "label": "Phone sheet text", "default": "Scan with your camera. Your list opens on flyfishing.co.za, ready to check out whenever you like." },
+    { "type": "text", "id": "phone_qr_title", "label": "Phone QR title", "default": "Scan me" },
+    { "type": "text", "id": "phone_qr_text", "label": "Phone QR text", "default": "Prices and stock stay live." },
+    { "type": "text", "id": "ticket_label", "label": "Ticket label", "default": "Your list number" },
+    { "type": "textarea", "id": "ticket_text", "label": "Ticket text", "default": "Show this number at the counter. We'll take payment and order anything not in store." },
+    { "type": "text", "id": "ticket_done", "label": "Ticket done button", "default": "Done" },
+
+    { "type": "header", "content": "Idle timer" },
+    { "type": "range", "id": "idle_seconds", "label": "Seconds without a touch", "min": 30, "max": 300, "step": 5, "unit": "s", "default": 75 },
+    { "type": "range", "id": "warn_seconds", "label": "Countdown", "min": 5, "max": 60, "step": 1, "unit": "s", "default": 15 },
+    { "type": "text", "id": "idle_heading", "label": "Heading", "default": "Still there?" },
+    { "type": "text", "id": "idle_text", "label": "Text", "default": "We'll clear your list and start over in" },
+    { "type": "text", "id": "idle_button", "label": "Button", "default": "I'm still here" },
+    { "type": "text", "id": "back_to_kiosk_label", "label": "\"Back to kiosk\" button on other pages", "default": "Back to kiosk" },
+    { "type": "text", "id": "blocked_label", "label": "Blocked link message", "default": "That link opens outside our shop. Ask a guide if you need it." }
+  ],
+  "blocks": [
+    {
+      "type": "trip",
+      "name": "Trip",
+      "settings": [
+        { "type": "page", "id": "page", "label": "Trip page" },
+        { "type": "text", "id": "title", "label": "Title override", "info": "Leave empty to use the page title." },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "badge", "label": "Badge", "info": "e.g. 4 seats left" },
+        { "type": "checkbox", "id": "badge_hot", "label": "Highlight the badge", "default": true },
+        { "type": "text", "id": "location", "label": "Location", "info": "e.g. Pongolapoort, KZN. The part before the comma shows under Where." },
+        { "type": "text", "id": "dates", "label": "Dates", "info": "e.g. Weekends, Oct to Apr" },
+        { "type": "text", "id": "nights", "label": "Nights" },
+        { "type": "text", "id": "price", "label": "From price", "info": "e.g. R 9 800" },
+        { "type": "text", "id": "species", "label": "Target species" },
+        { "type": "textarea", "id": "blurb", "label": "Blurb", "info": "Leave empty to use the first 200 characters of the page." },
+        { "type": "header", "content": "Get your kit ready (optional)" },
+        { "type": "text", "id": "kit_1_label", "label": "Link 1 label", "info": "e.g. Find the rod for this trip" },
+        { "type": "url", "id": "kit_1_url", "label": "Link 1" },
+        { "type": "text", "id": "kit_2_label", "label": "Link 2 label" },
+        { "type": "url", "id": "kit_2_url", "label": "Link 2" },
+        { "type": "text", "id": "kit_3_label", "label": "Link 3 label" },
+        { "type": "url", "id": "kit_3_url", "label": "Link 3" }
+      ]
+    }
+  ]
+}
+{% endschema %}

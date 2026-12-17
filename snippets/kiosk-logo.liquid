@@ -1,0 +1,9 @@
+{%- comment -%}
+  Kiosk logo: the logo image if set, otherwise the brand text with a coloured accent ("Flyfishing.co.za").
+  Params: logo (image), brand (text), accent (text)
+{%- endcomment -%}
+{%- if logo != blank -%}
+  {{ logo | image_url: width: 480 | image_tag: class: 'k-logo__img', alt: shop.name, widths: '240,360,480', sizes: '240px' }}
+{%- else -%}
+  {{ brand | default: shop.name | escape }}<span>{{ accent | escape }}</span>
+{%- endif -%}

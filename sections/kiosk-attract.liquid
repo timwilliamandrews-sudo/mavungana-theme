@@ -1,0 +1,93 @@
+{%- comment -%}
+  Kiosk attract screen (layout/kiosk.liquid). Full-screen river scene with a looping fly line and up to 4
+  rotating slides. Touch anywhere to start; if the showing slide has a link, kiosk.js goes there
+  (#trips, #kit, #home or a URL such as /collections/fly-rods#mav-rod-finder).
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="k-attract" id="k-attract" aria-label="{{ s.start_label | escape }}" data-kiosk-attract>
+  <svg class="k-scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="k-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" class="k-sky-1"/><stop offset=".55" class="k-sky-2"/><stop offset="1" class="k-sky-3"/>
+      </linearGradient>
+    </defs>
+    <rect width="1600" height="1000" fill="url(#k-sky)"/>
+    <circle cx="1240" cy="250" r="120" fill="#F2E6C9" opacity=".12"/>
+    <path class="k-hill" d="M0 620 Q260 520 520 590 T1040 560 T1600 520 V1000 H0Z"/>
+    <path class="k-water" d="M0 700 Q300 660 640 700 T1300 690 T1600 680 V1000 H0Z"/>
+    <g stroke="rgba(238,243,239,.10)" stroke-width="2" fill="none">
+      <path d="M80 780 H520"/><path d="M700 820 H1180"/><path d="M260 880 H820"/><path d="M1020 900 H1500"/><path d="M120 950 H460"/>
+    </g>
+    <path class="k-flyline" d="M1460 180 C1300 120 1120 160 1080 260 C1040 360 1180 380 1260 320 C1340 260 1200 420 1080 560 C1000 650 980 720 1010 760"/>
+    <ellipse class="k-ripple" cx="1010" cy="770" rx="70" ry="16"/>
+    <g transform="translate(1180 560) rotate(-8)" opacity=".9">
+      <path d="M0 0 C60 -36 160 -40 230 -8 C250 0 262 0 280 -14 L272 14 C262 6 250 6 230 14 C160 46 60 40 0 0Z" fill="#C9A24A"/>
+      <path d="M60 -16 L70 16 M100 -22 L110 20 M140 -24 L150 22 M180 -20 L188 18" stroke="#2A2418" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+      <circle cx="26" cy="-2" r="5" fill="#16211D"/>
+      <path d="M8 6 L-6 12 M14 8 L4 18" stroke="#fff" stroke-width="3"/>
+    </g>
+  </svg>
+
+  <div class="k-logo">{% render 'kiosk-logo', brand: s.brand, accent: s.brand_accent, logo: s.logo %}</div>
+
+  <div class="k-slides">
+    {%- for block in section.blocks -%}
+      <div class="k-slide{% if forloop.first %} is-on{% endif %}" data-link="{{ block.settings.link | escape }}" {{ block.shopify_attributes }}>
+        {%- if block.settings.eyebrow != blank -%}<small>{{ block.settings.eyebrow | escape }}</small>{%- endif -%}
+        {%- liquid
+          assign heading = block.settings.heading | escape
+          assign highlight = block.settings.highlight | escape
+          if highlight != blank and heading contains highlight
+            assign em = '<em>' | append: highlight | append: '</em>'
+            assign heading = heading | replace_first: highlight, em
+          endif
+        -%}
+        <h1>{{ heading }}</h1>
+        {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+
+  <div class="k-touch">
+    <button class="k-go k-go--xl" type="button">{{ s.start_label | escape }}</button>
+    {%- if section.blocks.size > 1 -%}
+      <div class="k-bars" aria-hidden="true">
+        {%- for block in section.blocks -%}<i{% if forloop.first %} class="is-on"{% endif %}></i>{%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <script type="application/json" data-kiosk-config>
+    { "slideSeconds": {{ s.slide_seconds | json }}, "reloadHours": {{ s.reload_hours | json }} }
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Kiosk attract screen",
+  "tag": "div",
+  "class": "k-section-attract",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Optional. Leave empty to show the brand text below." },
+    { "type": "text", "id": "brand", "label": "Brand text", "default": "Flyfishing" },
+    { "type": "text", "id": "brand_accent", "label": "Brand text, coloured part", "default": ".co.za" },
+    { "type": "text", "id": "start_label", "label": "Start button", "default": "Touch to start" },
+    { "type": "range", "id": "slide_seconds", "label": "Seconds per slide", "min": 3, "max": 20, "step": 1, "unit": "s", "default": 6 },
+    { "type": "range", "id": "reload_hours", "label": "Reload the kiosk every", "info": "Only while the attract screen is showing, so new trips and kit appear.", "min": 1, "max": 12, "step": 1, "unit": "h", "default": 3 }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "text", "id": "highlight", "label": "Highlighted words", "info": "Must appear in the heading exactly as typed." },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "text", "id": "link", "label": "Link (optional)", "info": "Where a touch goes while this slide shows: #home, #trips, #kit, or a store path like /collections/fly-rods#mav-rod-finder. Empty opens the home screen." }
+      ]
+    }
+  ]
+}
+{% endschema %}

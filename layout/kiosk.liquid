@@ -1,0 +1,53 @@
+<!doctype html>
+{%- comment -%}
+  In-store kiosk layout (templates/page.kiosk.json, opened at /pages/kiosk on the concept-store iPad).
+  No store header, footer, announcement bar, chat or cookie popups. Loads the Mavungana tokens and fonts
+  (snippets/mav-head.liquid) plus assets/kiosk.css and assets/kiosk.js, which nothing else loads directly.
+{%- endcomment -%}
+<html lang="{{ request.locale.iso_code }}" class="k-html">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="{{ settings.mav_river | default: '#24505A' }}">
+    <title>{{ page_title | default: shop.name }}</title>
+
+    {%- if settings.favicon -%}
+      <link rel="shortcut icon" href="{{ settings.favicon | image_url: width: 96, height: 96 }}" type="image/png">
+    {%- endif -%}
+
+    {{ 'mav-barlow-condensed-800.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {{ 'mav-barlow-condensed-700.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {{ 'mav-barlow-400.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+
+    {{ content_for_header }}
+
+    {% render 'mav-head' %}
+    {{ 'kiosk.css' | asset_url | stylesheet_tag }}
+
+    <script>
+      window.routes = window.routes || {
+        cartUrl: {{ routes.cart_url | json }},
+        cartAddUrl: {{ routes.cart_add_url | json }},
+        cartChangeUrl: {{ routes.cart_change_url | json }},
+        cartClearUrl: {{ routes.cart_clear_url | json }}
+      };
+      window.kioskShop = {
+        moneyFormat: {{ shop.money_format | json }},
+        domain: {{ shop.domain | json }},
+        kioskUrl: {{ request.path | json }}
+      };
+    </script>
+    <script src="{{ 'kiosk-qrcode.js' | asset_url }}" defer></script>
+    <script src="{{ 'kiosk.js' | asset_url }}" defer></script>
+  </head>
+
+  <body class="k-body">
+    {{ content_for_layout }}
+    <div class="k-layer" id="k-layer"></div>
+  </body>
+</html>

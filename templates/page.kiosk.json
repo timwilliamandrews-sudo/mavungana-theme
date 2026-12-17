@@ -1,0 +1,70 @@
+{
+  "layout": "kiosk",
+  "sections": {
+    "attract": {
+      "type": "kiosk-attract",
+      "blocks": {
+        "slide_shop": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "Not on our shelf?",
+            "heading": "The whole shop is in here.",
+            "highlight": "in here.",
+            "text": "Every rod, reel, line and fly we stock, ready to collect here in a few days or delivered to your door.",
+            "link": ""
+          }
+        },
+        "slide_trips": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "Latest trips",
+            "heading": "Your next trip starts here.",
+            "highlight": "starts here.",
+            "text": "Guided weeks, Pongola weekends and Seychelles flats. Find your next trip and the kit to take on it.",
+            "link": "#trips"
+          }
+        },
+        "slide_rod": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "Not sure what you need?",
+            "heading": "Three taps to the right rod.",
+            "highlight": "right rod.",
+            "text": "Tell us how you fish and what you're after. We'll match a rod, a reel and a line like our guides would.",
+            "link": "/collections/fly-rods#mav-rod-finder"
+          }
+        }
+      },
+      "block_order": ["slide_shop", "slide_trips", "slide_rod"],
+      "settings": {
+        "brand": "Flyfishing",
+        "brand_accent": ".co.za",
+        "start_label": "Touch to start",
+        "slide_seconds": 6,
+        "reload_hours": 3
+      }
+    },
+    "app": {
+      "type": "kiosk-home",
+      "blocks": {
+        "trip_pongola": {
+          "type": "trip",
+          "settings": { "page": "pongola", "badge_hot": true }
+        },
+        "trip_seychelles": {
+          "type": "trip",
+          "settings": { "page": "seychelles-outer-atolls", "badge_hot": true }
+        }
+      },
+      "block_order": ["trip_pongola", "trip_seychelles"],
+      "settings": {
+        "kit_collection": "latest-kit",
+        "kit_limit": 24,
+        "rod_collection": "fly-rods",
+        "reel_collection": "reels-1",
+        "line_collection": "fly-lines"
+      }
+    }
+  },
+  "order": ["attract", "app"]
+}

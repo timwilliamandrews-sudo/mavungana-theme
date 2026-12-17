@@ -1,0 +1,21 @@
+{%- comment -%}
+  Kiosk mode on normal store pages. Rendered once at the end of layout/theme.liquid.
+  For normal visitors this is only the tiny check below: sessionStorage has no kiosk flag, so nothing
+  else loads and nothing changes. On the concept-store iPad, /pages/kiosk sets kiosk=1; then this loads
+  assets/kiosk.css and assets/kiosk.js, which add a "Back to kiosk" button, keep links inside the shop
+  and run the kiosk idle timer.
+{%- endcomment -%}
+<script>
+  (function () {
+    try { if (sessionStorage.getItem('kiosk') !== '1') return; } catch (e) { return; }
+    if (window.Shopify && window.Shopify.designMode) return;
+    var css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = {{ 'kiosk.css' | asset_url | json }};
+    document.head.appendChild(css);
+    var js = document.createElement('script');
+    js.src = {{ 'kiosk.js' | asset_url | json }};
+    js.defer = true;
+    document.head.appendChild(js);
+  })();
+</script>
