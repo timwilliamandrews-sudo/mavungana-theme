@@ -67,6 +67,7 @@
           "settings": {
             "page": "pongola",
             "title": "",
+            "image": "shopify://shop_images/pongola_slide_2.jpg",
             "badge": "",
             "badge_hot": true,
             "location": "",
@@ -88,6 +89,7 @@
           "settings": {
             "page": "seychelles-outer-atolls",
             "title": "",
+            "image": "shopify://shop_images/GT_on_Alphonse_Island_Seychelles.jpg",
             "badge": "",
             "badge_hot": true,
             "location": "",
