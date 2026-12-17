@@ -51,7 +51,7 @@
       ],
       "settings": {
         "logo": "shopify://shop_images/Mavungana_Round_Logo_with_R_63d1a777-13e7-42d9-ba4b-5619aec55bf0.png",
-        "image": "shopify://shop_images/Peacock_bass_on_fly_amazon.jpg",
+        "image": "shopify://shop_images/Tigerfish_Pongola.jpg",
         "brand": "Flyfishing",
         "brand_accent": ".co.za",
         "start_label": "Touch to start",
@@ -120,7 +120,7 @@
         "highlight": "find",
         "text": "Everything we sell, not just what's on the shelf. Add things to your list, then pay at the counter or send it to your phone.",
         "show_trips": true,
-        "trips_image": "shopify://shop_images/Tigerfish_Pongola.jpg",
+        "trips_image": "shopify://shop_images/jurassic_lake.jpg",
         "trips_heading": "Latest trips",
         "trips_text": "Guided weeks and weekends, with the kit list for each.",
         "trips_tag": "[count] trips open",
