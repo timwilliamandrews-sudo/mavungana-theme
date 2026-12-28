@@ -9,30 +9,6 @@
  */
 {
   "sections": {
-    "1778674339948c574c": {
-      "type": "_blocks",
-      "blocks": {
-        "ai_gen_block_e8b0c2f_ptCpUE": {
-          "type": "ai_gen_block_e8b0c2f",
-          "settings": {
-            "banner_text": "BOOK AND CONTRIBUTE TO OUR CONSERVATION CHARITY",
-            "background_color": "#105bfc",
-            "text_color": "#ffffff",
-            "font_size": 16,
-            "font_weight": "600",
-            "text_alignment": "center",
-            "padding": 16
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "ai_gen_block_e8b0c2f_ptCpUE"
-      ],
-      "settings": {
-        "include_margins": true
-      }
-    },
     "1653645060a295758f": {
       "type": "slideshow",
       "blocks": {
@@ -113,6 +89,30 @@
         "carousel_effect": "slide",
         "autoplay": true,
         "cycle_speed": 3
+      }
+    },
+    "1778674339948c574c": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_e8b0c2f_ptCpUE": {
+          "type": "ai_gen_block_e8b0c2f",
+          "settings": {
+            "banner_text": "BOOK AND CONTRIBUTE TO OUR CONSERVATION CHARITY",
+            "background_color": "#105bfc",
+            "text_color": "#ffffff",
+            "font_size": 16,
+            "font_weight": "600",
+            "text_alignment": "center",
+            "padding": 16
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_e8b0c2f_ptCpUE"
+      ],
+      "settings": {
+        "include_margins": true
       }
     },
     "main": {
@@ -216,7 +216,8 @@
         "165364629362a876b7-4"
       ],
       "settings": {
-        "section_size": "medium"
+        "section_size": "medium",
+        "show_snow": false
       }
     },
     "80df7146-d50b-44bc-bad2-2a4ff0c901dd": {
@@ -231,7 +232,7 @@
             "background": "#231e20",
             "text_color": "#ffffff",
             "title": "TESTIMONIAL",
-            "content": "<p>Managed my first Grunter on fly recently, thank you to Johann Rademeyer for all your help. Your expertise made the world of difference! Would recommend a trip with Mavungana Flyfishing -  10/10!<br/>Arno</p>",
+            "content": "<p>Managed my first Grunter on fly recently, thank you to Johann Rademeyer for all your help. Your expertise made the world of difference! Would recommend a trip&nbsp;with&nbsp;Mavungana Flyfishing - &nbsp;10/10!<br/>Arno</p>",
             "content_position": "middle_center",
             "button_background": "#ffffff",
             "button_text_color": "#fc2a68",
@@ -295,6 +296,19 @@
         "background": "#e7e2de",
         "text": "#000000"
       }
+    },
+    "image_with_text_QRqbMT": {
+      "type": "image-with-text",
+      "name": "Image with text",
+      "settings": {
+        "image": "shopify://shop_images/DJI_0694-1536x1024.jpg",
+        "image_position": "left",
+        "image_width": 50,
+        "title": "",
+        "content": "<p>Round off your Garden Route fly-fishing experience with a stay at JustFor2, our preferred accommodation partner in Wilderness.</p><p>Set in a beautiful, tranquil setting alongside the Serpentine River, overlooking Island Lake, JustFor2 offers a special place to unwind after a day on the water. Surrounded by the natural beauty of the Garden Route, there are few better places to call home during your visit.</p><p>Their thoughtfully appointed, self-catering cabins are designed exclusively for two, making them ideal for couples looking for a relaxing getaway.</p><p>As a Mavungana Flyfishing guest, you'll enjoy an exclusive 10% discount on advertised accommodation rates when booking directly through Mavungana.<br/>Whether you're planning a dedicated fishing trip or simply looking to add a little adventure to your Garden Route escape, JustFor2 is a great base for exploring these waters.</p><p>Visit <a href=\"https://justfor2.co.za/\" target=\"_blank\" title=\"https://justfor2.co.za/\">www.justfor2.co.za </a>or contact Mavungana Flyfishing to enquire about accommodation and claim your exclusive 10% discount.<br/></p>",
+        "button_text": "Our products",
+        "button_link": ""
+      }
     }
   },
   "order": [
@@ -306,6 +320,7 @@
     "1653647112fc1d5227",
     "collection_with_image_tzFMPg",
     "1653645065fa02b43f",
-    "ed91ff40-57a2-476e-8b3f-38e1eae55922"
+    "ed91ff40-57a2-476e-8b3f-38e1eae55922",
+    "image_with_text_QRqbMT"
   ]
 }
