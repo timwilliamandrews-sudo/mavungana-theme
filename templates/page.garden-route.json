@@ -288,15 +288,6 @@
         "stack_mobile": true
       }
     },
-    "ed91ff40-57a2-476e-8b3f-38e1eae55922": {
-      "type": "newsletter",
-      "settings": {
-        "title": "Newsletter",
-        "content": "<p>Get a heads-up on exciting trips, in-store specials and other fishy news.</p>",
-        "background": "#e7e2de",
-        "text": "#000000"
-      }
-    },
     "image_with_text_QRqbMT": {
       "type": "image-with-text",
       "name": "Image with text",
@@ -309,6 +300,15 @@
         "button_text": "Our products",
         "button_link": ""
       }
+    },
+    "ed91ff40-57a2-476e-8b3f-38e1eae55922": {
+      "type": "newsletter",
+      "settings": {
+        "title": "Newsletter",
+        "content": "<p>Get a heads-up on exciting trips, in-store specials and other fishy news.</p>",
+        "background": "#e7e2de",
+        "text": "#000000"
+      }
     }
   },
   "order": [
@@ -319,8 +319,8 @@
     "80df7146-d50b-44bc-bad2-2a4ff0c901dd",
     "1653647112fc1d5227",
     "collection_with_image_tzFMPg",
+    "image_with_text_QRqbMT",
     "1653645065fa02b43f",
-    "ed91ff40-57a2-476e-8b3f-38e1eae55922",
-    "image_with_text_QRqbMT"
+    "ed91ff40-57a2-476e-8b3f-38e1eae55922"
   ]
 }
