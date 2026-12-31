@@ -169,7 +169,7 @@
         "165364629362a876b7-3": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/DSC01352.jpg",
+            "image": "shopify://shop_images/vaal_november_guides-8.png",
             "show_overlay": false,
             "overlay_opacity": 0,
             "background": "#f3f4f4",
@@ -209,7 +209,8 @@
         "165364629362a876b7-4"
       ],
       "settings": {
-        "section_size": "medium"
+        "section_size": "medium",
+        "show_snow": false
       }
     },
     "promotion_list_CCpDPw": {
