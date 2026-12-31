@@ -49,14 +49,14 @@
         "164727341843de7f38-3": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/Sea_run_trout_Patagonia.jpg",
+            "image": "shopify://shop_images/image0_5c48c182-6a10-4f80-a9b3-8a31119a2b2a.jpg",
             "show_overlay": true,
             "overlay_opacity": 54,
             "background": "#f3f4f4",
             "text_color": "#ffffff",
             "title": "GUIDED TRIPS -  ARGENTINA 2027",
-            "content": "The Rio Grande awaits - the greatest sea‑run brown trout river on earth.",
-            "content_position": "top_left",
+            "content": "Jurassic Lake world’s biggest wild rainbow trout",
+            "content_position": "top_center",
             "button_background": "#222021",
             "button_text_color": "#ffffff",
             "button_text": "FIND OUT MORE",
