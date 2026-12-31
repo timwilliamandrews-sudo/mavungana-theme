@@ -12,23 +12,6 @@
     "1647273419326fc825": {
       "type": "mosaic",
       "blocks": {
-        "164727341843de7f38-2": {
-          "type": "item",
-          "settings": {
-            "image": "shopify://shop_images/4938df21-d09d-4812-a026-c68ac9106a4b.jpg",
-            "show_overlay": true,
-            "overlay_opacity": 46,
-            "background": "#f3f4f4",
-            "text_color": "#ffffff",
-            "title": "PRIVATE GUIDING : DULLSTROOM",
-            "content": "Fish and enhance your skills on our exclusive waters",
-            "content_position": "middle_center",
-            "button_background": "#222021",
-            "button_text_color": "#ffffff",
-            "button_text": "BOOK NOW",
-            "link": "shopify://pages/enhance-your-skills-with-private-guiding-on-exclusive-waters-1"
-          }
-        },
         "164727341843de7f38-0": {
           "type": "item",
           "settings": {
@@ -44,6 +27,23 @@
             "button_text_color": "#ffffff",
             "button_text": "SHOP HERE",
             "link": "shopify://pages/online-shop"
+          }
+        },
+        "164727341843de7f38-2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/4938df21-d09d-4812-a026-c68ac9106a4b.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 46,
+            "background": "#f3f4f4",
+            "text_color": "#ffffff",
+            "title": "PRIVATE GUIDING : DULLSTROOM",
+            "content": "Fish and enhance your skills on our exclusive waters",
+            "content_position": "middle_left",
+            "button_background": "#222021",
+            "button_text_color": "#ffffff",
+            "button_text": "BOOK NOW",
+            "link": "shopify://pages/enhance-your-skills-with-private-guiding-on-exclusive-waters-1"
           }
         },
         "164727341843de7f38-3": {
@@ -99,15 +99,15 @@
         }
       },
       "block_order": [
-        "164727341843de7f38-2",
         "164727341843de7f38-0",
+        "164727341843de7f38-2",
         "164727341843de7f38-3",
         "164727341843de7f38-1",
         "164727341843de7f38-4"
       ],
       "settings": {
         "section_size": "medium",
-        "show_snow": true
+        "show_snow": false
       }
     },
     "1732635045ddd95745": {
