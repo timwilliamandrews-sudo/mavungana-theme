@@ -15,18 +15,18 @@
         "164727341843de7f38-2": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/christmas-green-tile-with-gold-fly-rod-silhouette.png",
+            "image": "shopify://shop_images/4938df21-d09d-4812-a026-c68ac9106a4b.jpg",
             "show_overlay": true,
             "overlay_opacity": 46,
             "background": "#f3f4f4",
             "text_color": "#ffffff",
-            "title": "CHRISTMAS GIFTS FOR EVERYONE",
-            "content": "Give the gift of fly fishing this Christmas with handpicked selections for all skillsets!",
+            "title": "PRIVATE GUIDING : DULLSTROOM",
+            "content": "Fish and enhance your skills our exclusive waters",
             "content_position": "middle_center",
-            "button_background": "#b21c1c",
+            "button_background": "#222021",
             "button_text_color": "#ffffff",
-            "button_text": "CHRISTMAS GIFT IDEAS",
-            "link": "shopify://pages/pages-christmas-gifts"
+            "button_text": "BOOK NOW",
+            "link": "shopify://pages/enhance-your-skills-with-private-guiding-on-exclusive-waters-1"
           }
         },
         "164727341843de7f38-0": {
